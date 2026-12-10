@@ -136,7 +136,7 @@ html[dir=rtl] .h-line{transform-origin:right}
 .fig{position:relative;width:min(100%,calc(78svh*1.78),1500px);aspect-ratio:1680/944}
 .fig img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #000;background:#fff;color:#000;font:600 14px var(--bd);cursor:pointer;padding:0;transition:background-color .15s,color .15s,transform .15s var(--ease)}
-.hs:hover{transform:scale(1.1)}
+@media(hover:hover) and (pointer:fine){.hs:hover{transform:scale(1.1)}}
 .hs.on{background:var(--or);border-color:var(--or);color:#160302}
 .st-detail{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);margin-top:clamp(36px,5vw,56px)}
 .hs-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -250,7 +250,7 @@ html.pres .sec{min-height:100vh;min-height:100svh;display:grid;align-content:cen
 ::view-transition-new(root){animation-name:vt-in}
 @keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
-::view-transition-group(part-pic),::view-transition-group(part-name),::view-transition-group(mode-pic),::view-transition-group(mode-name){animation-duration:.32s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-group(part-pic),::view-transition-group(part-name),::view-transition-group(mode-pic),::view-transition-group(mode-name){animation-duration:.25s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 html.local-vt::view-transition-old(root),html.local-vt::view-transition-new(root){animation:none}
 
 /* small screens */
@@ -521,8 +521,8 @@ if(location.hash.length>1&&document.getElementById(location.hash.slice(1))){star
 setInterval(()=>{if(!t0)return;const s=Math.floor((Date.now()-t0)/1000);$('#clock').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`},1000);
 
 /* ---------- hero: scroll or power button ---------- */
-const hero=$('#hero');let tick=false;
-function onScroll(){tick=false;const r=hero.getBoundingClientRect(),p=cl(-r.top/(hero.offsetHeight-innerHeight));root.style.setProperty('--a',cl((p-.04)/.46).toFixed(3));root.style.setProperty('--b',cl((p-.3)/.25).toFixed(3));root.style.setProperty('--prog',(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4));turnScroll();markStop()}
+const hero=$('#hero'),wl=$('#wl');let tick=false;
+function onScroll(){tick=false;const r=hero.getBoundingClientRect(),p=cl(-r.top/(hero.offsetHeight-innerHeight));hero.style.setProperty('--a',cl((p-.04)/.46).toFixed(3));hero.style.setProperty('--b',cl((p-.3)/.25).toFixed(3));wl.style.transform=`scaleX(${(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4)})`;turnScroll();markStop()}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 const turn=$('#turn'),vimgs=$$('#mon img');let vcur=-1;
 $('#vdots').innerHTML=vimgs.map((_,i)=>`<button type="button" data-v="${i}" aria-label="View ${i+1}"></button>`).join('');
@@ -559,7 +559,7 @@ function lightParts(ids){lit=new Set(ids);filt=-1;$('#q').value='';renderTools()
 /* ---------- exploded hotspots ---------- */
 let hi=0;
 $('#fig').insertAdjacentHTML('beforeend',HS.map((h,i)=>`<button class="hs" type="button" style="left:${h.at[0]*100}%;top:${h.at[1]*100}%" data-i="${i}" aria-label="${esc(h.en[0])}">${i+1}</button>`).join(''));
-function showHs(i){hi=(i+HS.length)%HS.length;const h=HS[hi];$('#hsList').innerHTML=HS.map((x,k)=>`<li><button type="button" data-i="${k}" class="${k===hi?'on':''}" aria-current="${k===hi}"><span>${k+1}</span>${esc(x[L][0])}</button></li>`).join('');$$('.hs').forEach((b,k)=>b.classList.toggle('on',k===hi));
+function showHs(i){hi=(i+HS.length)%HS.length;const h=HS[hi];if($('#hsList').dataset.l!==L){$('#hsList').innerHTML=HS.map((x,k)=>`<li><button type="button" data-i="${k}"><span>${k+1}</span>${esc(x[L][0])}</button></li>`).join('');$('#hsList').dataset.l=L}$$('#hsList button').forEach((b,k)=>{b.classList.toggle('on',k===hi);b.setAttribute('aria-current',k===hi)});$$('.hs').forEach((b,k)=>{b.classList.toggle('on',k===hi);b.setAttribute('aria-label',HS[k][L][0])});
   $('#hsImg').src=h.img;$('#hsImg').alt=h[L][0];$('#hsN').textContent=`${t('part')} ${hi+1} ${t('of')} ${HS.length}`;$('#hsT').textContent=h[L][0];$('#hsX').textContent=h[L][1];
   $('#hsP').innerHTML=h.p.length?h.p.map(id=>`<button class="chip" type="button" dir="ltr" data-p="${id}">${PARTS[id].qty?PARTS[id].qty+' × ':''}${esc(PARTS[id].name)}</button>`).join('')+`<button class="chip" type="button" data-all="${h.p.join(',')}" style="color:var(--ink)">${esc(t('showList'))}</button>`:''}
 $('#fig').addEventListener('click',e=>{const b=e.target.closest('.hs');if(b)vt(()=>showHs(+b.dataset.i),1)});

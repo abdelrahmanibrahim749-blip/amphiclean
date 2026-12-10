@@ -7,210 +7,306 @@
 <meta name="claude:search" content="Mission-control style website for Amphiclean R4.4, an amphibious rover that collects marine litter on land and in water. It opens on a QR code and a Start mission button, boots up like a control room, then reveals the rover under a spotlight. Visitors explore an exploded view, switch operating modes with an emergency stop, move analog voltmeter and ammeter dials to calculate P = V × I, and browse the parts list. Black and red, with Arabic and English, optional sound, presenter mode and a phone remote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a launch-day mission control room: calm operators, one big moment when the rover powers on.
-   IDEA: the presentation is a mission; the site is the control desk that runs it, with a clock, panels and a remote.
-   PICTURE: the real render under a white spotlight; analog meter dials; the exploded view with glowing points.
-   COLOUR and TYPE: black and graphite, signal red used rarely; IBM Plex Sans and Plex Mono, Plex Sans Arabic for Arabic.
-   LAYOUT: fixed status bar, full-height panels to 1240px, stacks under 600px; presenter mode steps panel to panel. */
-:root{color-scheme:dark;--bg:#0a0a0b;--s1:#141415;--s2:#1c1c1e;--line:rgba(237,237,237,.09);--ink:#ededed;--soft:#a1a1a6;--dim:#85858b;--or:#f2392d;--or2:#7a1712;--hd:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--bd:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-html[lang=ar]{--hd:"IBM Plex Sans Arabic","Segoe UI",sans-serif;--bd:"IBM Plex Sans Arabic","Segoe UI",sans-serif}
-html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{line-height:1.35;letter-spacing:0!important}
-html[lang=ar] body{font-size:17px;line-height:1.75}
-.word,.ttl h1,.big,.end h2{font-weight:500;letter-spacing:-.03em}.big,.res,.part .q,.clock{font-variant-numeric:tabular-nums}
-html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-weight:600}
+/* AMPHICLEAN R4.4 / "The waterline"
+   SUBJECT: a student-built amphibious rover that picks up litter where the sea meets the shore, shown to electrical measurement professors on a projector, followed on phones.
+   IDEA: one thin red line, the waterline. The rover rises onto it at the start, the presentation progress runs along it at the bottom.
+   COLOUR: black #000, signal red #f2392d, hull white #f0f0ee, graphite #161617, ash #8e8e93. Render bands use the render's own studio grey.
+   TYPE: Barlow Condensed for headlines (road and industrial sign lettering), Barlow for text. Arabic: Noto Kufi Arabic headlines, Noto Sans Arabic text.
+   LAYOUT: left aligned, asymmetric; renders run edge to edge on grey bands instead of boxed cards; parts are a table.
+   MOTION: one orchestrated moment (the rover surfacing), crossfades that answer a click, slide crossfades in presenter mode. */
+:root{color-scheme:dark;--bg:#000;--s1:#161617;--s2:#202022;--line:rgba(240,240,238,.13);--ink:#f0f0ee;--soft:#b8b8bc;--dim:#8e8e93;--or:#f2392d;--or2:#7a1712;
+  --hd:"Barlow Condensed","Arial Narrow",sans-serif;--bd:Barlow,"Segoe UI",system-ui,sans-serif;--mono:Barlow,"Segoe UI",sans-serif;
+  --pad:max(5vw,20px);--ease:cubic-bezier(.22,1,.36,1)}
+html[lang=ar]{--hd:"Noto Kufi Arabic","Segoe UI",sans-serif;--bd:"Noto Sans Arabic","Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bd);overflow-x:clip}
-h1,h2,h3{font-family:var(--hd);font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4.2vw,52px)}h3{font-size:20px;letter-spacing:-.01em}
+html{scroll-padding-top:56px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--bd);overflow-x:clip}
+html[lang=ar] body{font-size:17px;line-height:1.75}
+h1,h2,h3{font-family:var(--hd);font-weight:500;margin:0;text-wrap:balance}
+h2{font-size:clamp(44px,6.2vw,88px);line-height:.95;letter-spacing:-.005em}
+h3{font-size:30px;line-height:1.05}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-weight:600;line-height:1.3;letter-spacing:0}
+html[lang=ar] h2{font-size:clamp(34px,4.6vw,64px)}
 p{margin:0}a{color:var(--ink)}
-.sec{padding:clamp(64px,8vw,120px) max(5vw,16px);position:relative}
-.in{max-width:1240px;margin:0 auto}
-.kick{color:var(--soft);font:500 14px var(--bd);margin-bottom:16px;display:flex;align-items:center;gap:12px}
-.kick::before{content:"";width:16px;height:2px;background:var(--or);flex:none}
-body{counter-reset:sec}.kick[data-t^=k]::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);width:auto;height:auto;background:none;color:var(--or);font:500 13px var(--mono)}
-.lede{color:var(--soft);font-size:17px;max-width:60ch;margin-top:16px}
-.small{font-size:13px;color:var(--dim)}
-.btn{font:600 15px var(--bd);min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--s1);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
-.btn:hover{border-color:var(--or)}.btn.on{background:var(--or);border-color:var(--or);color:#160302}
-.btn.hot{border-color:var(--line);color:var(--ink)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.vis{opacity:1;transform:none}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px)}
-/* start screen */
-#start{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;padding:24px;transition:opacity .8s,visibility .8s;overflow:auto}
+button,input{font-family:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.sec{padding:clamp(80px,11vw,160px) var(--pad);position:relative}
+.in{max-width:1280px;margin:0 auto}
+.s-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.lede{color:var(--soft);max-width:46ch}
+.small{font-size:15px;color:var(--dim)}
+.meta{font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums}
+.btn{font:500 16px var(--bd);min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{border-color:rgba(240,240,238,.4)}
+.btn:active{transform:scale(.98)}
+.btn.on{background:var(--ink);border-color:var(--ink);color:#000}
+.go{background:var(--or);border-color:var(--or);color:#160302;font-weight:600;padding:0 24px;min-height:52px;font-size:17px}
+.go:hover{background:#ff4a3e;border-color:#ff4a3e}
+.btn.hot{border-color:var(--line)}
+
+/* start */
+#start{position:fixed;inset:0;z-index:90;background:#000;display:grid;align-content:center;padding:32px var(--pad) 64px;transition:opacity .6s var(--ease),visibility .6s;overflow:auto}
 #start.gone{opacity:0;visibility:hidden}
-.sgrid{display:grid;grid-template-columns:auto minmax(0,520px);gap:clamp(28px,5vw,72px);align-items:center;max-width:1000px}
-.word{font:500 clamp(40px,6vw,84px)/1 var(--hd);margin:6px 0 18px}.word b{color:var(--or);font-weight:inherit}
-.qrbox{display:inline-grid;gap:10px;justify-items:center;background:#fff;color:#111;border-radius:16px;padding:16px 16px 12px;box-shadow:0 0 0 1px var(--line)}
-.qrbox svg{width:min(260px,62vw);height:auto;display:block}.qrbox span{font:600 14px var(--bd);text-align:center;max-width:24ch}
-.qrnone{width:min(260px,62vw);aspect-ratio:1;display:grid;place-items:center;font-size:13px;color:#555;border:2px dashed #ccc;border-radius:8px;padding:16px;text-align:center}
-.srow{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.go{min-height:48px;padding:0 24px;font-size:16px;background:var(--or);border-color:var(--or);color:#160302}
-.go:hover{filter:brightness(1.1)}
-#boot{position:fixed;inset:0;z-index:89;background:#000;display:none;place-items:center;font:500 clamp(14px,1.6vw,18px)/1.9 var(--mono);color:var(--soft)}
-#boot.on{display:grid}#boot p span{color:var(--or)}
-#boot p{opacity:0;animation:fade .25s forwards}
-@keyframes fade{to{opacity:1}}@keyframes blink{50%{opacity:.35}}
-/* status bar */
-nav{position:fixed;inset:0 0 auto;z-index:50;height:60px;display:flex;align-items:center;gap:14px;padding:0 max(3vw,12px);background:rgba(5,5,5,.78);backdrop-filter:blur(12px);border-bottom:1px solid #1a1a1a;transition:transform .4s}
-.logo{font:600 17px var(--hd);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}.logo b{color:var(--or);font-weight:inherit}
-.clock{font:400 13px var(--mono);color:var(--dim);white-space:nowrap;direction:ltr}
-.live{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--bd);color:var(--soft);white-space:nowrap}.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ad16f;box-shadow:none;animation:none}
-.links{display:flex;gap:2px;margin-inline-start:auto}.links a{color:var(--soft);text-decoration:none;font-size:14px;padding:8px 9px;border-radius:8px;white-space:nowrap}.links a:hover{color:var(--ink)}
-.acts{display:flex;gap:6px}nav .btn{min-height:38px;padding:0 12px;font-size:13px}
+.s-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px 64px;align-items:end;max-width:1280px;margin:0 auto;width:100%}
+.s-course{color:var(--soft);font-size:17px;max-width:40ch}
+.s-word{font:600 clamp(72px,13.5vw,212px)/.84 var(--hd);letter-spacing:-.015em;margin:20px 0 28px;direction:ltr;text-align:start}
+html[lang=ar] .s-word{font-family:"Barlow Condensed",sans-serif;line-height:.84}
+.s-lede{color:var(--soft);font-size:19px;max-width:44ch}
+.srow{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.s-line{position:absolute;inset-inline:0;bottom:40px;height:2px;background:var(--or)}
+.qrbox{display:inline-grid;gap:10px;justify-items:center;background:#fff;color:#111;border-radius:8px;padding:16px 16px 12px}
+.qrbox svg{width:min(240px,60vw);height:auto;display:block}
+.qrbox span{font:500 15px var(--bd);text-align:center;max-width:22ch;line-height:1.3}
+.qrnone{width:min(240px,60vw);aspect-ratio:1;display:grid;place-items:center;font-size:13px;color:#555;border:2px dashed #ccc;border-radius:6px;padding:16px;text-align:center}
+#boot{position:fixed;inset:0;z-index:89;background:#000;display:none}
+#boot.on{display:block}
+
+/* bar */
+nav{position:fixed;inset:0 0 auto;z-index:50;height:56px;display:flex;align-items:center;gap:20px;padding:0 var(--pad);background:rgba(0,0,0,.84);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .4s var(--ease)}
+.logo{font:600 22px/1 "Barlow Condensed",sans-serif;text-decoration:none;white-space:nowrap;letter-spacing:.005em}
+.logo b{font-weight:inherit}
+.links{display:flex;gap:4px;margin-inline-start:auto}
+.links a{color:var(--soft);text-decoration:none;font-size:15px;padding:8px 10px;border-radius:6px;white-space:nowrap;transition:color .15s}
+.links a:hover{color:var(--ink)}
+.acts{display:flex;gap:6px;align-items:center}
+nav .btn{min-height:36px;padding:0 12px;font-size:14px}
 nav .btn svg{width:16px;height:16px}
+.clock{font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;padding:0 6px}
+.live{display:none}
 @media(max-width:1180px){.links{display:none}.acts{margin-inline-start:auto}}
-@media(max-width:600px){#presBtn,.live{display:none}.logo{font-size:16px}nav{gap:8px}}
-#mini{position:fixed;inset-inline-end:16px;top:76px;z-index:45;background:#fff;border-radius:12px;padding:6px;cursor:pointer;border:0;box-shadow:0 0 0 1px var(--line)}
-#mini svg{width:92px;height:92px;display:block}#mini span{display:block;font:600 11px var(--bd);color:#111;text-align:center;margin-top:2px}
+@media(max-width:600px){#presBtn,.clock{display:none}nav{gap:8px}}
+#mini{position:fixed;inset-inline-end:16px;bottom:20px;z-index:45;background:#fff;border-radius:6px;padding:6px;cursor:pointer;border:0}
+#mini svg{width:84px;height:84px;display:block}
+#mini span{display:block;font:500 12px var(--bd);color:#111;text-align:center;margin-top:2px}
 @media(max-width:900px){#mini{display:none}}
-/* hero */
-#hero{height:320vh;position:relative}
+#wl{position:fixed;inset-inline:0;bottom:0;height:3px;z-index:58;background:var(--or);transform:scaleX(var(--prog,0));transform-origin:left;pointer-events:none}
+html[dir=rtl] #wl{transform-origin:right}
+
+/* hero: the rover surfaces onto the waterline */
+#hero{height:300vh;position:relative}
 .mk{position:absolute;left:0;width:1px;height:1px}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.beam{position:absolute;left:50%;top:-10vh;width:min(1100px,150vw);height:105vh;transform:translateX(-50%);background:radial-gradient(ellipse 30% 100% at 50% 0,rgba(244,244,248,.22),rgba(255,255,255,.05) 55%,transparent 75%);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);opacity:var(--a,0)}
-.pool{position:absolute;left:50%;bottom:9vh;width:min(760px,96vw);height:120px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.14),rgba(255,255,255,.04) 60%,transparent);opacity:var(--a,0)}
-.rover{position:absolute;left:50%;bottom:calc(11vh + var(--b,0)*5vh);width:min(560px,82vw);transform:translateX(-50%) scale(calc(.6 + var(--a,0)*.4));transform-origin:50% 90%;filter:brightness(calc(.07 + var(--a,0)*.93)) drop-shadow(0 30px 40px rgba(0,0,0,.7))}
-.ttl{position:absolute;inset:clamp(76px,13vh,140px) 16px auto;text-align:center;opacity:var(--a,0);transform:translateY(calc((1 - var(--a,0))*30px)) scale(calc(1 - var(--b,0)*.15))}
-.ttl h1{font-size:clamp(36px,6.4vw,104px);line-height:1;direction:ltr}.ttl h1 b{color:var(--or);font-weight:inherit}
-.ttl .kick{justify-content:center;font-size:clamp(16px,2vw,22px);margin-bottom:6px}.ttl .kick::before{display:none}
-.tag2{position:absolute;left:0;right:0;bottom:clamp(14px,4vh,40px);text-align:center;padding:0 16px;opacity:var(--b,0);transform:translateY(calc((1 - var(--b,0))*24px))}
-.tag2 p{font-size:clamp(17px,2vw,22px);max-width:42ch;margin:0 auto 12px}
-.pill{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font:400 14px var(--bd)}
-.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#4cc38a}
-.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--dim);font-size:14px;opacity:calc(1 - var(--a,0)*3);text-align:center;display:grid;gap:14px;justify-items:center}
-.pwr{width:84px;height:84px;border-radius:50%;border:2px solid var(--or);background:rgba(242,57,45,.08);color:var(--or);cursor:pointer;display:grid;place-items:center;animation:none}
-.pwr svg{width:36px;height:36px}@keyframes glow{50%{box-shadow:0 }}
-/* 360 walk-around */
+.h-word{position:absolute;inset-inline-start:var(--pad);top:clamp(80px,13vh,140px);font:600 clamp(56px,9vw,150px)/.84 "Barlow Condensed",sans-serif;letter-spacing:-.015em;direction:ltr;color:var(--ink);opacity:calc(.15 + var(--a,0)*.85)}
+html[dir=rtl] .h-word{text-align:right}
+.h-water{position:absolute;inset-inline:0;top:0;height:66%;overflow:hidden;pointer-events:none}
+.h-rise{position:absolute;left:68%;bottom:-1px;width:min(540px,86vw);transform:translate(-50%,calc((1 - var(--a,0))*100%))}
+.rover{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}
+.h-line{position:absolute;inset-inline:0;top:66%;height:2px;background:var(--or);transform:scaleX(var(--a0,0));transform-origin:left}
+html[dir=rtl] .h-line{transform-origin:right}
+.h-foot{position:absolute;inset-inline:var(--pad);top:calc(66% + 28px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:baseline;opacity:var(--b,0);transform:translateY(calc((1 - var(--b,0))*12px))}
+.h-foot p{font-size:clamp(19px,1.9vw,24px);max-width:36ch}
+.pill{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-size:16px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#4cc38a}
+.pwr{position:absolute;left:50%;top:calc(66% + 32px);transform:translateX(-50%);background:none;border:0;color:var(--soft);font:500 17px var(--bd);cursor:pointer;padding:10px 14px;border-radius:6px;opacity:calc(1 - var(--a,0)*4)}
+.pwr:hover{color:var(--ink)}
+
+/* 360 */
 #turn{height:400vh;position:relative}
-.tstage{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,2vh,20px);padding:clamp(72px,10vh,96px) max(5vw,16px) clamp(14px,3vh,28px)}
-.thead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;width:100%;max-width:1240px;margin:0 auto}
-.thead h2{font-size:clamp(28px,4vw,48px)}.thead .lede{margin:0;font-size:15px}
-.mon{position:relative;align-self:center;justify-self:center;width:min(1100px,100%,calc((100svh - 300px)*1.78));aspect-ratio:840/472;border-radius:16px;overflow:hidden;background:#e7e7e7;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.6)}
-.mon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+.tstage{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(80px,11vh,112px) 0 clamp(20px,4vh,40px)}
+.t-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 48px;padding:0 var(--pad);margin-bottom:clamp(20px,3vh,32px)}
+.t-head h2{font-size:clamp(40px,5vw,72px)}
+.mon{position:relative;background:#e1e1e1;overflow:hidden}
+.mon img{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:contain;opacity:0;will-change:opacity,transform;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .mon img:first-of-type{opacity:1}
-.mon::after{display:none;content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 62%,rgba(0,0,0,.28))}
-.tag3{position:absolute;z-index:2;top:16px;font:400 12px var(--mono);color:#55555a;direction:ltr}
-.tag3.l{left:20px}
-.tag3.l::before{content:none}@keyframes blink{50%{opacity:.2}}
-.vname{position:absolute;z-index:2;left:20px;bottom:16px;color:#1c1c1e;font:500 clamp(15px,1.6vw,19px) var(--bd);white-space:nowrap}
-.tbar{display:flex;align-items:center;justify-content:center;gap:14px}
-.vdots{display:flex;gap:8px}.vdots button{width:40px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--s1);color:var(--soft);font:500 13px var(--mono);cursor:pointer;transition:background-color .15s,color .15s}.vdots button.on{background:var(--ink);border-color:var(--ink);color:#0a0a0b}
-.ptile{height:120px;border-radius:14px;background:#e7e7e7;display:grid;place-items:center;margin-bottom:16px;padding:10px}.ptile img{max-width:100%;max-height:100px;object-fit:contain}
-.fig.hd{aspect-ratio:1680/944;background:#e7e7e7;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-.fig.hd img{object-fit:cover}
-html[lang=ar] .tag3{font-family:var(--bd)}
-@media(max-width:900px) and (pointer:coarse){.tstage{padding-bottom:84px}}
-@media(max-width:600px){.tag3.l{left:16px}.mon{border-radius:12px}}
+.t-bar{display:flex;align-items:center;gap:24px;padding:20px var(--pad) 0}
+.vname{font:500 clamp(24px,2.4vw,32px)/1 var(--hd);min-width:7ch}
+.t-note{font-size:15px;color:var(--dim);margin-inline-start:auto}
+.vdots{display:flex;gap:6px}
+.vdots button{width:56px;height:44px;border:0;background:none;cursor:pointer;position:relative;padding:0}
+.vdots button::after{content:"";position:absolute;inset-inline:0;top:50%;height:3px;margin-top:-1.5px;background:rgba(240,240,238,.22);transition:background-color .2s}
+.vdots button:hover::after{background:rgba(240,240,238,.5)}
+.vdots button.on::after{background:var(--or)}
+
 /* problem */
-.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.big{font:clamp(96px,17vw,230px)/.85 var(--hd);color:var(--or);text-shadow:none;direction:ltr;display:inline-block}
-.waf{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;margin-top:22px;max-width:520px}
-.waf i{aspect-ratio:1;border-radius:50%;background:#2a2a2a;transition:background .3s}.waf i.on{background:var(--or);box-shadow:none}
-.src{font-size:13px;color:var(--dim);margin-top:16px;max-width:60ch}.src a{color:var(--soft)}
+.p-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(40px,7vw,112px);align-items:center}
+.waf{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,.7vw,9px);direction:ltr}
+.waf i{aspect-ratio:1;border-radius:2px;background:#232325;transition:background-color .25s}
+.waf i.on{background:var(--or)}
+.big{font:600 clamp(110px,15vw,220px)/.8 "Barlow Condensed",sans-serif;letter-spacing:-.02em;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+.p-text h2{margin-top:18px;font-size:clamp(36px,4.2vw,60px)}
+.p-text .lede{margin-top:28px}
+.p-text .small{margin-top:16px}
+.src{font-size:14px;color:var(--dim);margin-top:28px;padding-top:16px;border-top:1px solid var(--line);max-width:60ch}
+.src a{color:var(--soft)}
+
 /* structure */
-.str{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
-.fig{position:relative;aspect-ratio:817/613;background:none}
-.fig img{position:absolute;inset:0;width:100%;height:100%}
-.hs{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--or);background:rgba(5,5,5,.75);color:var(--ink);font:600 13px var(--bd);cursor:pointer;padding:0}
-.hs::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--or);opacity:0;animation:none}
-.hs.on,.hs:hover{background:var(--or);color:#160302}
-@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
-.card h3.t{font-size:28px;margin:4px 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{font:500 13px var(--bd);border:1px solid var(--line);background:var(--s2);color:var(--soft);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:34px}
-.chip:hover{border-color:var(--or);color:var(--ink)}
-.pager{display:flex;gap:8px;margin-top:20px}
-/* modes console */
-.mstage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:30px}
-.mview{position:relative;aspect-ratio:421/288;background:none}
-.mview div{position:absolute;inset:0;background:url(rover-operating-modes.png) no-repeat;background-size:200% 200%;opacity:0;transform:scale(.96);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
-.mview div.on{opacity:1;transform:none}
-.mview.stop div{filter:grayscale(1) brightness(.5)}
-.lock{position:absolute;inset:auto 0 6% 0;margin:auto;width:max-content;max-width:90%;background:#b3120a;color:#fff;font:600 15px var(--bd);padding:8px 16px;border-radius:8px;display:none;z-index:2}.mview.stop .lock{display:block}
-.pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-.pad .btn{min-height:64px;border-radius:16px;font-size:16px;flex-direction:column;gap:2px}.pad .btn small{font-size:12px;font-weight:500;opacity:.75}
+.band{background:#ededeb;display:flex;justify-content:center}
+.fig{position:relative;width:min(100%,calc(78svh*1.78),1500px);aspect-ratio:1680/944}
+.fig img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #000;background:#fff;color:#000;font:600 14px var(--bd);cursor:pointer;padding:0;transition:background-color .15s,color .15s,transform .15s var(--ease)}
+.hs:hover{transform:scale(1.1)}
+.hs.on{background:var(--or);border-color:var(--or);color:#160302}
+.st-detail{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);margin-top:clamp(36px,5vw,56px)}
+.hs-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hs-list button{display:flex;gap:16px;align-items:baseline;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);color:var(--soft);font:500 19px var(--bd);padding:14px 0;cursor:pointer;transition:color .15s}
+.hs-list button span{color:var(--dim);font-variant-numeric:tabular-nums;min-width:1.5em}
+.hs-list button:hover{color:var(--ink)}
+.hs-list button.on{color:var(--ink)}
+.hs-list button.on span{color:var(--or)}
+.st-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start}
+.ptile{aspect-ratio:1;border-radius:6px;background:#ededeb;display:grid;place-items:center;padding:16px;view-transition-name:part-pic}
+.ptile img{max-width:100%;max-height:100%;object-fit:contain}
+#hsT{font-size:clamp(32px,3.4vw,44px);margin:6px 0 12px;view-transition-name:part-name}
+#hsX{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:500 15px var(--bd);border:1px solid var(--line);background:none;color:var(--soft);border-radius:6px;padding:7px 12px;cursor:pointer;min-height:36px;transition:color .15s,border-color .15s}
+.chip:hover{color:var(--ink);border-color:rgba(240,240,238,.4)}
+.pager{display:flex;gap:8px;margin-top:24px}
+.pager .btn{width:44px;padding:0;font-size:20px}
+
+/* modes */
+.m-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.mview{position:relative;aspect-ratio:421/288;view-transition-name:mode-pic}
+.mview div{position:absolute;inset:0;background:url(rover-operating-modes.png) no-repeat;background-size:200% 200%;opacity:0;transition:opacity .5s var(--ease),filter .3s}
+.mview div.on{opacity:1}
+.mview.stop div{filter:grayscale(1) brightness(.45)}
+.lock{position:absolute;inset:auto 0 6% 0;margin:auto;width:max-content;max-width:90%;background:#b3120a;color:#fff;font:600 16px var(--bd);padding:8px 16px;border-radius:6px;display:none;z-index:2}
+.mview.stop .lock{display:block}
+#mT{font-size:clamp(40px,4.4vw,60px);margin:6px 0 10px;view-transition-name:mode-name}
+#mX{color:var(--soft)}
+.pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);margin-top:28px}
+.pad .btn{min-height:60px;border:0;border-bottom:1px solid var(--line);border-radius:0;justify-content:space-between;font-size:18px;padding:0 4px;color:var(--soft)}
+.pad .btn:nth-child(odd){border-inline-end:1px solid var(--line);padding-inline-end:16px}
+.pad .btn:nth-child(even){padding-inline-start:16px}
+.pad .btn small{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.pad .btn.on{background:none;color:var(--ink);box-shadow:inset 0 -3px 0 var(--or)}
 .pad .btn:disabled{opacity:.35;cursor:not-allowed}
-.estop{margin-top:14px;width:100%;min-height:60px;border-radius:16px;border:3px solid #ffcf1a;background:#b3120a;color:#fff;font:600 17px var(--bd);cursor:pointer}
+.estop{margin-top:28px;width:100%;min-height:60px;border-radius:6px;border:3px solid #ffcf1a;background:#b3120a;color:#fff;font:600 18px var(--bd);letter-spacing:.02em;cursor:pointer}
 .estop.on{background:#3a0603;border-color:#7a6a20}
-.mtxt h3{font-size:clamp(28px,3.4vw,40px);margin:4px 0 8px}
-/* telemetry */
-.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
-.dial{text-align:center}.dial svg,.circ{direction:ltr}.dial svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
-.dial h3{margin-top:6px}.dial p{font-size:13px;color:var(--dim)}
-.needle{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.res{font:500 clamp(54px,6vw,84px)/1 var(--hd);letter-spacing:-.03em;color:var(--or);margin-top:14px;white-space:nowrap;direction:ltr}.res small{font-size:.38em;color:var(--ink)}
-.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
-.ctl label{display:grid;grid-template-columns:auto minmax(0,1fr) 92px;gap:12px;align-items:center;font-weight:600}
+.m-side .small{margin-top:10px}
+
+/* measurements */
+.panel{border:1px solid var(--line);border-radius:8px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tgrid>.card{padding:28px}
+.tgrid>.card+.card{border-inline-start:1px solid var(--line)}
+.dial{text-align:start}.dial svg,.circ{direction:ltr}
+.dial svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto 8px}
+.dial h3{font-size:28px}
+.dial p{font-size:15px;color:var(--dim);margin-top:4px}
+.needle{transition:transform .35s var(--ease)}
+.res{font:600 clamp(64px,7vw,104px)/1 "Barlow Condensed",sans-serif;color:var(--or);margin-top:12px;white-space:nowrap;direction:ltr;font-variant-numeric:tabular-nums}
+.res small{font-size:.4em;color:var(--ink)}
+.eq{color:var(--soft);margin-top:8px;font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
+.ctlp{border-top:1px solid var(--line);padding:24px 28px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;margin-top:16px}
+.ctl label{display:grid;grid-template-columns:24px minmax(0,1fr) 96px;gap:14px;align-items:center;font:600 20px var(--hd)}
 .ctl input[type=range]{width:100%;accent-color:var(--or);height:32px}
-.ctl input[type=number]{width:92px;font:500 16px var(--mono);background:var(--s2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:right;direction:ltr}
-.eq{color:var(--soft);margin-top:8px;font-variant-numeric:tabular-nums;direction:ltr}
+.ctl input[type=number]{width:96px;font:500 17px var(--bd);font-variant-numeric:tabular-nums;background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 10px;text-align:right;direction:ltr}
+.mgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:center;margin-top:clamp(48px,6vw,80px)}
+.mgrid h3{font-size:clamp(32px,3.4vw,44px)}
 .circ{width:100%;height:auto;display:block}
-.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-top:14px}
-/* parts */
-.ptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:28px 0 20px}
-.ptools input{flex:1 1 220px;max-width:340px;font:16px var(--bd);min-height:44px;padding:0 16px;background:var(--s1);border:1px solid var(--line);border-radius:8px;color:var(--ink)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.part{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px;transition:border-color .18s}
-.part svg{width:32px;height:32px;color:var(--dim)}
-.part .n{font-weight:500;line-height:1.35}.part .c{font-size:13px;color:var(--dim)}
-.part .q{font:500 15px var(--mono);color:var(--soft);white-space:nowrap;direction:ltr}
-.part.lit{border-color:var(--or)}.part.lit svg{color:var(--or)}
-.part.warn{grid-column:1/-1;border-color:var(--or2);background:var(--s1)}.part.warn .c{color:var(--or)}
-/* crew + end */
-.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
-.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:500 18px var(--hd);background:var(--s2);color:var(--ink);border:1px solid var(--line);margin-bottom:16px}
-.mem b{display:block;font-size:17px}.mem span{font-size:13px;color:var(--dim)}
-.end{text-align:center}.end h2{font-size:clamp(56px,10vw,140px)}.end h2 b{color:var(--or);font-weight:inherit}
-footer{border-top:1px solid #1a1a1a;padding:28px max(5vw,16px);color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* parts table */
+.ptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 24px}
+.ptools input{flex:1 1 220px;max-width:320px;font:17px var(--bd);min-height:44px;padding:0 14px;background:var(--s1);border:1px solid var(--line);border-radius:6px;color:var(--ink);margin-inline-start:auto}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;border-top:1px solid var(--line)}
+.part{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0;transition:background-color .2s}
+.part svg{width:24px;height:24px;color:var(--dim)}
+.part .n{font-weight:500;line-height:1.35}
+.part .c{font-size:14px;color:var(--dim)}
+.part .q{font-size:17px;color:var(--soft);white-space:nowrap;direction:ltr;font-variant-numeric:tabular-nums}
+.part.lit{box-shadow:inset 3px 0 0 var(--or);padding-inline-start:12px}
+.part.lit svg{color:var(--or)}
+.part.warn{grid-column:1/-1;border-bottom-color:var(--or2)}
+.part.warn .c{color:#ff6a60}
+html[dir=rtl] .part.lit{box-shadow:inset -3px 0 0 var(--or)}
+
+/* team and end */
+.tg{border-top:1px solid var(--line)}
+.mem{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.mem b{font:500 clamp(32px,4.4vw,60px)/1 "Barlow Condensed",sans-serif}
+.mem span{display:none}
+.end .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end}
+#thanks{font:600 clamp(96px,17vw,260px)/.82 "Barlow Condensed",sans-serif;letter-spacing:-.015em}
+html[lang=ar] #thanks{font-family:var(--hd);line-height:1.1}
+.end .lede{font-size:24px;margin-top:24px}
+footer{border-top:2px solid var(--or);padding:28px var(--pad) 40px;color:var(--dim);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
 /* overlays */
-#qrm{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.9);display:none;place-items:center;text-align:center;padding:20px}
-#qrm.on{display:grid}#qrm .qrbox svg{width:min(420px,70vh,80vw)}
-#hud{position:fixed;inset-inline-end:16px;bottom:16px;z-index:60;display:none;gap:8px;align-items:center;background:rgba(14,14,14,.92);border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 16px;font:500 13px var(--mono);color:var(--soft)}
-html.pres #hud{display:flex}html.pres nav{transform:translateY(-100%)}html.pres #mini{top:16px}
+#qrm{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.92);display:none;place-items:center;text-align:center;padding:20px}
+#qrm.on{display:grid}
+#qrm .qrbox svg{width:min(420px,70vh,80vw)}
+#hud{position:fixed;inset-inline-end:16px;top:16px;z-index:60;display:none;gap:8px;align-items:center;background:#111;border:1px solid var(--line);border-radius:8px;padding:6px 6px 6px 16px;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+html.pres #hud{display:flex}
+html.pres nav{transform:translateY(-100%)}
+
 html.pres .sec{min-height:100vh;min-height:100svh;display:grid;align-content:center}
-#hud .btn{min-height:34px;padding:0 12px;font-size:13px}
-#remBtn{position:fixed;inset-inline-end:14px;bottom:14px;z-index:55;display:none;min-height:52px}
-@media(max-width:900px) and (pointer:coarse){#remBtn{display:inline-flex}}
-#rem{position:fixed;inset:auto 0 0 0;z-index:85;background:#0b0b0b;border-top:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 16px 22px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 -20px 60px rgba(0,0,0,.6)}
-#rem.on{transform:none}#rem .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-#rem .row .btn{min-height:58px;border-radius:14px}#rem h3{display:flex;justify-content:space-between;align-items:center;font-size:20px}
-#remSt{font-size:13px;color:var(--dim);margin-top:6px}
-@media(max-width:900px){.two,.str,.mstage,.mgrid{grid-template-columns:minmax(0,1fr)}.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tgrid .card:last-child{grid-column:1/-1}.sgrid{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.srow{justify-content:center}.sgrid .kick{justify-content:center}}
-@media(max-width:600px){.tgrid,.ctl{grid-template-columns:minmax(0,1fr)}.ctl label{grid-template-columns:auto minmax(0,1fr) 84px}.part{grid-template-columns:36px minmax(0,1fr) auto}.part svg{width:32px;height:32px}.waf{gap:3px}.hs{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:12px}.sgrid .qrbox svg{width:min(190px,52vw)}}
-@media(max-width:700px){#start .qrbox{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.rv{opacity:1;transform:none}}
+#hud .btn{min-height:36px;padding:0 12px;font-size:15px}
+#remBtn{position:fixed;inset-inline-end:14px;bottom:16px;z-index:55;display:none;min-height:52px}
+@media(max-width:900px) and (pointer:coarse){#remBtn{display:inline-flex}.tstage{padding-bottom:84px}}
+#rem{position:fixed;inset:auto 0 0 0;z-index:85;background:#111;border-top:1px solid var(--line);border-radius:12px 12px 0 0;padding:18px 16px 22px;transform:translateY(105%);transition:transform .35s var(--ease)}
+#rem.on{transform:none}
+#rem .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+#rem .row .btn{min-height:58px}
+#rem h3{display:flex;justify-content:space-between;align-items:center;font-size:26px}
+#remSt{font-size:14px;color:var(--dim);margin-top:6px}
+
+/* view transitions: crossfades that answer an action */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(root){animation-name:vt-out}
+::view-transition-new(root){animation-name:vt-in}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+::view-transition-group(part-pic),::view-transition-group(part-name),::view-transition-group(mode-pic),::view-transition-group(mode-name){animation-duration:.32s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+html.local-vt::view-transition-old(root),html.local-vt::view-transition-new(root){animation:none}
+
+/* small screens */
+@media(max-width:900px){
+  .h-rise{left:50%}
+  .s-in,.p-grid,.st-detail,.m-grid,.mgrid,.s-head,.end .in{grid-template-columns:minmax(0,1fr)}
+  .tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .tgrid>.card:last-child{grid-column:1/-1;border-inline-start:0;border-top:1px solid var(--line)}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+  .st-card{grid-template-columns:120px minmax(0,1fr)}
+}
+@media(max-width:700px){#start .qrbox{display:none}.s-line{bottom:24px}}
+@media(max-width:600px){
+  body{font-size:17px}
+  .tgrid{grid-template-columns:minmax(0,1fr)}
+  .tgrid>.card+.card{border-inline-start:0;border-top:1px solid var(--line)}
+  .ctl{grid-template-columns:minmax(0,1fr)}
+  .ctl label{grid-template-columns:24px minmax(0,1fr) 84px}
+  .hs{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:12px}
+  .st-card{grid-template-columns:minmax(0,1fr)}
+  .ptile{max-width:180px}
+  .mem{flex-direction:column;gap:4px}
+  .t-note{display:none}
+  .vdots button{width:44px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+
+.h-line{transform:scaleX(0)}html.started .h-line{animation:draw 1.1s var(--ease) .25s forwards}@keyframes draw{to{transform:scaleX(1)}}
 </style>
 </head>
 <body>
 
 <div id="start">
-  <div class="sgrid">
-    <div class="qrbox"><div class="qrslot"></div><span data-t="scan">Scan to follow the presentation on your phone</span></div>
+  <div class="s-in">
     <div>
-      <p class="kick" data-t="course">Electrical Measurement and Measuring Instruments · 14 December 2026</p>
-      <div class="word" dir="ltr">Amphiclean <b>R4.4</b></div>
-      <p class="lede" data-t="startLede">An amphibious rover that collects litter on land and in water. Built and tested by our team of four.</p>
+      <p class="s-course" data-t="course">Electrical Measurement and Measuring Instruments, 14 December 2026</p>
+      <h1 class="s-word" dir="ltr">Amphiclean R4.4</h1>
+      <p class="s-lede" data-t="startLede">An amphibious rover that collects litter on land and in water. Built and tested by our team of four.</p>
       <div class="srow">
         <button class="btn go" id="goBtn" type="button" data-t="startBtn">Start presentation</button>
         <button class="btn" id="sndStart" type="button" aria-pressed="false"><span data-t="sound">Sound</span>: <b id="sndStartState">off</b></button>
         <button class="btn" type="button" data-lang>العربية</button>
       </div>
     </div>
+    <div class="qrbox"><div class="qrslot"></div><span data-t="scan">Scan to follow the presentation on your phone</span></div>
   </div>
+  <div class="s-line"></div>
 </div>
 <div id="boot" aria-live="polite"><div id="bootTxt"></div></div>
 
 <nav>
-  <a class="logo" href="#hero" dir="ltr">Amphiclean <b>R4.4</b></a>
-  <span class="clock" id="clock" title="Presentation timer">00:00</span>
+  <a class="logo" href="#hero" dir="ltr">Amphiclean R4.4</a>
   <span class="live" data-t="built">Built and tested</span>
   <div class="links"><a href="#turn" data-t="nTurn">360°</a><a href="#problem" data-t="nWhy">Why</a><a href="#structure" data-t="nStr">Structure</a><a href="#modes" data-t="nModes">Modes</a><a href="#measure" data-t="nMeas">Measurements</a><a href="#parts" data-t="nParts">Parts</a><a href="#team" data-t="nTeam">Team</a></div>
   <div class="acts">
+    <span class="clock" id="clock" title="Presentation timer">00:00</span>
     <button class="btn" id="sndBtn" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="sndWave" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" opacity=".3"/></svg></button>
     <button class="btn" type="button" data-lang>العربية</button>
     <button class="btn" id="qrBtn" type="button">QR</button>
@@ -218,58 +314,56 @@ html.pres .sec{min-height:100vh;min-height:100svh;display:grid;align-content:cen
   </div>
 </nav>
 <button id="mini" type="button" aria-label="Show the QR code large"><div class="qrslot"></div><span data-t="scanShort">Scan me</span></button>
+<div id="wl" aria-hidden="true"></div>
 
 <section id="hero" aria-label="Amphiclean R4.4">
-  <i class="stop mk" style="top:0"></i><i class="stop mk" style="top:100vh"></i><i class="stop mk" style="top:220vh"></i>
+  <i class="stop mk" style="top:0"></i><i class="stop mk" style="top:110vh"></i>
   <div class="stick">
-    <div class="beam"></div><div class="pool"></div>
-    <div class="hint"><button class="pwr" id="pwr" type="button" aria-label="Power on the rover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 7a8 8 0 1 0 11.4 0"/></svg></button><span data-t="power">Switch on, or scroll</span></div>
-    <div class="ttl"><p class="kick" data-t="meet">Meet</p><h1 dir="ltr">Amphiclean <b>R4.4</b></h1></div>
-    <img class="rover" src="rover-hero.png" alt="Amphiclean R4.4 render">
-    <div class="tag2"><p data-t="tagline">An amphibious rover built to collect marine litter, working both on land and in water.</p><span class="pill" data-t="built">Built and tested</span></div>
+    <h1 class="h-word" dir="ltr">Amphiclean R4.4</h1>
+    <div class="h-water"><div class="h-rise"><img class="rover" src="rover-hero.png" alt="Amphiclean R4.4 render" width="396" height="271"></div></div>
+    <div class="h-line"></div>
+    <button class="pwr" id="pwr" type="button"><span data-t="power">Scroll or click to begin</span></button>
+    <div class="h-foot"><p data-t="tagline">An amphibious rover built to collect marine litter, working both on land and in water.</p><span class="pill" data-t="built">Built and tested</span></div>
   </div>
 </section>
 
-<section id="turn" aria-label="360° walk-around">
+<section id="turn" aria-label="360° view">
   <i class="stop mk" style="top:0"></i><i class="stop mk" style="top:100vh"></i><i class="stop mk" style="top:200vh"></i><i class="stop mk" style="top:300vh"></i>
   <div class="stick tstage">
-    <div class="thead"><div><p class="kick" data-t="k0">360° view</p><h2 data-t="turnH">See it from every side</h2></div><p class="lede" data-t="turnLede">Keep scrolling to walk around the rover.</p></div>
+    <div class="t-head"><h2 data-t="turnH">See it from every side</h2><p class="lede" data-t="turnLede">Keep scrolling to walk around the rover.</p></div>
     <div class="mon" id="mon" dir="ltr">
       <img src="rover-view-1.jpg" alt="Amphiclean R4.4 render, front view"><img src="rover-view-2.jpg" alt="Amphiclean R4.4 render, side view" loading="lazy"><img src="rover-view-3.jpg" alt="Amphiclean R4.4 render, rear view" loading="lazy"><img src="rover-view-4.jpg" alt="Amphiclean R4.4 render, view from above" loading="lazy">
-      <span class="tag3 l">360 view · <span data-t="render">Render</span></span>
-      <span class="vname" id="vname">Front</span>
     </div>
-    <div class="tbar"><div class="vdots" id="vdots"></div></div>
+    <div class="t-bar"><span class="vname" id="vname">Front</span><div class="vdots" id="vdots"></div><span class="t-note" data-t="render">Render</span></div>
   </div>
 </section>
 
 <section class="sec stop" id="problem">
-  <div class="in two">
-    <div class="rv">
-      <p class="kick" data-t="k1">The problem</p>
+  <div class="in p-grid">
+    <div class="waf" id="waf" role="img" aria-label="100 squares, 85 red"></div>
+    <div class="p-text">
       <div class="big"><span id="pct">≥0</span>%</div>
-      <h2 style="margin-top:14px" data-t="plastic">of total marine waste is plastic</h2>
+      <h2 data-t="plastic">of total marine waste is plastic</h2>
+      <p class="lede" data-t="probText">Litter collects where the sea meets the shore. Amphiclean R4.4 drives on land and floats in water, so it can pick up litter in both.</p>
+      <p class="small" data-t="dots">Each square is 1% of marine waste. Red squares are plastic.</p>
       <p class="src"><span data-t="source">Source: UNEP (2021),</span> <a href="https://www.unep.org/resources/pollution-solution-global-assessment-marine-litter-and-plastic-pollution" target="_blank" rel="noopener">From Pollution to Solution: a global assessment of marine litter and plastic pollution</a>.</p>
-    </div>
-    <div class="rv">
-      <p class="lede" style="margin-top:0" data-t="probText">Litter collects where the sea meets the shore. Amphiclean R4.4 drives on land and floats in water, so it can pick up litter in both.</p>
-      <div class="waf" id="waf" role="img" aria-label="100 dots, 85 red"></div>
-      <p class="small" style="margin-top:10px" data-t="dots">Each dot is 1% of marine waste. Red dots are plastic.</p>
     </div>
   </div>
 </section>
 
-<section class="sec stop" id="structure">
-  <div class="in">
-    <p class="kick rv" data-t="k2">Structure</p>
-    <h2 class="rv" data-t="strH">Take it apart</h2>
-    <p class="lede rv" data-t="strLede">Click a numbered point to see each part of the rover. Exploded view for visual reference only, not an assembly procedure.</p>
-    <div class="str">
-      <div class="fig hd rv" id="fig" dir="ltr"><img src="rover-exploded-hd.jpg" alt="Amphiclean R4.4 exploded view, for visual reference only, not an assembly procedure"></div>
-      <div class="card rv" aria-live="polite"><div class="ptile"><img id="hsImg" src="part-arm.png" alt=""></div>
-        <p class="kick" id="hsN" style="margin:0"></p>
-        <h3 class="t" id="hsT"></h3>
-        <p id="hsX" style="color:var(--soft)"></p>
+<section class="sec stop" id="structure" style="padding-inline:0">
+  <div class="in" style="padding-inline:var(--pad)">
+    <div class="s-head"><h2 data-t="strH">Take it apart</h2><p class="lede" data-t="strLede">Click a numbered point to see each part of the rover. Exploded view for visual reference only, not an assembly procedure.</p></div>
+  </div>
+  <div class="band"><div class="fig" id="fig" dir="ltr"><img src="rover-exploded-hd.jpg" alt="Amphiclean R4.4 exploded view, for visual reference only, not an assembly procedure" width="1680" height="944" loading="lazy"></div></div>
+  <div class="in st-detail" style="padding-inline:var(--pad)" aria-live="polite">
+    <ol class="hs-list" id="hsList"></ol>
+    <div class="st-card">
+      <div class="ptile"><img id="hsImg" src="part-arm.png" alt=""></div>
+      <div>
+        <p class="meta" id="hsN"></p>
+        <h3 id="hsT"></h3>
+        <p id="hsX"></p>
         <div class="chips" id="hsP"></div>
         <div class="pager"><button class="btn" id="hsPrev" type="button" aria-label="Previous part">‹</button><button class="btn" id="hsNext" type="button" aria-label="Next part">›</button></div>
       </div>
@@ -279,16 +373,15 @@ html.pres .sec{min-height:100vh;min-height:100svh;display:grid;align-content:cen
 
 <section class="sec stop" id="modes">
   <div class="in">
-    <p class="kick rv" data-t="k3">Operating modes</p>
-    <h2 class="rv" data-t="modesH">Four operating modes</h2>
-    <div class="mstage rv">
+    <div class="s-head"><h2 data-t="modesH">Four operating modes</h2><p class="lede" data-t="estopNote">On-screen demo of the AB6-A emergency stop switch in our parts list.</p></div>
+    <div class="m-grid">
       <div class="mview" id="mview"><p class="lock" data-t="locked">Emergency stop: all motion locked</p></div>
-      <div class="card">
-        <p class="kick" style="margin:0" id="mNum"></p>
-        <div class="mtxt"><h3 id="mT"></h3><p style="color:var(--soft)" id="mX"></p></div>
+      <div class="m-side">
+        <p class="meta" id="mNum"></p>
+        <h3 id="mT"></h3>
+        <p id="mX"></p>
         <div class="pad" id="pad"></div>
         <button class="estop" id="estop" type="button" aria-pressed="false">EMERGENCY STOP</button>
-        <p class="small" style="margin-top:8px" data-t="estopNote">On-screen demo of the AB6-A emergency stop switch in our parts list.</p>
       </div>
     </div>
   </div>
@@ -296,36 +389,36 @@ html.pres .sec{min-height:100vh;min-height:100svh;display:grid;align-content:cen
 
 <section class="sec stop" id="measure">
   <div class="in">
-    <p class="kick rv" data-t="k4">Measurements</p>
-    <h2 class="rv" data-t="measH">Electrical measurements</h2>
-    <p class="lede rv" data-t="measLede">Two readings and one result: we measure the battery's voltage and current, then calculate power. Move the sliders and watch the meters.</p>
-    <div class="tgrid rv">
-      <div class="card dial"><svg viewBox="0 0 220 140" id="dV" role="img" aria-label="Voltmeter dial"></svg><h3 data-t="volt">Voltage · V</h3><p data-t="voltNote">Across the battery terminals · to be measured</p></div>
-      <div class="card dial"><svg viewBox="0 0 220 140" id="dI" role="img" aria-label="Ammeter dial"></svg><h3 data-t="curr">Current · I</h3><p data-t="currNote">In series with the battery supply · to be measured</p></div>
-      <div class="card dial" style="display:grid;align-content:center"><p class="small" data-t="powerLbl">Power · P = V × I</p><div class="res" id="pOut">24.0<small> W</small></div><p class="eq" id="pEq"></p><p class="small" style="margin-top:8px" data-t="calcNote">Calculated from the sliders</p></div>
-    </div>
-    <div class="card rv" style="margin-top:14px">
-      <p class="small" data-t="sample">Sample values to try the formula. Our real readings: to be measured.</p>
-      <div class="ctl" dir="ltr">
-        <label>V<input type="range" id="vR" min="0" max="25" step="0.1" value="12" aria-label="Voltage slider"><input type="number" id="vN" min="0" max="25" step="0.1" value="12" aria-label="Voltage in volts"></label>
-        <label>I<input type="range" id="iR" min="0" max="30" step="0.05" value="2" aria-label="Current slider"><input type="number" id="iN" min="0" max="30" step="0.05" value="2" aria-label="Current in amps"></label>
+    <div class="s-head"><h2 data-t="measH">Electrical measurements</h2><p class="lede" data-t="measLede">Two readings and one result: we measure the battery's voltage and current, then calculate power. Move the sliders and watch the meters.</p></div>
+    <div class="panel">
+      <div class="tgrid">
+        <div class="card dial"><svg viewBox="0 0 220 140" id="dV" role="img" aria-label="Voltmeter dial"></svg><h3 data-t="volt">Voltage (V)</h3><p data-t="voltNote">Across the battery terminals, to be measured</p></div>
+        <div class="card dial"><svg viewBox="0 0 220 140" id="dI" role="img" aria-label="Ammeter dial"></svg><h3 data-t="curr">Current (I)</h3><p data-t="currNote">In series with the battery supply, to be measured</p></div>
+        <div class="card dial" style="display:grid;align-content:center"><p class="small" data-t="powerLbl">Power, P = V × I</p><div class="res" id="pOut">24.0<small> W</small></div><p class="eq" id="pEq"></p><p class="small" style="margin-top:8px" data-t="calcNote">Calculated from the sliders</p></div>
       </div>
-      <p class="small" style="margin-top:10px" data-t="ranges">Meter ranges follow two parts in our list: the 0–25V voltage sensor and the ACS712 30A current sensor.</p>
+      <div class="ctlp">
+        <p class="small" data-t="sample">Sample values to try the formula. Our real readings: to be measured.</p>
+        <div class="ctl" dir="ltr">
+          <label>V<input type="range" id="vR" min="0" max="25" step="0.1" value="12" aria-label="Voltage slider"><input type="number" id="vN" min="0" max="25" step="0.1" value="12" aria-label="Voltage in volts"></label>
+          <label>I<input type="range" id="iR" min="0" max="30" step="0.05" value="2" aria-label="Current slider"><input type="number" id="iN" min="0" max="30" step="0.05" value="2" aria-label="Current in amps"></label>
+        </div>
+        <p class="small" style="margin-top:12px" data-t="ranges">Meter ranges follow two parts in our list: the 0–25V voltage sensor and the ACS712 30A current sensor.</p>
+      </div>
     </div>
-    <div class="mgrid rv">
-      <div class="card"><h3 data-t="howH">How we connect the meters</h3><p style="color:var(--soft);margin-top:10px" data-t="howTxt">The voltmeter goes across the battery terminals (in parallel). The ammeter goes in series, so all the battery current flows through it.</p></div>
-      <div class="card"><svg class="circ" viewBox="10 20 480 206" role="img" aria-label="Circuit: voltmeter across the battery terminals; ammeter in series between the battery and the rover">
+    <div class="mgrid">
+      <div><h3 data-t="howH">How we connect the meters</h3><p class="lede" style="margin-top:16px" data-t="howTxt">The voltmeter goes across the battery terminals (in parallel). The ammeter goes in series, so all the battery current flows through it.</p></div>
+      <div><svg class="circ" viewBox="10 20 480 206" role="img" aria-label="Circuit: voltmeter across the battery terminals; ammeter in series between the battery and the rover">
         <g fill="none" stroke="#5a5a5a" stroke-width="3"><path d="M150 95 V50 H264 M316 50 H440 V85 M440 145 V190 H150 V135"/></g>
         <g fill="none" stroke="#f2392d" stroke-width="2.5" stroke-dasharray="6 6"><path d="M60 89 V50 H150 M60 141 V190 H150"/></g>
         <circle cx="150" cy="50" r="5" fill="#f2392d"/><circle cx="150" cy="190" r="5" fill="#f2392d"/>
         <g stroke="#f5f5f5"><path d="M126 95 H174" stroke-width="4"/><path d="M138 107 H162" stroke-width="7"/><path d="M126 121 H174" stroke-width="4"/><path d="M138 133 H162" stroke-width="7"/></g>
-        <text x="182" y="100" fill="#f5f5f5" font-family="IBM Plex Sans,sans-serif" font-size="16" font-weight="700">+</text>
-        <text x="182" y="120" fill="#b9b9b9" font-family="IBM Plex Sans,IBM Plex Sans Arabic,sans-serif" font-size="14" id="cB">Battery</text>
-        <circle cx="290" cy="50" r="26" fill="#0e0e0e" stroke="#f2392d" stroke-width="3"/><text x="290" y="59" text-anchor="middle" fill="#f2392d" font-family="IBM Plex Sans,sans-serif" font-weight="600" font-size="24">A</text>
-        <text x="290" y="98" text-anchor="middle" fill="#b9b9b9" font-family="IBM Plex Sans,IBM Plex Sans Arabic,sans-serif" font-size="13" id="cA">Ammeter in series</text>
-        <circle cx="60" cy="115" r="26" fill="#0e0e0e" stroke="#f2392d" stroke-width="3"/><text x="60" y="124" text-anchor="middle" fill="#f2392d" font-family="IBM Plex Sans,sans-serif" font-weight="600" font-size="24">V</text>
-        <text x="20" y="218" fill="#b9b9b9" font-family="IBM Plex Sans,IBM Plex Sans Arabic,sans-serif" font-size="13" id="cV">Voltmeter across the battery terminals</text>
-        <rect x="400" y="85" width="80" height="60" rx="10" fill="#161616" stroke="#f5f5f5" stroke-width="3"/><text x="440" y="120" text-anchor="middle" fill="#f5f5f5" font-family="IBM Plex Sans,IBM Plex Sans Arabic,sans-serif" font-size="15" font-weight="600" id="cR">Rover</text>
+        <text x="182" y="100" fill="#f5f5f5" font-family="Barlow,sans-serif" font-size="16" font-weight="700">+</text>
+        <text x="182" y="120" fill="#b9b9b9" font-family="Barlow,Noto Sans Arabic,sans-serif" font-size="14" id="cB">Battery</text>
+        <circle cx="290" cy="50" r="26" fill="#000" stroke="#f2392d" stroke-width="3"/><text x="290" y="59" text-anchor="middle" fill="#f2392d" font-family="Barlow,sans-serif" font-weight="600" font-size="24">A</text>
+        <text x="290" y="98" text-anchor="middle" fill="#b9b9b9" font-family="Barlow,Noto Sans Arabic,sans-serif" font-size="13" id="cA">Ammeter in series</text>
+        <circle cx="60" cy="115" r="26" fill="#000" stroke="#f2392d" stroke-width="3"/><text x="60" y="124" text-anchor="middle" fill="#f2392d" font-family="Barlow,sans-serif" font-weight="600" font-size="24">V</text>
+        <text x="20" y="218" fill="#b9b9b9" font-family="Barlow,Noto Sans Arabic,sans-serif" font-size="13" id="cV">Voltmeter across the battery terminals</text>
+        <rect x="400" y="85" width="80" height="60" rx="10" fill="#000" stroke="#f5f5f5" stroke-width="3"/><text x="440" y="120" text-anchor="middle" fill="#f5f5f5" font-family="Barlow,Noto Sans Arabic,sans-serif" font-size="15" font-weight="600" id="cR">Rover</text>
       </svg></div>
     </div>
   </div>
@@ -333,32 +426,30 @@ html.pres .sec{min-height:100vh;min-height:100svh;display:grid;align-content:cen
 
 <section class="sec stop" id="parts">
   <div class="in">
-    <p class="kick rv" data-t="k5">Parts</p>
-    <h2 class="rv" data-t="partsH">Every part on board</h2>
-    <p class="lede rv" id="psum"></p>
-    <div class="ptools rv" id="ptools"><input id="q" type="search" aria-label="Search parts"></div>
+    <div class="s-head"><h2 data-t="partsH">Every part on board</h2><p class="lede" id="psum"></p></div>
+    <div class="ptools" id="ptools"><input id="q" type="search" aria-label="Search parts"></div>
     <div class="pgrid" id="pgrid"></div>
   </div>
 </section>
 
 <section class="sec stop" id="team">
   <div class="in">
-    <p class="kick rv" data-t="k6">Team</p>
-    <h2 class="rv" data-t="teamH">Built by four</h2>
-    <p class="lede rv" data-t="teamLede">Electrical Measurement and Measuring Instruments · 14 December 2026 · Speakers: TBC</p>
+    <div class="s-head"><h2 data-t="teamH">Built by four</h2><p class="lede" data-t="teamLede">Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: TBC</p></div>
     <div class="tg" id="tg"></div>
   </div>
 </section>
 
 <section class="sec end stop" id="end">
   <div class="in">
-    <h2 class="rv" id="thanks">Thank <b>you</b></h2>
-    <p class="lede rv" style="margin:16px auto 0;font-size:22px" data-t="questions">Questions?</p>
-    <div style="margin-top:34px"><div class="qrbox"><div class="qrslot"></div><span data-t="scanKeep">Scan to keep this website on your phone</span></div></div>
+    <div>
+      <h2 id="thanks">Thank you</h2>
+      <p class="lede" data-t="questions">Questions?</p>
+    </div>
+    <div class="qrbox"><div class="qrslot"></div><span data-t="scanKeep">Scan to keep this website on your phone</span></div>
   </div>
 </section>
 
-<footer><span dir="ltr">AMPHICLEAN R4.4 · Mahmoud Maher, Abdelrahman Ibrahim, Abdelrahman Adel, Saifeldin Sameh</span><span data-t="foot">Electrical Measurement and Measuring Instruments · 14 December 2026 · Built and tested</span></footer>
+<footer><span dir="ltr">Amphiclean R4.4. Mahmoud Maher, Abdelrahman Ibrahim, Abdelrahman Adel, Saifeldin Sameh</span><span data-t="foot">Electrical Measurement and Measuring Instruments, 14 December 2026. Built and tested</span></footer>
 
 <div id="qrm" role="dialog" aria-modal="true" aria-label="QR code"><div><div class="qrbox"><div class="qrslot"></div><span data-t="scan">Scan to follow the presentation on your phone</span></div><p style="margin-top:18px"><button class="btn" id="qrClose" type="button" data-t="close">Close</button></p></div></div>
 <div id="hud"><span id="hudN">1 / 1</span><button class="btn" id="hudPrev" type="button" aria-label="Previous">‹</button><button class="btn" id="hudNext" type="button" aria-label="Next">›</button><button class="btn" id="hudExit" type="button" data-t="exit">Exit</button></div>
@@ -382,11 +473,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ICONS=window.AC_ICONS||{};
 const root=document.documentElement;
+const vt=(f,local)=>{if(!document.startViewTransition||reduce){f();return}if(local)root.classList.add('local-vt');const x=document.startViewTransition(f);x.finished.finally(()=>root.classList.remove('local-vt'))};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 /* ---------- words (English / Arabic) ---------- */
-const T={en:{scan:'Scan to follow the presentation on your phone',scanShort:'Scan me',scanKeep:'Scan to keep this website on your phone',course:'Electrical Measurement and Measuring Instruments · 14 December 2026',startLede:'An amphibious rover that collects litter on land and in water. Built and tested by our team of four.',startBtn:'Start presentation',sound:'Sound',on:'on',off:'off',built:'Built and tested',nWhy:'Why',nStr:'Structure',nModes:'Modes',nMeas:'Measurements',nParts:'Parts',nTeam:'Team',nTurn:'360°',k0:'360° view',turnH:'See it from every side',turnLede:'Keep scrolling to walk around the rover.',render:'Render',views:['Front','Side','Rear','From above'],view:'View',present:'Present',power:'Switch on, or scroll',meet:'Meet',tagline:'An amphibious rover built to collect marine litter, working both on land and in water.',k1:'The problem',plastic:'of total marine waste is plastic',source:'Source: UNEP (2021),',probText:'Litter collects where the sea meets the shore. Amphiclean R4.4 drives on land and floats in water, so it can pick up litter in both.',dots:'Each dot is 1% of marine waste. Red dots are plastic.',k2:'Structure',strH:'Take it apart',strLede:'Click a numbered point to see each part of the rover. Exploded view for visual reference only, not an assembly procedure.',part:'Part',of:'of',showList:'Show in parts list →',k3:'Operating modes',modesH:'Four operating modes',mode:'Mode',locked:'Emergency stop: all motion locked',estop:'EMERGENCY STOP',estopOn:'RELEASE E-STOP',estopNote:'On-screen demo of the AB6-A emergency stop switch in our parts list.',k4:'Measurements',measH:'Electrical measurements',measLede:"Two readings and one result: we measure the battery's voltage and current, then calculate power. Move the sliders and watch the meters.",volt:'Voltage · V',voltNote:'Across the battery terminals · to be measured',curr:'Current · I',currNote:'In series with the battery supply · to be measured',powerLbl:'Power · P = V × I',calcNote:'Calculated from the sliders',sample:'Sample values to try the formula. Our real readings: to be measured.',ranges:'Meter ranges follow two parts in our list: the 0–25V voltage sensor and the ACS712 30A current sensor.',howH:'How we connect the meters',howTxt:'The voltmeter goes across the battery terminals (in parallel). The ammeter goes in series, so all the battery current flows through it.',cB:'Battery',cA:'Ammeter in series',cV:'Voltmeter across the battery terminals',cR:'Rover',k5:'Parts',partsH:'Every part on board',psum:(n,c)=>`${n} kinds of part and ${c} counted pieces, plus the sets. Use the buttons or search to filter.`,all:'All',cats:['Electronics','Sensors','Motion','Mechanical and power'],search:'Search parts, e.g. servo',set:'Set',none:'No part matches',safeN:'Power supply, compatible charger, protection and wiring',safeC:'Must be selected and reviewed by a qualified adult or technician.',k6:'Team',teamH:'Built by four',teamLede:'Electrical Measurement and Measuring Instruments · 14 December 2026 · Speakers: TBC',member:'Team member',thanks:'Thank <b>you</b>',questions:'Questions?',foot:'Electrical Measurement and Measuring Instruments · 14 December 2026 · Built and tested',close:'Close',exit:'Exit',remote:'Remote',prev:'‹ Back',next:'Next ›',powerBtn:'Power on',estopShort:'E-STOP',remLinked:n=>`Linked: ${n} screens open. The buttons move every screen you control.`,remLocal:'Controls this screen.',boot:[],online:'online'},
-ar:{scan:'امسح الكود لمتابعة العرض على هاتفك',scanShort:'امسحني',scanKeep:'امسح الكود لتحتفظ بالموقع على هاتفك',course:'Electrical Measurement and Measuring Instruments · 14 ديسمبر 2026',startLede:'روبوت برمائي يجمع المخلفات على اليابسة وفي الماء. بناه واختبره فريقنا المكوّن من أربعة.',startBtn:'ابدأ العرض',sound:'الصوت',on:'يعمل',off:'متوقف',built:'تم البناء والاختبار',nWhy:'لماذا',nStr:'الهيكل',nModes:'الأوضاع',nMeas:'القياسات',nParts:'القطع',nTeam:'الفريق',nTurn:'360°',k0:'منظر 360°',turnH:'شاهده من كل الجهات',turnLede:'استمر في التمرير لتدور حول الروبوت.',render:'تصميم ثلاثي الأبعاد',views:['من الأمام','من الجانب','من الخلف','من الأعلى'],view:'منظر',present:'عرض',power:'شغّله، أو مرّر لأسفل',meet:'تعرّف على',tagline:'روبوت برمائي بنيناه لجمع المخلفات البحرية، ويعمل على اليابسة وفي الماء.',k1:'المشكلة',plastic:'من إجمالي المخلفات البحرية بلاستيك',source:'المصدر: برنامج الأمم المتحدة للبيئة (2021)،',probText:'تتجمع المخلفات حيث يلتقي البحر بالشاطئ. يسير Amphiclean R4.4 على اليابسة ويطفو في الماء، فيلتقط المخلفات في الحالتين.',dots:'كل نقطة تساوي 1% من المخلفات البحرية. النقاط الحمراء بلاستيك.',k2:'الهيكل',strH:'فكّكه',strLede:'اضغط على أي نقطة مرقّمة لترى كل جزء من الروبوت. المنظر المفكك للتوضيح فقط، وليس خطوات تجميع.',part:'الجزء',of:'من',showList:'اعرضها في قائمة القطع ←',k3:'أوضاع التشغيل',modesH:'أربعة أوضاع تشغيل',mode:'الوضع',locked:'إيقاف الطوارئ: كل الحركة متوقفة',estop:'إيقاف الطوارئ',estopOn:'إلغاء إيقاف الطوارئ',estopNote:'محاكاة على الشاشة لزر الطوارئ AB6-A الموجود في قائمة القطع.',k4:'القياسات',measH:'القياسات الكهربية',measLede:'قراءتان ونتيجة واحدة: نقيس جهد البطارية وتيارها، ثم نحسب القدرة. حرّك المؤشرات وشاهد العدادات.',volt:'الجهد (V)',voltNote:'على طرفي البطارية · سيتم قياسه',curr:'التيار (I)',currNote:'على التوالي مع مصدر البطارية · سيتم قياسه',powerLbl:'القدرة: P = V × I',calcNote:'محسوبة من المؤشرات',sample:'قيم تجريبية لتجربة المعادلة. قراءاتنا الحقيقية: سيتم قياسها.',ranges:'مدى العدادات يطابق جزأين في قائمتنا: حساس الجهد 0–25V وحساس التيار ACS712 30A.',howH:'كيف نوصّل العدادات',howTxt:'يوصَّل الفولتميتر على طرفي البطارية (على التوازي). ويوصَّل الأميتر على التوالي، فيمر فيه كل تيار البطارية.',cB:'البطارية',cA:'أميتر على التوالي',cV:'فولتميتر على طرفي البطارية',cR:'الروبوت',k5:'القطع',partsH:'كل قطعة على متن الروبوت',psum:(n,c)=>`${n} نوعًا من القطع و${c} قطعة معدودة، بالإضافة إلى المجموعات. استخدم الأزرار أو البحث للتصفية.`,all:'الكل',cats:['الإلكترونيات','الحساسات','الحركة','الميكانيكا والطاقة'],search:'ابحث عن قطعة، مثل servo',set:'مجموعة',none:'لا توجد قطعة مطابقة لـ',safeN:'مصدر الطاقة والشاحن المتوافق والحماية والتوصيلات',safeC:'يجب أن يختارها ويراجعها شخص بالغ مؤهل أو فني.',k6:'الفريق',teamH:'بناه أربعة',teamLede:'Electrical Measurement and Measuring Instruments · 14 ديسمبر 2026 · المتحدثون: يُحدَّد لاحقًا',member:'عضو الفريق',thanks:'شكرًا <b>لكم.</b>',questions:'أسئلة؟',foot:'Electrical Measurement and Measuring Instruments · 14 ديسمبر 2026 · تم البناء والاختبار',close:'إغلاق',exit:'خروج',remote:'الريموت',prev:'› السابق',next:'التالي ‹',powerBtn:'تشغيل',estopShort:'طوارئ',remLinked:n=>`متصل: ${n} شاشات مفتوحة. الأزرار تحرّك كل شاشة تتحكم فيها.`,remLocal:'يتحكم في هذه الشاشة.',boot:[],online:'يعمل'}};
+const T={en:{scan:'Scan to follow the presentation on your phone',scanShort:'Scan me',scanKeep:'Scan to keep this website on your phone',course:'Electrical Measurement and Measuring Instruments, 14 December 2026',startLede:'An amphibious rover that collects litter on land and in water. Built and tested by our team of four.',startBtn:'Start presentation',sound:'Sound',on:'on',off:'off',built:'Built and tested',nWhy:'Why',nStr:'Structure',nModes:'Modes',nMeas:'Measurements',nParts:'Parts',nTeam:'Team',nTurn:'360°',k0:'360° view',turnH:'See it from every side',turnLede:'Keep scrolling to walk around the rover.',render:'Render',views:['Front','Side','Rear','From above'],view:'View',present:'Present',power:'Scroll or click to begin',meet:'Meet',tagline:'An amphibious rover built to collect marine litter, working both on land and in water.',k1:'The problem',plastic:'of total marine waste is plastic',source:'Source: UNEP (2021),',probText:'Litter collects where the sea meets the shore. Amphiclean R4.4 drives on land and floats in water, so it can pick up litter in both.',dots:'Each square is 1% of marine waste. Red squares are plastic.',k2:'Structure',strH:'Take it apart',strLede:'Click a numbered point to see each part of the rover. Exploded view for visual reference only, not an assembly procedure.',part:'Part',of:'of',showList:'Show in parts list →',k3:'Operating modes',modesH:'Four operating modes',mode:'Mode',locked:'Emergency stop: all motion locked',estop:'EMERGENCY STOP',estopOn:'RELEASE E-STOP',estopNote:'On-screen demo of the AB6-A emergency stop switch in our parts list.',k4:'Measurements',measH:'Electrical measurements',measLede:"Two readings and one result: we measure the battery's voltage and current, then calculate power. Move the sliders and watch the meters.",volt:'Voltage (V)',voltNote:'Across the battery terminals, to be measured',curr:'Current (I)',currNote:'In series with the battery supply, to be measured',powerLbl:'Power, P = V × I',calcNote:'Calculated from the sliders',sample:'Sample values to try the formula. Our real readings: to be measured.',ranges:'Meter ranges follow two parts in our list: the 0–25V voltage sensor and the ACS712 30A current sensor.',howH:'How we connect the meters',howTxt:'The voltmeter goes across the battery terminals (in parallel). The ammeter goes in series, so all the battery current flows through it.',cB:'Battery',cA:'Ammeter in series',cV:'Voltmeter across the battery terminals',cR:'Rover',k5:'Parts',partsH:'Every part on board',psum:(n,c)=>`${n} kinds of part and ${c} counted pieces, plus the sets. Use the buttons or search to filter.`,all:'All',cats:['Electronics','Sensors','Motion','Mechanical and power'],search:'Search parts, e.g. servo',set:'Set',none:'No part matches',safeN:'Power supply, compatible charger, protection and wiring',safeC:'Must be selected and reviewed by a qualified adult or technician.',k6:'Team',teamH:'Built by four',teamLede:'Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: TBC',member:'Team member',thanks:'Thank you',questions:'Questions?',foot:'Electrical Measurement and Measuring Instruments, 14 December 2026. Built and tested',close:'Close',exit:'Exit',remote:'Remote',prev:'‹ Back',next:'Next ›',powerBtn:'Power on',estopShort:'E-STOP',remLinked:n=>`Linked: ${n} screens open. The buttons move every screen you control.`,remLocal:'Controls this screen.',boot:[],online:'online'},
+ar:{scan:'امسح الكود لمتابعة العرض على هاتفك',scanShort:'امسحني',scanKeep:'امسح الكود لتحتفظ بالموقع على هاتفك',course:'Electrical Measurement and Measuring Instruments, 14 ديسمبر 2026',startLede:'روبوت برمائي يجمع المخلفات على اليابسة وفي الماء. بناه واختبره فريقنا المكوّن من أربعة.',startBtn:'ابدأ العرض',sound:'الصوت',on:'يعمل',off:'متوقف',built:'تم البناء والاختبار',nWhy:'لماذا',nStr:'الهيكل',nModes:'الأوضاع',nMeas:'القياسات',nParts:'القطع',nTeam:'الفريق',nTurn:'360°',k0:'منظر 360°',turnH:'شاهده من كل الجهات',turnLede:'استمر في التمرير لتدور حول الروبوت.',render:'تصميم ثلاثي الأبعاد',views:['من الأمام','من الجانب','من الخلف','من الأعلى'],view:'منظر',present:'عرض',power:'مرّر أو اضغط للبدء',meet:'تعرّف على',tagline:'روبوت برمائي بنيناه لجمع المخلفات البحرية، ويعمل على اليابسة وفي الماء.',k1:'المشكلة',plastic:'من إجمالي المخلفات البحرية بلاستيك',source:'المصدر: برنامج الأمم المتحدة للبيئة (2021)،',probText:'تتجمع المخلفات حيث يلتقي البحر بالشاطئ. يسير Amphiclean R4.4 على اليابسة ويطفو في الماء، فيلتقط المخلفات في الحالتين.',dots:'كل مربع يساوي 1% من المخلفات البحرية. المربعات الحمراء بلاستيك.',k2:'الهيكل',strH:'فكّكه',strLede:'اضغط على أي نقطة مرقّمة لترى كل جزء من الروبوت. المنظر المفكك للتوضيح فقط، وليس خطوات تجميع.',part:'الجزء',of:'من',showList:'اعرضها في قائمة القطع ←',k3:'أوضاع التشغيل',modesH:'أربعة أوضاع تشغيل',mode:'الوضع',locked:'إيقاف الطوارئ: كل الحركة متوقفة',estop:'إيقاف الطوارئ',estopOn:'إلغاء إيقاف الطوارئ',estopNote:'محاكاة على الشاشة لزر الطوارئ AB6-A الموجود في قائمة القطع.',k4:'القياسات',measH:'القياسات الكهربية',measLede:'قراءتان ونتيجة واحدة: نقيس جهد البطارية وتيارها، ثم نحسب القدرة. حرّك المؤشرات وشاهد العدادات.',volt:'الجهد (V)',voltNote:'على طرفي البطارية, سيتم قياسه',curr:'التيار (I)',currNote:'على التوالي مع مصدر البطارية, سيتم قياسه',powerLbl:'القدرة: P = V × I',calcNote:'محسوبة من المؤشرات',sample:'قيم تجريبية لتجربة المعادلة. قراءاتنا الحقيقية: سيتم قياسها.',ranges:'مدى العدادات يطابق جزأين في قائمتنا: حساس الجهد 0–25V وحساس التيار ACS712 30A.',howH:'كيف نوصّل العدادات',howTxt:'يوصَّل الفولتميتر على طرفي البطارية (على التوازي). ويوصَّل الأميتر على التوالي، فيمر فيه كل تيار البطارية.',cB:'البطارية',cA:'أميتر على التوالي',cV:'فولتميتر على طرفي البطارية',cR:'الروبوت',k5:'القطع',partsH:'كل قطعة على متن الروبوت',psum:(n,c)=>`${n} نوعًا من القطع و${c} قطعة معدودة، بالإضافة إلى المجموعات. استخدم الأزرار أو البحث للتصفية.`,all:'الكل',cats:['الإلكترونيات','الحساسات','الحركة','الميكانيكا والطاقة'],search:'ابحث عن قطعة، مثل servo',set:'مجموعة',none:'لا توجد قطعة مطابقة لـ',safeN:'مصدر الطاقة والشاحن المتوافق والحماية والتوصيلات',safeC:'يجب أن يختارها ويراجعها شخص بالغ مؤهل أو فني.',k6:'الفريق',teamH:'بناه أربعة',teamLede:'Electrical Measurement and Measuring Instruments, 14 ديسمبر 2026, المتحدثون: يُحدَّد لاحقًا',member:'عضو الفريق',thanks:'شكرًا لكم',questions:'أسئلة؟',foot:'Electrical Measurement and Measuring Instruments, 14 ديسمبر 2026, تم البناء والاختبار',close:'إغلاق',exit:'خروج',remote:'الريموت',prev:'› السابق',next:'التالي ‹',powerBtn:'تشغيل',estopShort:'طوارئ',remLinked:n=>`متصل: ${n} شاشات مفتوحة. الأزرار تحرّك كل شاشة تتحكم فيها.`,remLocal:'يتحكم في هذه الشاشة.',boot:[],online:'يعمل'}};
 let L=store.get('ac-lang')==='ar'?'ar':'en';
 const t=k=>T[L][k];
 
@@ -423,25 +515,21 @@ document.addEventListener('click',e=>{if(e.target.closest('.btn,.chip,.hs'))sfx.
 /* ---------- start screen, boot, clock ---------- */
 let started=false,t0=0;
 document.body.style.overflow='hidden';
-function begin(){if(started)return;started=true;$('#start').classList.add('gone');const boot=$('#boot'),bt=$('#bootTxt');
-  if(reduce){document.body.style.overflow='';t0=Date.now();return}
-  boot.classList.add('on');const lines=t('boot');bt.innerHTML='';
-  lines.forEach((s,i)=>setTimeout(()=>{const p=document.createElement('p'),mid=i>0&&i<lines.length-1;p.textContent=mid?`${s} ${'.'.repeat(Math.max(3,18-s.length))} `:s;if(mid){const sp=document.createElement('span');sp.textContent=t('online');p.append(sp)}if(i===lines.length-1)p.style.color='var(--or)';bt.append(p);i===lines.length-1?sfx.ok():sfx.beep()},i*330));
-  setTimeout(()=>{boot.classList.remove('on');document.body.style.overflow='';t0=Date.now();scrollTo(0,0)},lines.length*330+600)}
+function begin(){if(started)return;started=true;$('#start').classList.add('gone');document.body.style.overflow='';t0=Date.now();scrollTo(0,0);root.classList.add('started');sfx.ok()}
 $('#goBtn').onclick=begin;
-if(location.hash.length>1&&document.getElementById(location.hash.slice(1))){started=true;$('#start').classList.add('gone');document.body.style.overflow='';t0=Date.now()}
+if(location.hash.length>1&&document.getElementById(location.hash.slice(1))){started=true;$('#start').classList.add('gone');document.body.style.overflow='';t0=Date.now();root.classList.add('started')}
 setInterval(()=>{if(!t0)return;const s=Math.floor((Date.now()-t0)/1000);$('#clock').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`},1000);
 
 /* ---------- hero: scroll or power button ---------- */
 const hero=$('#hero');let tick=false;
-function onScroll(){tick=false;const r=hero.getBoundingClientRect(),p=cl(-r.top/(hero.offsetHeight-innerHeight));root.style.setProperty('--a',cl(p/.4).toFixed(3));root.style.setProperty('--b',cl((p-.62)/.3).toFixed(3));turnScroll();markStop()}
+function onScroll(){tick=false;const r=hero.getBoundingClientRect(),p=cl(-r.top/(hero.offsetHeight-innerHeight));root.style.setProperty('--a',cl((p-.04)/.46).toFixed(3));root.style.setProperty('--b',cl((p-.3)/.25).toFixed(3));root.style.setProperty('--prog',(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4));turnScroll();markStop()}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 const turn=$('#turn'),vimgs=$$('#mon img');let vcur=-1;
-$('#vdots').innerHTML=vimgs.map((_,i)=>`<button type="button" data-v="${i}" aria-label="View ${i+1}">${i+1}</button>`).join('');
+$('#vdots').innerHTML=vimgs.map((_,i)=>`<button type="button" data-v="${i}" aria-label="View ${i+1}"></button>`).join('');
 $('#vdots').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const m=$$('#turn .mk')[+b.dataset.v];scrollTo({top:topOf(m),behavior:reduce?'auto':'smooth'})};
 function turnName(){const v=Math.max(vcur,0);$('#vname').textContent=t('views')[v]}
 function turnScroll(){const r=turn.getBoundingClientRect(),p=cl(-r.top/(turn.offsetHeight-innerHeight)),f=p*(vimgs.length-1);
-  vimgs.forEach((im,k)=>{const d=f-k,o=cl(1-(Math.abs(d)-.18)/.64);im.style.opacity=o.toFixed(3);im.style.transform=reduce?'':`translateX(${(-d*4).toFixed(2)}%) scale(${(1.04-Math.abs(d)*.04).toFixed(3)})`});
+  vimgs.forEach((im,k)=>{const d=f-k,o=cl(1-(Math.abs(d)-.18)/.64);im.style.opacity=o.toFixed(3);im.style.transform=reduce?'':`translateX(${(-d*1.5).toFixed(2)}%) scale(${(1.02-Math.abs(d)*.02).toFixed(3)})`});
   const v=Math.round(f);if(v!==vcur){vcur=v;turnName();$$('#vdots button').forEach((b,i)=>b.classList.toggle('on',i===v));if(r.top<innerHeight&&r.bottom>0)tone(520+v*90,.06,'triangle',.03)}}
 turnScroll();
 function powerOn(){sfx.power();go(1)}
@@ -471,12 +559,13 @@ function lightParts(ids){lit=new Set(ids);filt=-1;$('#q').value='';renderTools()
 /* ---------- exploded hotspots ---------- */
 let hi=0;
 $('#fig').insertAdjacentHTML('beforeend',HS.map((h,i)=>`<button class="hs" type="button" style="left:${h.at[0]*100}%;top:${h.at[1]*100}%" data-i="${i}" aria-label="${esc(h.en[0])}">${i+1}</button>`).join(''));
-function showHs(i){hi=(i+HS.length)%HS.length;const h=HS[hi];$$('.hs').forEach((b,k)=>b.classList.toggle('on',k===hi));
+function showHs(i){hi=(i+HS.length)%HS.length;const h=HS[hi];$('#hsList').innerHTML=HS.map((x,k)=>`<li><button type="button" data-i="${k}" class="${k===hi?'on':''}" aria-current="${k===hi}"><span>${k+1}</span>${esc(x[L][0])}</button></li>`).join('');$$('.hs').forEach((b,k)=>b.classList.toggle('on',k===hi));
   $('#hsImg').src=h.img;$('#hsImg').alt=h[L][0];$('#hsN').textContent=`${t('part')} ${hi+1} ${t('of')} ${HS.length}`;$('#hsT').textContent=h[L][0];$('#hsX').textContent=h[L][1];
   $('#hsP').innerHTML=h.p.length?h.p.map(id=>`<button class="chip" type="button" dir="ltr" data-p="${id}">${PARTS[id].qty?PARTS[id].qty+' × ':''}${esc(PARTS[id].name)}</button>`).join('')+`<button class="chip" type="button" data-all="${h.p.join(',')}" style="color:var(--ink)">${esc(t('showList'))}</button>`:''}
-$('#fig').addEventListener('click',e=>{const b=e.target.closest('.hs');if(b)showHs(+b.dataset.i)});
+$('#fig').addEventListener('click',e=>{const b=e.target.closest('.hs');if(b)vt(()=>showHs(+b.dataset.i),1)});
+$('#hsList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)vt(()=>showHs(+b.dataset.i),1)});
 $('#hsP').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)lightParts(b.dataset.all?b.dataset.all.split(',').map(Number):[+b.dataset.p])});
-$('#hsPrev').onclick=()=>showHs(hi-1);$('#hsNext').onclick=()=>showHs(hi+1);
+$('#hsPrev').onclick=()=>vt(()=>showHs(hi-1),1);$('#hsNext').onclick=()=>vt(()=>showHs(hi+1),1);
 
 /* ---------- modes console ---------- */
 let mi=0,auto=true,mt,stopped=false;
@@ -485,15 +574,15 @@ function renderPad(){$('#pad').innerHTML=MODES.map((m,i)=>`<button class="btn${i
 function showMode(i,user){if(stopped)return;mi=(i+4)%4;$$('#pad .btn').forEach((b,k)=>b.classList.toggle('on',k===mi));$$('#mview div').forEach((d,k)=>d.classList.toggle('on',k===mi));
   $('#mNum').textContent=`${t('mode')} ${mi+1} / 4`;$('#mT').textContent=MODES[mi][L][0];$('#mX').textContent=MODES[mi][L][1];if(user)sfx.beep();
   clearTimeout(mt);if(auto&&!reduce)mt=setTimeout(()=>showMode(mi+1),4000)}
-$('#pad').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){auto=false;showMode(+b.dataset.m,true)}});
+$('#pad').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){auto=false;vt(()=>showMode(+b.dataset.m,true),1)}});
 function setStop(v){stopped=v;$('#mview').classList.toggle('stop',v);const b=$('#estop');b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);b.textContent=t(v?'estopOn':'estop');$$('#pad .btn').forEach(x=>x.disabled=v);if(v){clearTimeout(mt);sfx.alarm()}else sfx.ok()}
 $('#estop').onclick=()=>setStop(!stopped);
 
 /* ---------- telemetry: analog meters ---------- */
 function dialSVG(el,max,unit,ticks){const cx=110,cy=118,r=92;let g='';
   for(let k=0;k<=ticks*5;k++){const f=k/(ticks*5),a=Math.PI*(1-f),big=k%5===0,r1=big?r-14:r-8;g+=`<line x1="${(cx+r*Math.cos(a)).toFixed(1)}" y1="${(cy-r*Math.sin(a)).toFixed(1)}" x2="${(cx+r1*Math.cos(a)).toFixed(1)}" y2="${(cy-r1*Math.sin(a)).toFixed(1)}" stroke="${f>.8?'#f2392d':'#8a8a8a'}" stroke-width="${big?2.5:1.2}"/>`;
-    if(big){const v=Math.round(max*f),rt=r-28;g+=`<text x="${(cx+rt*Math.cos(a)).toFixed(1)}" y="${(cy-rt*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" fill="#b9b9b9" font-family="IBM Plex Sans,sans-serif" font-size="11">${v}</text>`}}
-  el.innerHTML=`<path d="M${cx-r} ${cy} A${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="#262626" stroke-width="3"/>${g}<text x="${cx}" y="${cy-30}" text-anchor="middle" fill="#f2392d" font-family="IBM Plex Sans,sans-serif" font-weight="600" font-size="22">${unit}</text><g class="needle" style="transform-origin:${cx}px ${cy}px"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r+6}" stroke="#f5f5f5" stroke-width="2.5" stroke-linecap="round"/></g><circle cx="${cx}" cy="${cy}" r="7" fill="#f2392d"/><text class="rd" x="${cx}" y="${cy+19}" text-anchor="middle" fill="#f5f5f5" font-family="JetBrains Mono,Consolas,monospace" font-size="13"></text>`}
+    if(big){const v=Math.round(max*f),rt=r-28;g+=`<text x="${(cx+rt*Math.cos(a)).toFixed(1)}" y="${(cy-rt*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" fill="#8e8e93" font-family="Barlow,sans-serif" font-size="12">${v}</text>`}}
+  el.innerHTML=`<path d="M${cx-r} ${cy} A${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="#2a2a2c" stroke-width="3"/>${g}<text x="${cx}" y="${cy-30}" text-anchor="middle" fill="#f2392d" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="26">${unit}</text><g class="needle" style="transform-origin:${cx}px ${cy}px"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r+6}" stroke="#f5f5f5" stroke-width="2.5" stroke-linecap="round"/></g><circle cx="${cx}" cy="${cy}" r="7" fill="#f2392d"/><text class="rd" x="${cx}" y="${cy+19}" text-anchor="middle" fill="#f5f5f5" font-family="Barlow,sans-serif" font-size="13"></text>`}
 dialSVG($('#dV'),25,'V',5);dialSVG($('#dI'),30,'A',6);
 const vR=$('#vR'),vN=$('#vN'),iR=$('#iR'),iN=$('#iN');
 function setNeedle(el,v,max,u,d){el.querySelector('.needle').style.transform=`rotate(${(-90+180*v/max).toFixed(1)}deg)`;el.querySelector('.rd').textContent=v.toFixed(d)+' '+u}
@@ -510,7 +599,7 @@ const qrm=$('#qrm');$('#qrBtn').onclick=()=>qrm.classList.add('on');$('#mini').o
 /* ---------- presenter mode ---------- */
 const stops=$$('.stop');const topOf=el=>el.getBoundingClientRect().top+scrollY;let cur=0;
 function markStop(){const y=scrollY+innerHeight*.35;cur=0;stops.forEach((s,i)=>{if(topOf(s)<=y)cur=i});$('#hudN').textContent=`${cur+1} / ${stops.length}`}
-function go(i){if(!started){begin()}cur=cl(i,0,stops.length-1);scrollTo({top:topOf(stops[cur]),behavior:reduce?'auto':'smooth'})}
+function go(i){if(!started){begin()}cur=cl(i,0,stops.length-1);const y=topOf(stops[cur]);if(root.classList.contains('pres'))vt(()=>scrollTo({top:y,behavior:'instant'}));else scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
 function pres(on){root.classList.toggle('pres',on);if(on){try{root.requestFullscreen?.().catch(()=>{})}catch(e){}markStop();go(cur)}else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}}
 $('#presBtn').onclick=()=>pres(true);$('#hudExit').onclick=()=>pres(false);
 $('#hudNext').onclick=()=>{markStop();go(cur+1)};$('#hudPrev').onclick=()=>{markStop();go(cur-1)};
@@ -543,7 +632,7 @@ function setLang(l){L=l;store.set('ac-lang',l);root.lang=l;root.dir=l==='ar'?'rt
   $$('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==='string')el.textContent=v});
   $$('[data-lang]').forEach(b=>b.textContent=l==='ar'?'English':'العربية');
   ['cB','cA','cV','cR'].forEach(id=>$('#'+id).textContent=t(id));$('#thanks').innerHTML=t('thanks');
-  $('#tg').innerHTML=TEAM.map(n=>`<div class="card mem"><div class="av">${n.split(' ').map(w=>w[0]).join('')}</div><b dir="ltr" style="text-align:start">${esc(n)}</b><span>${esc(t('member'))}</span></div>`).join('');
+  $('#tg').innerHTML=TEAM.map(n=>`<div class="mem"><b dir="ltr">${esc(n)}</b><span>${esc(t('member'))}</span></div>`).join('');
   $('#sndStartState').textContent=t(snd?'on':'off');$('#estop').textContent=t(stopped?'estopOn':'estop');
   renderTools();renderParts();showHs(hi);renderPad();showMode(mi);remStatus();turnName()}
 $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(L==='ar'?'en':'ar'));

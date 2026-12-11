@@ -113,9 +113,27 @@ html[lang=ar] .wblock b{font-family:var(--ad);font-weight:700;font-size:22px}
 
 /* modes */
 .modes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:center}
-.shot{position:relative;aspect-ratio:950/642;border-radius:22px;overflow:hidden;background:var(--studio)}
-.shot img{width:100%;height:100%;object-fit:cover}
-.ring{position:absolute;border:3px solid var(--red);border-radius:50%;pointer-events:none;transition:transform .45s var(--io),opacity .25s ease;left:0;top:0}
+.diag{position:relative;aspect-ratio:820/470;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;direction:ltr}
+.diag .side{display:block;width:100%;height:100%}
+.diag .front{position:absolute;top:12px;right:12px;width:24%;background:#000;border:1px solid var(--line);border-radius:14px}
+.vlab{fill:var(--dim);font:500 15px var(--f)}.front .vlab{font-size:17px}
+.gnd{stroke:#3a3a3d;stroke-width:2;stroke-dasharray:6 7}
+.body,.arm{fill:#1c1c1f;stroke:#f4f4f2;stroke-width:1.4;stroke-linejoin:round}
+.flt{fill:#e9e9e9;stroke:#000;stroke-width:1}.cage{fill:none;stroke:#111;stroke-width:3;stroke-linejoin:round}.cageo{fill:none;stroke:#111;stroke-width:3.5}
+.wh circle{fill:#111;stroke:#f4f4f2;stroke-width:1.4}.wh .hub{fill:var(--red);stroke:none}
+.rline{stroke:var(--red);stroke-width:4;stroke-linecap:round}
+.lamp{fill:#fff}.sonar{fill:#2a2a2d;stroke:#f4f4f2;stroke-width:1}
+.lcd{fill:#2b3a40;stroke:var(--red);stroke-width:3}.cam{fill:#111;stroke:var(--red);stroke-width:2}
+.bsk rect,.bsk path{fill:none;stroke:#f4f4f2;stroke-width:1.3}
+.rib{stroke:#55555a;stroke-width:3;stroke-linecap:round;stroke-dasharray:10 8}
+.scoop{fill:#1c1c1f;stroke:#f4f4f2;stroke-width:1.4;stroke-linejoin:round}.tine{stroke:var(--red);stroke-width:5;stroke-linecap:round}
+.pv{fill:var(--red);stroke:#000;stroke-width:1.5}
+.j{transition:transform .8s var(--io)}#aE{transition-delay:.07s}#aW{transition-delay:.14s}
+#bskF{transform-box:view-box;transform-origin:160px 92px;transition:transform .7s var(--io) .1s}
+.diag.tip #bskF{transform:rotate(38deg)}
+.drop circle{fill:#f4f4f2}.drop{opacity:0}
+.diag.tip .drop{animation:fall .9s cubic-bezier(.55,0,1,.45) .65s both}
+@keyframes fall{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1}100%{opacity:0;transform:translateY(40px)}}
 .seg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
 .seg button{position:relative;z-index:1;background:none;border:0;padding:11px 4px;font-size:15px;font-weight:600;cursor:pointer;color:var(--soft);transition:color .2s ease;border-radius:999px}
 .seg button[aria-pressed=true]{color:#fff}
@@ -376,10 +394,74 @@ html.pres .tact{display:none}html.pres #top{height:100svh;min-height:0;padding-t
   <div class="wrap">
     <h2 data-t="collectH">Four arm modes</h2>
     <div class="modes">
-      <div class="shot" id="shot"><img src="rover-final.webp" width="950" height="642" alt="" loading="lazy"><i class="ring" id="ring"></i></div>
+      <div class="diag" id="diag">
+        <svg class="side" viewBox="0 0 820 470" role="img" aria-label="Side view diagram of the rover. The arm moves to the selected mode." data-alt="diagAlt">
+          <text class="vlab" x="24" y="34" data-t="sideV">Side view</text>
+          <line x1="20" y1="412" x2="800" y2="412" class="gnd"/>
+          <g transform="translate(0 50)">
+            <!-- wheels -->
+            <g class="wh"><circle cx="340" cy="334" r="28"/><circle cx="340" cy="334" r="8" class="hub"/></g>
+            <g class="wh"><circle cx="640" cy="334" r="28"/><circle cx="640" cy="334" r="8" class="hub"/></g>
+            <!-- float in its printed cage -->
+            <rect x="250" y="262" width="470" height="48" rx="24" class="flt"/>
+            <polyline class="cage" points="268,268 311,304 354,268 397,304 440,268 483,304 526,268 569,304 612,268 655,304 698,268"/>
+            <rect x="250" y="262" width="470" height="48" rx="24" class="cageo"/>
+            <!-- hull -->
+            <path class="body" d="M240 250 L240 214 Q240 198 256 198 L690 198 Q705 198 705 213 L705 262 L252 262 Q240 262 240 250 Z"/>
+            <line x1="262" y1="238" x2="688" y2="238" class="rline"/>
+            <circle cx="249" cy="222" r="4.5" class="lamp"/>
+            <circle cx="252" cy="246" r="5" class="sonar"/><circle cx="266" cy="246" r="5" class="sonar"/>
+            <!-- cabin with screen and camera -->
+            <rect x="520" y="118" width="160" height="82" rx="18" class="body"/>
+            <rect x="545" y="104" width="110" height="16" rx="5" class="lcd"/>
+            <rect x="523" y="138" width="18" height="16" rx="3" class="cam"/>
+            <line x1="540" y1="186" x2="672" y2="186" class="rline"/>
+            <!-- mesh basket -->
+            <g class="bsk">
+              <rect x="352" y="140" width="148" height="58" rx="3"/>
+              <path d="M370 140V198M388 140V198M406 140V198M424 140V198M442 140V198M460 140V198M478 140V198M352 154H500M352 168H500M352 182H500"/>
+            </g>
+            <!-- arm pedestal -->
+            <path class="body" d="M284 198 L290 180 L312 180 L318 198 Z"/>
+            <!-- arm: shoulder, elbow, scoop -->
+            <g class="j" id="aS" style="transform:translate(300px,200px) rotate(-20deg)">
+              <rect x="-152" y="-8" width="152" height="16" rx="8" class="arm"/>
+              <path class="rib" d="M-130 0H-22"/>
+              <g class="j" id="aE" style="transform:translate(-150px,0px) rotate(-38deg)">
+                <rect x="-132" y="-7" width="132" height="14" rx="7" class="arm"/>
+                <path class="rib" d="M-112 0H-20"/>
+                <g class="j" id="aW" style="transform:translate(-130px,0px) rotate(50deg)">
+                  <path class="scoop" d="M6 -4 L-6 -20 L-58 -17 Q-68 6 -50 22 L-6 20 Z"/>
+                  <path class="tine" d="M-14 -12 L-50 -8"/>
+                  <circle r="6" class="pv"/>
+                </g>
+                <circle r="7" class="pv"/>
+              </g>
+              <circle r="9" class="pv"/>
+            </g>
+          </g>
+        </svg>
+        <svg class="front" viewBox="0 0 240 170" aria-hidden="true">
+          <text class="vlab" x="12" y="22" data-t="frontV">Front view</text>
+          <line x1="8" y1="156" x2="232" y2="156" class="gnd"/>
+          <rect x="88" y="46" width="64" height="48" rx="10" class="body"/>
+          <rect x="94" y="40" width="52" height="8" rx="3" class="lcd"/>
+          <rect x="66" y="92" width="108" height="40" rx="9" class="body"/>
+          <line x1="72" y1="118" x2="168" y2="118" class="rline"/>
+          <circle cx="40" cy="124" r="24" class="flt"/><circle cx="200" cy="124" r="24" class="flt"/>
+          <path class="cage" d="M22 108 L58 140 M58 108 L22 140 M182 108 L218 140 M218 108 L182 140"/>
+          <rect x="62" y="104" width="10" height="8" class="body"/><rect x="168" y="104" width="10" height="8" class="body"/>
+          <g class="bsk" id="bskF">
+            <rect x="80" y="66" width="80" height="26" rx="2"/>
+            <path d="M96 66V92M112 66V92M128 66V92M144 66V92M80 79H160"/>
+          </g>
+          <g class="drop" id="drop"><circle cx="176" cy="96" r="3.5"/><circle cx="184" cy="108" r="3"/><circle cx="174" cy="116" r="2.5"/></g>
+        </svg>
+      </div>
       <div>
         <div class="seg" id="seg" role="group" aria-label="Arm modes"><i class="ind" id="ind"></i></div>
         <div class="mtxt" id="mtxt" aria-live="polite"><b></b><span></span></div>
+        <button class="tb" id="playM" type="button" data-t="playM" style="margin-bottom:18px">Play all four</button>
         <p class="small" data-t="modesNote">Wording from our team deck. The ring shows the part each mode moves.</p>
       </div>
     </div>
@@ -492,7 +574,7 @@ whyH:'Most of the waste in the sea is plastic',whyFig:'At least 85% of total mar
 whatH:'A small rover with an arm and a basket',whatText:'Amphiclean is a 3D-printed rover with two side floats and wheels below them. An arm at the front scoops litter into a mesh basket on top. A camera, sensors and a screen sit on the cabin.',
 f1:'Drives on land',f2:'Floats and drives in water',f3:'Scoops and stores litter',f4:'Stops with one red emergency-stop button',
 movesH:'Wheels on land, propellers in water',landH:'On land',land:['Battery','Two JGA25-370 motors','Printed spur-gear gearboxes, rear-wheel drive','Four 85 mm wheels'],waterH:'In water',upH:'Stays up',upT:'The hull and two side floats in printed cages.',mvH:'Moves',mvT:'Two RS-385 marine motors turn 44 mm propellers inside printed propeller guards.',
-collectH:'Four arm modes',modesNote:'Wording from our team deck. The ring shows the part each mode moves.',
+collectH:'Four arm modes',modesNote:'Diagram, for illustration. Mode wording from our team deck.',sideV:'Side view',frontV:'Front view',playM:'Play all four',diagAlt:'Side view diagram of the rover. The arm moves to the selected mode.',
 insideH:'What is inside',render:'Render, for illustration.',
 measH:'What we measure',measLede:"For this course we will measure the battery's voltage (V) and current (I), then calculate power, P = V × I.",sV:'Voltage: 0–25 V voltage sensor',sI:'Current: ACS712, up to 30 A',volt:'Voltage (V)',curr:'Current (I)',powerLbl:'Power (P = V × I)',tag:'Example values, not measured',real:'Our real readings: to be measured.',alsoH:'Also on board, from our parts list',
 also:[['Weight of litter','Load cell + HX711'],['Temperature','NTC 10k probe'],['Water leaks','Two leak sensors'],['Distance','JSN-SR04T and HC-SR04']],
@@ -514,7 +596,7 @@ whyH:'معظم المخلفات في البحر بلاستيك',whyFig:'85% عل
 whatH:'روبوت صغير بذراع وسلة',whatText:'Amphiclean روبوت مصنوع بالطباعة ثلاثية الأبعاد، له عوّامتان جانبيتان وتحتهما عجلات. ذراع في الأمام تجرف المخلفات إلى سلة شبكية في الأعلى. وعلى الكابينة كاميرا وحساسات وشاشة.',
 f1:'يسير على اليابسة',f2:'يطفو ويتحرك في الماء',f3:'يجرف المخلفات ويخزّنها',f4:'يتوقف بزر طوارئ أحمر واحد',
 movesH:'عجلات على اليابسة، ومراوح في الماء',landH:'على اليابسة',land:['البطارية','محركان JGA25-370','علب تروس مستقيمة مطبوعة، دفع خلفي','أربع عجلات 85 مم'],waterH:'في الماء',upH:'يطفو',upT:'الهيكل وعوّامتان جانبيتان داخل أقفاص مطبوعة.',mvH:'يتحرك',mvT:'محركان بحريان RS-385 يديران مروحتين 44 مم داخل واقيات مراوح مطبوعة.',
-collectH:'أربعة أوضاع للذراع',modesNote:'الوصف من عرض فريقنا. الدائرة تُظهر الجزء الذي يحركه كل وضع.',
+collectH:'أربعة أوضاع للذراع',modesNote:'رسم توضيحي. وصف الأوضاع من عرض فريقنا.',sideV:'منظر جانبي',frontV:'منظر أمامي',playM:'شغّل الأوضاع الأربعة',diagAlt:'رسم جانبي للروبوت. تتحرك الذراع إلى الوضع المختار.',
 insideH:'ماذا في الداخل',render:'تصميم ثلاثي الأبعاد، للتوضيح.',
 measH:'ماذا نقيس',measLede:'في هذا المقرر سنقيس جهد البطارية (V) وتيارها (I)، ثم نحسب القدرة P = V × I.',sV:'الجهد: حساس جهد 0–25 V',sI:'التيار: ACS712، حتى 30 A',volt:'الجهد (V)',curr:'التيار (I)',powerLbl:'القدرة (P = V × I)',tag:'قيم مثال، لم تُقَس',real:'قراءاتنا الحقيقية: سيتم قياسها.',alsoH:'أيضًا على متن الروبوت، من قائمة القطع',
 also:[['وزن المخلفات','Load cell + HX711'],['درجة الحرارة','NTC 10k'],['تسرّب الماء','حساسا تسرّب'],['المسافة','JSN-SR04T و HC-SR04']],
@@ -591,16 +673,19 @@ let ticking=false;const onScroll=()=>{if(!ticking){ticking=true;requestAnimation
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{onScroll();if(typeof showMode==='function')showMode(mi,false)});
 
 /* modes: sliding indicator, ring glides between arm and basket */
-let mi=0;const RING={arm:[24,63,17,30],bas:[53,38,13,16]};
-$('#shot').insertAdjacentHTML('beforeend','<svg class="rsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><ellipse id="ell" fill="none" stroke="#f2392d" stroke-width="3" vector-effect="non-scaling-stroke" style="transition:cx .45s var(--io),cy .45s var(--io),rx .45s var(--io),ry .45s var(--io)"/></svg>');$('#ring').remove();
+let mi=0;/* pose per mode: shoulder, elbow, scoop angles (deg) and basket tip */
+const POSE=[{s:-20,e:-38,w:50,b:0},{s:110,e:90,w:70,b:0},{s:20,e:150,w:80,b:0},{s:30,e:150,w:70,b:1}];
+
 function renderModes(){$$('#seg button').forEach(b=>b.remove());$('#seg').insertAdjacentHTML('beforeend',MODES.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${i===mi}">${esc(m[L][0])}</button>`).join(''));
   $('#remModes').innerHTML=MODES.map((m,i)=>`<button class="tb" type="button" data-r="mode" data-i="${i}">${esc(m[L][0])}</button>`).join('')}
 function showMode(i,user){mi=(i+4)%4;$$('#seg button').forEach((b,k)=>b.setAttribute('aria-pressed',k===mi));
   const cols=getComputedStyle($('#seg')).gridTemplateColumns.split(' ').length;$('#ind').style.transform=`translate(${(L==='ar'?-1:1)*(mi%cols)*100}%,${Math.floor(mi/cols)*100}%)`;if(L==='ar'){$('#ind').style.left='auto';$('#ind').style.right='4px'}else{$('#ind').style.left='4px';$('#ind').style.right='auto'}
-  const [cx,cy,rx,ry]=RING[MODES[mi].r],e=$('#ell');e.style.cx=cx;e.style.cy=cy;e.style.rx=rx;e.style.ry=ry;e.setAttribute('cx',cx);e.setAttribute('cy',cy);e.setAttribute('rx',rx);e.setAttribute('ry',ry);
+  const P=POSE[mi];$('#aS').style.transform=`translate(300px,200px) rotate(${P.s}deg)`;$('#aE').style.transform=`translate(-150px,0px) rotate(${P.e}deg)`;$('#aW').style.transform=`translate(-130px,0px) rotate(${P.w}deg)`;const d=$('#diag');d.classList.remove('tip');if(P.b){void d.offsetWidth;d.classList.add('tip')}
   const m=$('#mtxt');m.querySelector('b').textContent=MODES[mi][L][0];m.querySelector('span').textContent=MODES[mi][L][1];
   if(user){m.classList.remove('swap');void m.offsetWidth;m.classList.add('swap');tone(1100+mi*80,.08)}}
-$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)showMode(+b.dataset.m,true)});
+let playT=null;const stopPlay=()=>{clearInterval(playT);playT=null};
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){stopPlay();showMode(+b.dataset.m,true)}});
+$('#playM').onclick=()=>{stopPlay();let k=0;showMode(0,true);playT=setInterval(()=>{k++;if(k>3){stopPlay();return}showMode(k,true)},1700)};
 $('#seg').addEventListener('keydown',e=>{const d={ArrowRight:L==='ar'?-1:1,ArrowLeft:L==='ar'?1:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();showMode(mi+d,true);$$('#seg button')[mi].focus()}});
 
 /* cutaway markers + legend */

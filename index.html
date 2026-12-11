@@ -218,30 +218,6 @@ html[lang=ar] .mlist b{font-family:var(--f);font-weight:600}
 .also th,.also td{text-align:start;font-weight:400;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
 .also th{color:var(--soft);width:40%}
 
-/* build */
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);margin-top:44px}
-.nums div{border-top:1px solid var(--line2);padding-top:16px}
-.nums b{display:block;font:800 clamp(54px,7vw,116px)/.9 var(--d);font-stretch:118%;letter-spacing:-.035em;font-variant-numeric:tabular-nums;direction:ltr}
-html[dir=rtl] .nums b{text-align:right}
-.nums span{color:var(--soft);font-size:16px}
-.stk{display:flex;height:58px;margin-top:56px;border-radius:12px;overflow:hidden;direction:ltr}
-html[dir=rtl] .stk{flex-direction:row-reverse}
-.sg{position:relative;height:100%}
-.sg i{position:absolute;inset:0 2px 0 0;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--out);transition-delay:calc(var(--k)*110ms)}
-html[dir=rtl] .sg i{transform-origin:right;inset:0 0 0 2px}
-.stk.on .sg i{transform:none}
-.leg{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px clamp(16px,3vw,40px);margin-top:22px}
-.leg li{display:grid;grid-template-columns:14px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.leg i{width:14px;height:14px;border-radius:3px;background:var(--c);margin-top:5px}
-.leg b{display:block;font-weight:500}.leg span{font-size:14px;color:var(--soft)}
-details{margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-summary{cursor:pointer;padding:14px 0;font-weight:500}
-details::details-content{block-size:0;overflow:clip;transition:block-size .4s var(--io),content-visibility .4s allow-discrete}
-details[open]::details-content{block-size:auto}
-.ft{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:16px}
-.ft th,.ft td{text-align:start;padding:7px 8px 7px 0;border-top:1px solid var(--line);font-weight:400}
-.ft th{color:var(--dim)}
-
 /* electrical system */
 .sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 34px;margin-top:40px}
 .pwr{grid-column:1/-1;border:1.5px solid var(--red);border-radius:16px;padding:14px 20px;display:flex;gap:8px 28px;align-items:baseline;flex-wrap:wrap}
@@ -316,9 +292,9 @@ html.pres .sec{min-height:100svh;display:flex;flex-direction:column;justify-cont
 html.pres #ride{height:100svh}
 html.pres #ride .pin{position:relative;padding-top:0}
 html.pres .drive{max-height:calc(100svh - 200px)}
-html.pres details,html.pres .ptools,html.pres .part:not(.warn),html.pres .also{display:none}
+html.pres .ptools,html.pres .part:not(.warn),html.pres .also{display:none}
 html.pres .kick{margin-bottom:18px}
-html.pres .stk{margin-top:28px;height:46px}html.pres .nums{margin-top:22px}html.pres .nums b{font-size:clamp(48px,6vw,104px)}html.pres .leg{margin-top:14px}html.pres .leg li{padding:5px 0}html.pres #build .small{margin-top:8px!important}
+
 html.pres .end{margin-top:40px}html.pres .mems li{padding:9px 0}
 html.pres .legend button{padding:6px 0}
 html.pres .mlist{margin:20px 0 14px}
@@ -329,7 +305,6 @@ html.pres .mlist{margin:20px 0 14px}
   .scene{grid-template-columns:1fr;align-content:start}
   .drive{max-height:38svh}
   .stx{min-height:250px}
-  .leg{grid-template-columns:1fr 1fr}
   .sys{grid-template-columns:1fr;row-gap:40px}
   .blk::before{display:none}
   .blk:not(:last-child)::after,html[dir=rtl] .blk:not(:last-child)::after{top:100%;left:50%;right:auto;width:12px;height:40px;margin:0 0 0 -6px;clip-path:polygon(5px 0,7px 0,7px 30px,12px 30px,6px 40px,0 30px,5px 30px);transform-origin:top;transform:scaleY(0)}
@@ -346,8 +321,7 @@ html.pres .mlist{margin:20px 0 14px}
   html[dir=rtl] .meter .tr i{transform:translateX(calc(var(--p,0)*-120px))}
   .rh{gap:14px}
   .co{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:11px}
-  .plist,.leg{grid-template-columns:1fr}
-  .nums{gap:12px}.nums b{font-size:clamp(40px,13vw,64px)}.nums span{font-size:13px}
+  .plist{grid-template-columns:1fr}
   .end{grid-template-columns:1fr}
   .diag .front{width:34%}
 }
@@ -614,25 +588,9 @@ html.pres .mlist{margin:20px 0 14px}
   </div>
 </section>
 
-<section id="build" class="sec stop">
-  <div class="wrap">
-    <div class="kick" aria-hidden="true">09</div>
-    <h2 data-t="buildH">29 printed files, about 101 hours</h2>
-    <div class="nums" id="nums">
-      <div><b data-to="29" data-dec="0">29</b><span data-t="totFiles">print files</span></div>
-      <div><b data-to="101" data-dec="0">101</b><span data-t="totHt">hours of printing (estimate)</span></div>
-      <div><b data-to="2.2" data-dec="1">2.2</b><span data-t="totKgt">kg of PLA+ (estimate)</span></div>
-    </div>
-    <div class="stk" id="stk" role="img" data-alt="stkAlt" aria-label="Printing hours by group"></div>
-    <ul class="leg" id="leg"></ul>
-    <p class="small" style="margin-top:14px" data-t="buildNote">Times are slicer estimates. Real printing can take about 10% longer.</p>
-    <details><summary data-t="seeAll">See all 29 files</summary><table class="ft"><thead><tr><th>#</th><th data-t="thG">Group</th><th data-t="thT">Time</th><th data-t="thW">Weight</th></tr></thead><tbody id="ftb"></tbody></table></details>
-  </div>
-</section>
-
 <section id="team" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">10</div>
+    <div class="kick" aria-hidden="true">09</div>
     <div class="team">
       <div><h2 data-t="teamH">Built by four</h2><p class="small" style="margin-top:18px" data-t="teamLede">Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: to be confirmed.</p></div>
       <ul class="mems" id="mems"></ul>
@@ -647,7 +605,7 @@ html.pres .mlist{margin:20px 0 14px}
 <footer><p data-t="foot">Amphiclean R4.4. Mahmoud Maher, Abdelrahman Ibrahim, Abdelrahman Adel, Saifeldin Sameh. Electrical Measurement and Measuring Instruments, 14 December 2026.</p></footer>
 
 <div id="qrm" role="dialog" aria-modal="true" aria-label="QR code"><div class="qrcard"><div class="qrslot"></div><span data-t="scanKeep">Scan to keep this page on your phone</span><button class="tb" id="qrClose" type="button" data-t="close">Close</button></div></div>
-<div id="hud" aria-label="Presenter controls"><button class="tb" id="hudPrev" type="button" aria-label="Previous">‹</button><span id="hudN" class="num">1 / 10</span><button class="tb" id="hudNext" type="button" aria-label="Next">›</button><button class="tb" id="hudExit" type="button" data-t="exit">Exit</button></div>
+<div id="hud" aria-label="Presenter controls"><button class="tb" id="hudPrev" type="button" aria-label="Previous">‹</button><span id="hudN" class="num">1 / 9</span><button class="tb" id="hudNext" type="button" aria-label="Next">›</button><button class="tb" id="hudExit" type="button" data-t="exit">Exit</button></div>
 <div id="wipe" aria-hidden="true"><b id="wipeN">01</b><span id="wipeT"></span></div>
 <div id="rem" role="dialog" aria-label="Phone remote"><div style="display:flex;justify-content:space-between;align-items:center"><b data-t="remote">Remote</b><button class="tb" id="remClose" type="button" data-t="close">Close</button></div>
   <p class="small" id="remSt"></p>
@@ -816,15 +774,6 @@ function calc(){const v=+vR.value,i=+iR.value,p=v*i;vR.style.setProperty('--f',(
   $('#vOut').textContent=v.toFixed(1)+' V';$('#iOut').textContent=i.toFixed(2)+' A';$('#pOut').innerHTML=`${p.toFixed(1)}<small> W</small>`;$('#pEq').textContent=`${v.toFixed(1)} V × ${i.toFixed(2)} A = ${p.toFixed(1)} W`}
 vR.oninput=calc;iR.oninput=calc;calc();
 
-/* build */
-const SHADE=['#f2f1ec','#c9c8c3','#9f9e99','#77767a','#545357','#f2392d'];
-function renderBuild(){const g=[0,0,0,0,0,0],w=[0,0,0,0,0,0];FILES.forEach(([k,m,gr])=>{g[k]+=m;w[k]+=gr});const tot=g.reduce((a,b)=>a+b,0);
-  $('#stk').innerHTML=g.map((m,k)=>`<div class="sg" style="flex:0 0 ${(m/tot*100).toFixed(2)}%;--c:${SHADE[k]};--k:${k}"><i></i></div>`).join('');
-  $('#leg').innerHTML=g.map((m,k)=>`<li style="--c:${SHADE[k]}"><i></i><div><b>${esc(t('groups')[k])}</b><span class="num">${hm(m)}, ${w[k]} g</span></div></li>`).join('');
-  $('#ftb').innerHTML=FILES.map(([k,m,gr],i)=>`<tr><td class="num">${i+1}</td><td>${esc(t('groups')[k])}</td><td class="num">${hm(m)}</td><td class="num">${gr} g</td></tr>`).join('')}
-once($('#nums'),()=>$$('#nums b').forEach(b=>count(b,+b.dataset.to,+b.dataset.dec)),.4);
-once($('#stk'),()=>$('#stk').classList.add('on'),.5);
-
 /* electrical system: parts grouped by job (from the parts list) */
 const SYS={pwr:['Battery','XL4015 step-down module','AB6-A emergency stop switch','Enable switch'],
  cols:[['colSense',[['0–25V voltage sensor',1],['ACS712 30A current sensor',1],['NTC 10k temperature probe'],['Water leak sensor ×2'],['Load cell + HX711'],['JSN-SR04T and HC-SR04'],['BN-880 GPS'],['IR sensor']]],
@@ -855,7 +804,7 @@ const qrm=$('#qrm');$('#qrBtn').onclick=()=>qrm.classList.add('on');$('#qrClose'
 
 /* chapters: rail, presenter, shutter */
 const stops=$$('.stop'),topOf=el=>el.getBoundingClientRect().top+scrollY;let cur=0,lastGo=0,busy=false;
-const NK={top:'nTop',measure:'nMeasure',power:'nPower',parts:'nParts',why:'nWhy',ride:'nMoves',modes:'nCollect',inside:'nInside',build:'nBuild',team:'nTeam'};
+const NK={top:'nTop',measure:'nMeasure',power:'nPower',parts:'nParts',why:'nWhy',ride:'nMoves',modes:'nCollect',inside:'nInside',team:'nTeam'};
 const stopName=i=>t(NK[stops[i].id]),pad2=i=>String(i+1).padStart(2,'0');
 function renderRail(){$('#rlist').innerHTML=stops.map((s,i)=>`<li><a href="#${s.id}" data-i="${i}"><b>${i+1}</b><span>${esc(stopName(i))}</span></a></li>`).join('')}
 function markStop(){if(root.classList.contains('pres')&&performance.now()-lastGo<900)return;const y=scrollY+innerHeight*.4;cur=0;stops.forEach((s,i)=>{if(topOf(s)<=y)cur=i});
@@ -900,7 +849,7 @@ function setLang(l){L=l;store.set('ac-lang',l);root.lang=l;root.dir=l==='ar'?'rt
   $('#land').innerHTML=t('land').map(x=>`<li>${esc(x)}</li>`).join('');
   $('#also').innerHTML=t('also').map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td dir="ltr" style="text-align:start">${esc(b)}</td></tr>`).join('');
   $('#mems').innerHTML=TEAM.map(n=>`<li>${esc(n)}</li>`).join('');
-  renderRail();renderSys();renderModes();showMode(mi,false);renderLegend();renderBuild();renderTools();renderParts();remStatus();scene();markStop()}
+  renderRail();renderSys();renderModes();showMode(mi,false);renderLegend();renderTools();renderParts();remStatus();scene();markStop()}
 $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(L==='ar'?'en':'ar'));
 setLang(L);
 }

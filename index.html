@@ -88,7 +88,7 @@ html[dir=rtl] .ttl{justify-content:flex-end}
 .acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .cue{color:var(--soft);font-size:15px;text-underline-offset:4px}
 .facts{list-style:none}
-.facts li{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .6s var(--out);transition-delay:calc(1.6s + var(--i)*80ms)}
+.facts li{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .6s var(--out);transition-delay:calc(1.6s + var(--i)*80ms)}
 .ready .facts li{opacity:1;transform:none}
 .facts b{font:720 15px/1.5 var(--d);font-stretch:112%;color:var(--red)}
 html[lang=ar] .facts b{font-family:var(--f);font-weight:600}
@@ -242,6 +242,27 @@ details[open]::details-content{block-size:auto}
 .ft th,.ft td{text-align:start;padding:7px 8px 7px 0;border-top:1px solid var(--line);font-weight:400}
 .ft th{color:var(--dim)}
 
+/* electrical system */
+.sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 34px;margin-top:40px}
+.pwr{grid-column:1/-1;border:1.5px solid var(--red);border-radius:16px;padding:14px 20px;display:flex;gap:8px 28px;align-items:baseline;flex-wrap:wrap}
+.pwr h3{color:var(--red);font:760 20px/1.2 var(--d);font-stretch:112%}
+.pwr ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 24px}
+.pwr li{color:var(--soft);font-size:15px}
+.blk{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px}
+.blk h3{font:760 19px/1.2 var(--d);font-stretch:112%;margin-bottom:8px}
+html[lang=ar] .pwr h3,html[lang=ar] .blk h3{font-family:var(--f);font-weight:650;font-stretch:normal}
+.blk ul{list-style:none}
+.blk li{font-size:14.5px;line-height:1.4;color:var(--soft);padding:7px 0;border-top:1px solid var(--line)}
+.blk li span{display:block;text-align:start}
+html[dir=rtl] .blk li span{text-align:right}
+.blk li.m{color:var(--ink)}
+.blk li em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--red)}
+.blk::before{content:"";position:absolute;bottom:100%;left:50%;width:2px;height:58px;margin-left:-1px;background:var(--red);transform-origin:top;transform:scaleY(0);transition:transform .5s var(--out);transition-delay:calc(var(--k)*90ms)}
+.blk:not(:last-child)::after{content:"";position:absolute;top:50%;left:100%;width:34px;height:12px;margin-top:-6px;background:var(--ink);clip-path:polygon(0 5px,25px 5px,25px 0,34px 6px,25px 12px,25px 7px,0 7px);transform-origin:left;transform:scaleX(0);transition:transform .45s var(--out);transition-delay:calc(.45s + var(--k)*160ms)}
+html[dir=rtl] .blk:not(:last-child)::after{left:auto;right:100%;clip-path:polygon(34px 5px,9px 5px,9px 0,0 6px,9px 12px,9px 7px,34px 7px);transform-origin:right}
+.sys.on .blk::before,.sys.on .blk::after{transform:none}
+html.pres .sys{margin-top:20px;gap:34px 30px}html.pres #power .small{margin-top:12px!important}html.pres .pwr{padding:10px 18px}html.pres .blk{padding:12px 16px 6px}html.pres .blk li{padding:3px 0;font-size:13px}html.pres .blk::before{height:42px}html.pres #power .lede{display:none}
+
 /* parts */
 .ptools{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 18px;align-items:center}
 #q{flex:1;min-width:220px;background:#000;border:1px solid var(--line2);border-radius:10px;padding:8px 14px;min-height:40px}
@@ -297,7 +318,7 @@ html.pres #ride .pin{position:relative;padding-top:0}
 html.pres .drive{max-height:calc(100svh - 200px)}
 html.pres details,html.pres .ptools,html.pres .part:not(.warn),html.pres .also{display:none}
 html.pres .kick{margin-bottom:18px}
-html.pres .stk{margin-top:36px}html.pres .nums{margin-top:30px}
+html.pres .stk{margin-top:28px;height:46px}html.pres .nums{margin-top:22px}html.pres .nums b{font-size:clamp(48px,6vw,104px)}html.pres .leg{margin-top:14px}html.pres .leg li{padding:5px 0}html.pres #build .small{margin-top:8px!important}
 html.pres .end{margin-top:40px}html.pres .mems li{padding:9px 0}
 html.pres .legend button{padding:6px 0}
 html.pres .mlist{margin:20px 0 14px}
@@ -309,11 +330,15 @@ html.pres .mlist{margin:20px 0 14px}
   .drive{max-height:38svh}
   .stx{min-height:250px}
   .leg{grid-template-columns:1fr 1fr}
+  .sys{grid-template-columns:1fr;row-gap:40px}
+  .blk::before{display:none}
+  .blk:not(:last-child)::after,html[dir=rtl] .blk:not(:last-child)::after{top:100%;left:50%;right:auto;width:12px;height:40px;margin:0 0 0 -6px;clip-path:polygon(5px 0,7px 0,7px 30px,12px 30px,6px 40px,0 30px,5px 30px);transform-origin:top;transform:scaleY(0)}
+  .sys.on .blk::after{transform:none}
 }
 @media(max-width:640px){
   html{font-size:17px}
   .tools .hide-s{display:none}
-  .bar{gap:10px}.tools{gap:5px}.tools .tb{padding:6px 10px}.mark{font-size:19px}
+  .bar{gap:10px}.tools{gap:5px}.tools .tb{padding:6px 10px}.mark{font-size:19px}.mark i{display:none}
   .call,.lab{display:none}
   .facts li{grid-template-columns:64px 1fr}
   .meter{grid-template-columns:auto 120px auto;font-size:13px}
@@ -332,7 +357,7 @@ html.pres .mlist{margin:20px 0 14px}
 </style>
 </head>
 <body>
-<a class="vh" href="#why">Skip to the story</a>
+<a class="vh" href="#measure">Skip to the story</a>
 <nav class="rail" aria-label="Chapters"><span class="r44">R4.4</span><i class="sc" aria-hidden="true"></i><i class="fill" id="rfill" aria-hidden="true"></i><ol id="rlist"></ol></nav>
 <header class="bar">
   <a class="mark" href="#top">Amphiclean<i> R4.4</i></a>
@@ -356,32 +381,79 @@ html.pres .mlist{margin:20px 0 14px}
         <p class="csub" data-t="tbRender">Render, for illustration</p>
         <svg class="call" viewBox="0 0 950 642" aria-hidden="true">
           <path style="--i:0" pathLength="1" d="M180 512 L120 420 L70 420"/><circle style="--i:0" cx="180" cy="512" r="7"/>
-          <path style="--i:1" pathLength="1" d="M505 246 L505 92"/><circle style="--i:1" cx="505" cy="246" r="7"/>
+          <path style="--i:1" pathLength="1" d="M604 166 L560 72 L520 72"/><circle style="--i:1" cx="604" cy="166" r="7"/>
           <path style="--i:2" pathLength="1" d="M668 120 L740 60 L790 60"/><circle style="--i:2" cx="668" cy="120" r="7"/>
-          <path style="--i:3" pathLength="1" d="M690 486 L760 584 L800 584"/><circle style="--i:3" cx="690" cy="486" r="7"/>
+          <path style="--i:3" pathLength="1" d="M347 437 L420 590 L470 590"/><circle style="--i:3" cx="347" cy="437" r="7"/>
         </svg>
         <span class="lab" id="lab0" style="--i:0;left:7.4%;top:65.4%;translate:0 -50%"></span>
-        <span class="lab" id="lab1" style="--i:1;left:53.2%;top:14.3%;translate:-50% -100%"></span>
+        <span class="lab" id="lab1" style="--i:1;left:54.7%;top:11.2%;translate:-100% -50%"></span>
         <span class="lab" id="lab2" style="--i:2;left:83.2%;top:9.3%;translate:0 -50%"></span>
-        <span class="lab" id="lab3" style="--i:3;left:84.2%;top:91%;translate:0 -50%"></span>
+        <span class="lab" id="lab3" style="--i:3;left:49.5%;top:91.9%;translate:0 -50%"></span>
       </div>
       <div class="hside">
         <p class="tag1 hfade" data-t="tagline">An amphibious rover that picks up litter on land and in water. Built and tested by four students.</p>
         <ul class="facts">
-          <li style="--i:0"><b data-t="f1h">Land</b><span data-t="f1">Drives on four wheels</span></li>
-          <li style="--i:1"><b data-t="f2h">Water</b><span data-t="f2">Floats and drives with two propellers</span></li>
-          <li style="--i:2"><b data-t="f3h">Litter</b><span data-t="f3">Scoops it into a mesh basket</span></li>
+          <li style="--i:0"><b data-t="f1h">Voltage</b><span data-t="f1">Battery voltage, read by a 0–25 V sensor</span></li>
+          <li style="--i:1"><b data-t="f2h">Current</b><span data-t="f2">Battery current, read by an ACS712 (up to 30 A)</span></li>
+          <li style="--i:2"><b data-t="f3h">Power</b><span data-t="f3">Worked out as P = V × I</span></li>
           <li style="--i:3"><b data-t="f4h">Stop</b><span data-t="f4">One red emergency-stop button</span></li>
         </ul>
-        <div class="acts hfade"><button class="go" id="startBtn" type="button" data-t="startBtn">Start presentation</button><a class="cue" href="#why" data-t="cue">Scroll to read</a></div>
+        <div class="acts hfade"><button class="go" id="startBtn" type="button" data-t="startBtn">Start presentation</button><a class="cue" href="#measure" data-t="cue">Scroll to read</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="why" class="sec stop">
+<section id="measure" class="sec stop">
   <div class="wrap">
     <div class="kick" aria-hidden="true">02</div>
+    <div class="meas">
+      <div>
+        <h2 data-t="measH">What we measure</h2>
+        <p class="lede" data-t="measLede">For this course we will measure the battery's voltage (V) and current (I), then calculate power, P = V × I.</p>
+        <ul class="sens"><li data-t="sV">Voltage: 0–25 V voltage sensor</li><li data-t="sI">Current: ACS712, up to 30 A</li></ul>
+      </div>
+      <div>
+        <div class="inst" dir="ltr">
+          <div class="gauge"><div class="gh"><h3 data-t="volt">Voltage (V)</h3><span class="gv" id="vOut">12.0 V</span></div>
+            <input class="rule" type="range" id="vR" min="0" max="25" step=".1" value="12" style="--mi:25;--ma:5" aria-label="Voltage" data-alt="volt">
+            <div class="scale"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div></div>
+          <div class="gauge"><div class="gh"><h3 data-t="curr">Current (I)</h3><span class="gv" id="iOut">2.00 A</span></div>
+            <input class="rule" type="range" id="iR" min="0" max="30" step=".05" value="2" style="--mi:30;--ma:6" aria-label="Current" data-alt="curr">
+            <div class="scale"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div></div>
+          <div class="pw"><div><h3 style="font-weight:500;color:var(--soft);font-size:16px" data-t="powerLbl">Power (P = V × I)</h3><p class="small num" id="pEq">12.0 V × 2.00 A = 24.0 W</p></div><div class="pout num" id="pOut" aria-live="polite">24.0<small> W</small></div></div>
+        </div>
+        <span class="tagx" data-t="tag">Example values, not measured</span>
+        <p class="small" style="margin-top:10px"><span data-t="real">Our real readings: to be measured.</span> <span data-t="dragHint">Drag the red line to try values.</span></p>
+      </div>
+    </div>
+    <div class="also"><h3 data-t="alsoH">Also on board, from our parts list</h3><table><tbody id="also"></tbody></table></div>
+  </div>
+</section>
+
+<section id="power" class="sec stop">
+  <div class="wrap">
+    <div class="kick" aria-hidden="true">03</div>
+    <h2 data-t="powH">How the electrical parts work together</h2>
+    <p class="lede" style="margin-top:20px" data-t="powLede">Sensors send readings to the controllers. The controllers tell the drivers what to do, and the drivers run the motors. The battery powers it all.</p>
+    <div class="sys" id="sys"></div>
+    <p class="small" style="margin-top:22px"><span data-t="powNote">Parts grouped by their job, from our parts list. Simplified, for illustration: this is not a wiring diagram.</span> <span data-t="safeC">A qualified adult or technician must select and review the power supply, charger, protection and wiring.</span></p>
+  </div>
+</section>
+
+<section id="parts" class="sec stop">
+  <div class="wrap">
+    <div class="kick" aria-hidden="true">04</div>
+    <h2 data-t="partsH">Every part on board</h2>
+    <p class="small" id="psum" style="margin-top:14px"></p>
+    <div class="ptools" id="ptools"><label class="vh" for="q" data-t="searchL">Search parts</label><input id="q" type="search" placeholder="Search parts, e.g. servo"></div>
+    <div class="plist" id="pgrid"></div>
+  </div>
+</section>
+
+<section id="why" class="sec stop">
+  <div class="wrap">
+    <div class="kick" aria-hidden="true">05</div>
     <div class="why">
       <div><div class="waf" id="waf" role="img" aria-label="100 squares, 85 of them red" data-alt="wafAlt"></div><p class="small wkey" data-t="dots">Each square is 1% of marine waste. Red squares are plastic.</p></div>
       <div>
@@ -398,7 +470,7 @@ html.pres .mlist{margin:20px 0 14px}
 <section id="ride" class="stop">
   <div class="pin">
     <div class="wrap">
-      <div class="kick" aria-hidden="true">03</div>
+      <div class="kick" aria-hidden="true">06</div>
       <div class="rh">
         <h2 data-t="movesH">Wheels on land, propellers in water</h2>
         <div class="meter" id="meter" aria-hidden="true"><span data-t="landH">On land</span><span class="tr"><i></i></span><span data-t="waterH">In water</span></div>
@@ -462,7 +534,7 @@ html.pres .mlist{margin:20px 0 14px}
 
 <section id="modes" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">04</div>
+    <div class="kick" aria-hidden="true">07</div>
     <div class="modes">
       <div class="diag" id="diag">
         <svg class="side" viewBox="0 0 820 470" role="img" aria-label="Side view diagram of the rover. The arm moves to the selected mode." data-alt="diagAlt">
@@ -527,7 +599,7 @@ html.pres .mlist{margin:20px 0 14px}
 
 <section id="inside" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">05</div>
+    <div class="kick" aria-hidden="true">08</div>
     <h2 data-t="insideH" style="margin-bottom:30px">What is inside</h2>
     <div class="inside">
       <div>
@@ -542,36 +614,9 @@ html.pres .mlist{margin:20px 0 14px}
   </div>
 </section>
 
-<section id="measure" class="sec stop">
-  <div class="wrap">
-    <div class="kick" aria-hidden="true">06</div>
-    <div class="meas">
-      <div>
-        <h2 data-t="measH">What we measure</h2>
-        <p class="lede" data-t="measLede">For this course we will measure the battery's voltage (V) and current (I), then calculate power, P = V × I.</p>
-        <ul class="sens"><li data-t="sV">Voltage: 0–25 V voltage sensor</li><li data-t="sI">Current: ACS712, up to 30 A</li></ul>
-      </div>
-      <div>
-        <div class="inst" dir="ltr">
-          <div class="gauge"><div class="gh"><h3 data-t="volt">Voltage (V)</h3><span class="gv" id="vOut">12.0 V</span></div>
-            <input class="rule" type="range" id="vR" min="0" max="25" step=".1" value="12" style="--mi:25;--ma:5" aria-label="Voltage" data-alt="volt">
-            <div class="scale"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div></div>
-          <div class="gauge"><div class="gh"><h3 data-t="curr">Current (I)</h3><span class="gv" id="iOut">2.00 A</span></div>
-            <input class="rule" type="range" id="iR" min="0" max="30" step=".05" value="2" style="--mi:30;--ma:6" aria-label="Current" data-alt="curr">
-            <div class="scale"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div></div>
-          <div class="pw"><div><h3 style="font-weight:500;color:var(--soft);font-size:16px" data-t="powerLbl">Power (P = V × I)</h3><p class="small num" id="pEq">12.0 V × 2.00 A = 24.0 W</p></div><div class="pout num" id="pOut" aria-live="polite">24.0<small> W</small></div></div>
-        </div>
-        <span class="tagx" data-t="tag">Example values, not measured</span>
-        <p class="small" style="margin-top:10px"><span data-t="real">Our real readings: to be measured.</span> <span data-t="dragHint">Drag the red line to try values.</span></p>
-      </div>
-    </div>
-    <div class="also"><h3 data-t="alsoH">Also on board, from our parts list</h3><table><tbody id="also"></tbody></table></div>
-  </div>
-</section>
-
 <section id="build" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">07</div>
+    <div class="kick" aria-hidden="true">09</div>
     <h2 data-t="buildH">29 printed files, about 101 hours</h2>
     <div class="nums" id="nums">
       <div><b data-to="29" data-dec="0">29</b><span data-t="totFiles">print files</span></div>
@@ -585,19 +630,9 @@ html.pres .mlist{margin:20px 0 14px}
   </div>
 </section>
 
-<section id="parts" class="sec stop">
-  <div class="wrap">
-    <div class="kick" aria-hidden="true">08</div>
-    <h2 data-t="partsH">Every part on board</h2>
-    <p class="small" id="psum" style="margin-top:14px"></p>
-    <div class="ptools" id="ptools"><label class="vh" for="q" data-t="searchL">Search parts</label><input id="q" type="search" placeholder="Search parts, e.g. servo"></div>
-    <div class="plist" id="pgrid"></div>
-  </div>
-</section>
-
 <section id="team" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">09</div>
+    <div class="kick" aria-hidden="true">10</div>
     <div class="team">
       <div><h2 data-t="teamH">Built by four</h2><p class="small" style="margin-top:18px" data-t="teamLede">Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: to be confirmed.</p></div>
       <ul class="mems" id="mems"></ul>
@@ -612,7 +647,7 @@ html.pres .mlist{margin:20px 0 14px}
 <footer><p data-t="foot">Amphiclean R4.4. Mahmoud Maher, Abdelrahman Ibrahim, Abdelrahman Adel, Saifeldin Sameh. Electrical Measurement and Measuring Instruments, 14 December 2026.</p></footer>
 
 <div id="qrm" role="dialog" aria-modal="true" aria-label="QR code"><div class="qrcard"><div class="qrslot"></div><span data-t="scanKeep">Scan to keep this page on your phone</span><button class="tb" id="qrClose" type="button" data-t="close">Close</button></div></div>
-<div id="hud" aria-label="Presenter controls"><button class="tb" id="hudPrev" type="button" aria-label="Previous">‹</button><span id="hudN" class="num">1 / 9</span><button class="tb" id="hudNext" type="button" aria-label="Next">›</button><button class="tb" id="hudExit" type="button" data-t="exit">Exit</button></div>
+<div id="hud" aria-label="Presenter controls"><button class="tb" id="hudPrev" type="button" aria-label="Previous">‹</button><span id="hudN" class="num">1 / 10</span><button class="tb" id="hudNext" type="button" aria-label="Next">›</button><button class="tb" id="hudExit" type="button" data-t="exit">Exit</button></div>
 <div id="wipe" aria-hidden="true"><b id="wipeN">01</b><span id="wipeT"></span></div>
 <div id="rem" role="dialog" aria-label="Phone remote"><div style="display:flex;justify-content:space-between;align-items:center"><b data-t="remote">Remote</b><button class="tb" id="remClose" type="button" data-t="close">Close</button></div>
   <p class="small" id="remSt"></p>
@@ -713,8 +748,8 @@ function tone(f,d=.1,type='sine',vol=.05){if(!snd)return;try{ac=ac||new (window.
 $('#sndBtn').onclick=()=>{snd=!snd;$('#sndBtn').setAttribute('aria-pressed',snd);if(snd){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}tone(1320)}};
 document.addEventListener('click',e=>{if(e.target.closest('button'))tone(880,.05,'square',.02)});
 
-Object.assign(T.en,{nTop:'Start',spotHint:'Tap a number or a name to see that part.',dragHint:'Drag the red line to try values.',driveAlt:'Line drawing: the rover drives off the shore into the water, sinks to its floats and the propeller starts',stkAlt:'One bar for about 101 hours of printing, split by group'});
-Object.assign(T.ar,{nTop:'البداية',spotHint:'اضغط على رقم أو اسم لترى هذا الجزء.',dragHint:'اسحب الخط الأحمر لتجرّب قيمًا.',driveAlt:'رسم خطي: الروبوت ينزل من الشاطئ إلى الماء، ويطفو على عوّاماته وتبدأ المروحة بالدوران',stkAlt:'شريط واحد لحوالي 101 ساعة طباعة، مقسّم حسب المجموعة'});
+Object.assign(T.en,{nTop:'Start',nPower:'Electrical',powH:'How the electrical parts work together',powLede:'Sensors send readings to the controllers. The controllers tell the drivers what to do, and the drivers run the motors. The battery powers it all.',powNote:'Parts grouped by their job, from our parts list. Simplified, for illustration: this is not a wiring diagram.',colPower:'Power',colSense:'Sensors',colCtrl:'Controllers',colDrv:'Drivers',colOut:'Motors and outputs',measTag:'We measure this',sysAlt:'Block diagram: power on top feeds sensors, controllers, drivers and motors; arrows go from sensors to controllers to drivers to motors',f1h:'Voltage',f1:'Battery voltage, read by a 0–25 V sensor',f2h:'Current',f2:'Battery current, read by an ACS712 (up to 30 A)',f3h:'Power',f3:'Worked out as P = V × I',spotHint:'Tap a number or a name to see that part.',dragHint:'Drag the red line to try values.',driveAlt:'Line drawing: the rover drives off the shore into the water, sinks to its floats and the propeller starts',stkAlt:'One bar for about 101 hours of printing, split by group'});
+Object.assign(T.ar,{nTop:'البداية',nPower:'الكهرباء',powH:'كيف تعمل القطع الكهربائية معًا',powLede:'الحساسات ترسل قراءاتها إلى المتحكمات. والمتحكمات تخبر دوائر التشغيل بما تفعله، ودوائر التشغيل تدير المحركات. والبطارية تغذي كل ذلك.',powNote:'القطع مجمّعة حسب وظيفتها، من قائمة القطع. رسم مبسّط للتوضيح: ليس مخطط توصيل.',colPower:'الطاقة',colSense:'الحساسات',colCtrl:'المتحكمات',colDrv:'دوائر التشغيل',colOut:'المحركات والمخرجات',measTag:'هذا ما نقيسه',sysAlt:'مخطط: الطاقة في الأعلى تغذي الحساسات والمتحكمات ودوائر التشغيل والمحركات؛ والأسهم من الحساسات إلى المتحكمات إلى دوائر التشغيل إلى المحركات',f1h:'الجهد',f1:'جهد البطارية بحساس 0–25 V',f2h:'التيار',f2:'تيار البطارية بحساس ACS712 (حتى 30 A)',f3h:'القدرة',f3:'نحسبها من P = V × I',spotHint:'اضغط على رقم أو اسم لترى هذا الجزء.',dragHint:'اسحب الخط الأحمر لتجرّب قيمًا.',driveAlt:'رسم خطي: الروبوت ينزل من الشاطئ إلى الماء، ويطفو على عوّاماته وتبدأ المروحة بالدوران',stkAlt:'شريط واحد لحوالي 101 ساعة طباعة، مقسّم حسب المجموعة'});
 
 const once=(el,f,th=.35)=>{if(!('IntersectionObserver' in window)){f();return}const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){f();o.disconnect()}},{threshold:th});o.observe(el)};
 const count=(el,to,dec,dur=1100)=>{if(reduce){el.textContent=to.toFixed(dec);return}const t0=performance.now();const f=n=>{const k=cl((n-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
@@ -790,12 +825,23 @@ function renderBuild(){const g=[0,0,0,0,0,0],w=[0,0,0,0,0,0];FILES.forEach(([k,m
 once($('#nums'),()=>$$('#nums b').forEach(b=>count(b,+b.dataset.to,+b.dataset.dec)),.4);
 once($('#stk'),()=>$('#stk').classList.add('on'),.5);
 
+/* electrical system: parts grouped by job (from the parts list) */
+const SYS={pwr:['Battery','XL4015 step-down module','AB6-A emergency stop switch','Enable switch'],
+ cols:[['colSense',[['0–25V voltage sensor',1],['ACS712 30A current sensor',1],['NTC 10k temperature probe'],['Water leak sensor ×2'],['Load cell + HX711'],['JSN-SR04T and HC-SR04'],['BN-880 GPS'],['IR sensor']]],
+  ['colCtrl',[['ESP32-S'],['ESP32-CAM OV2640 + CH340']]],
+  ['colDrv',[['XY-160D-class dual H-bridge 7A driver ×2'],['PCA9685 16-channel servo driver'],['5V dual-channel relay']]],
+  ['colOut',[['JGA25-370 motor ×2'],['RS-385 marine motor ×2'],['MG996R, SG90 and other servos'],['5V water pump'],['60 mm crown fan'],['LCD screen']]]]};
+function renderSys(){$('#sys').innerHTML=`<div class="pwr"><h3>${esc(t('colPower'))}</h3><ul>${SYS.pwr.map(x=>`<li dir="ltr">${esc(x)}</li>`).join('')}</ul></div>`+
+  SYS.cols.map(([k,it],i)=>`<div class="blk" style="--k:${i}"><h3>${esc(t(k))}</h3><ul>${it.map(([n,m])=>`<li class="${m?'m':''}"><span dir="ltr">${esc(n)}</span>${m?`<em>${esc(t('measTag'))}</em>`:''}</li>`).join('')}</ul></div>`).join('');
+  $('#sys').setAttribute('role','img');$('#sys').setAttribute('aria-label',t('sysAlt'))}
+once($('#sys'),()=>$('#sys').classList.add('on'),.25);
+
 /* parts */
 let filt=-1;
 function renderTools(){$$('#ptools [data-f]').forEach(b=>b.remove());$('#ptools').insertAdjacentHTML('afterbegin',[t('all'),...t('cats')].map((c,i)=>`<button class="tb" type="button" data-f="${i-1}" aria-pressed="${i-1===filt}">${esc(c)}</button>`).join(''));$('#q').placeholder=t('search')}
 $('#ptools').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=+b.dataset.f;renderTools();renderParts()});
 $('#q').oninput=()=>renderParts();
-function renderParts(){const q=$('#q').value.trim().toLowerCase(),cats=t('cats');const rows=PARTS.filter(p=>(filt<0||p.cat===filt)&&(!q||p.name.toLowerCase().includes(q)));
+function renderParts(){const q=$('#q').value.trim().toLowerCase(),cats=t('cats');const rows=PARTS.filter(p=>(filt<0||p.cat===filt)&&(!q||p.name.toLowerCase().includes(q))).sort((a,b)=>a.cat-b.cat||a.id-b.id);
   let h=rows.map(p=>`<div class="part">${ICONS[p.icon]||'<span></span>'}<div><div class="n" dir="ltr" style="text-align:start">${esc(p.name)}</div><div class="c">${esc(cats[p.cat])}</div></div><div class="q num">${p.qty?'×'+p.qty:esc(t('set'))}</div></div>`).join('');
   if(!rows.length)h=`<p class="small" style="grid-column:1/-1;padding:12px 0">${esc(t('none'))} “${esc(q)}”.</p>`;
   h+=`<div class="part warn">${ICONS.battery||'<span></span>'}<div><div class="n">${esc(t('safeN'))}</div><div class="c">${esc(t('safeC'))}</div></div><div class="q">!</div></div>`;
@@ -809,8 +855,8 @@ const qrm=$('#qrm');$('#qrBtn').onclick=()=>qrm.classList.add('on');$('#qrClose'
 
 /* chapters: rail, presenter, shutter */
 const stops=$$('.stop'),topOf=el=>el.getBoundingClientRect().top+scrollY;let cur=0,lastGo=0,busy=false;
-const NK=['nTop','nWhy','nMoves','nCollect','nInside','nMeasure','nBuild','nParts','nTeam'];
-const stopName=i=>t(NK[i]),pad2=i=>String(i+1).padStart(2,'0');
+const NK={top:'nTop',measure:'nMeasure',power:'nPower',parts:'nParts',why:'nWhy',ride:'nMoves',modes:'nCollect',inside:'nInside',build:'nBuild',team:'nTeam'};
+const stopName=i=>t(NK[stops[i].id]),pad2=i=>String(i+1).padStart(2,'0');
 function renderRail(){$('#rlist').innerHTML=stops.map((s,i)=>`<li><a href="#${s.id}" data-i="${i}"><b>${i+1}</b><span>${esc(stopName(i))}</span></a></li>`).join('')}
 function markStop(){if(root.classList.contains('pres')&&performance.now()-lastGo<900)return;const y=scrollY+innerHeight*.4;cur=0;stops.forEach((s,i)=>{if(topOf(s)<=y)cur=i});
   $('#hudN').textContent=`${cur+1} / ${stops.length}`;$$('#rlist a').forEach((a,i)=>{a.classList.toggle('on',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
@@ -850,11 +896,11 @@ function setLang(l){L=l;store.set('ac-lang',l);root.lang=l;root.dir=l==='ar'?'rt
   $$('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==='string')el.textContent=v});
   $$('[data-alt]').forEach(el=>{const v=T[l][el.dataset.alt];if(typeof v!=='string')return;if(el.tagName==='IMG')el.alt=v;else el.setAttribute('aria-label',v)});
   $$('[data-lang]').forEach(b=>b.textContent=l==='ar'?'English':'العربية');
-  [0,1,3,5].forEach((c,k)=>$('#lab'+k).textContent=CO[c][l][0]);
+  [0,2,3,4].forEach((c,k)=>$('#lab'+k).textContent=CO[c][l][0]);
   $('#land').innerHTML=t('land').map(x=>`<li>${esc(x)}</li>`).join('');
   $('#also').innerHTML=t('also').map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td dir="ltr" style="text-align:start">${esc(b)}</td></tr>`).join('');
   $('#mems').innerHTML=TEAM.map(n=>`<li>${esc(n)}</li>`).join('');
-  renderRail();renderModes();showMode(mi,false);renderLegend();renderBuild();renderTools();renderParts();remStatus();scene();markStop()}
+  renderRail();renderSys();renderModes();showMode(mi,false);renderLegend();renderBuild();renderTools();renderParts();remStatus();scene();markStop()}
 $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(L==='ar'?'en':'ar'));
 setLang(L);
 }

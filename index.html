@@ -291,6 +291,37 @@ footer p{max-width:none;color:var(--dim);font-size:14px}
 .made2{display:none;max-width:none!important}
 html.pres .made2{display:flex;margin-top:6px;font-size:14px}
 html.pres #team .end{margin-top:min(3vh,24px)}
+
+.p3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:clamp(24px,4vw,60px);align-items:start;margin-top:30px}
+.p3stage{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--stage);box-shadow:inset 0 0 0 1px var(--line);touch-action:pan-y;cursor:grab;user-select:none}
+.p3stage.grab{cursor:grabbing}
+.p3stage:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.p3stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.p3name{position:absolute;top:16px;inset-inline-start:18px;max-width:70%;font:700 clamp(18px,1.7vw,24px)/1.15 var(--d);color:var(--ink);pointer-events:none}
+.p3count{position:absolute;top:18px;inset-inline-end:18px;font:700 13px/1 var(--d);color:var(--dim);pointer-events:none}
+.p3meta{position:absolute;inset-inline:18px;bottom:14px;display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--dim);pointer-events:none}
+.p3meta b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+#p3col.red{color:var(--red)}
+.p3nogl{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:24px;color:var(--dim)}
+.p3stage.nogl .p3nogl{display:grid}
+.p3stage.loading::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%) 0 0/250% 100%;animation:shim 1.1s linear infinite;pointer-events:none}
+.p3list{list-style:none}
+.p3list button{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;border-top:1px solid var(--line);padding:10px 4px;color:var(--dim);font:500 16px/1.3 var(--f);text-align:start;cursor:pointer;transition:color .2s ease}
+.p3list li:last-child button{border-bottom:1px solid var(--line)}
+.p3list i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line2);flex:none;transition:background-color .25s ease,border-color .25s ease,transform .3s var(--out)}
+.p3list button:hover{color:var(--ink)}
+.p3list button[aria-pressed=true]{color:var(--ink)}
+.p3list button[aria-pressed=true] i{background:var(--red);border-color:var(--red);transform:scale(1.25)}
+.p3note{margin-top:14px}
+html.pres #printed .p3list,html.pres #printed .p3note{display:none}
+html.pres #printed .wrap{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);column-gap:56px;align-items:center;align-content:center}
+html.pres #printed .kick{grid-column:1/-1}
+html.pres #printed h2,html.pres #printed .lede{grid-column:1}
+html.pres #printed .lede{align-self:start}
+html.pres #printed .p3{grid-column:2;grid-row:2/span 2;grid-template-columns:1fr;margin-top:0}
+html.pres #printed .p3stage{aspect-ratio:auto;height:calc(100svh - 190px);min-height:300px}
+@media(max-width:1000px){.p3{grid-template-columns:1fr}html.pres #printed .wrap{display:block}html.pres #printed .p3stage{height:min(60svh,520px)}}
+@media(max-width:640px){.p3stage{aspect-ratio:1/1}.p3name{font-size:17px}}
 /* part drawings */
 .dw{display:block;width:100%;height:auto}
 .ly .ic.dwbox{width:min(94%,620px);color:inherit;animation:dwIn .9s var(--io) both}
@@ -830,9 +861,30 @@ html.pres .pcred{display:none}
   </div>
 </section>
 
-<section id="team" class="sec stop">
+<section id="printed" class="sec stop">
   <div class="wrap">
     <div class="kick" aria-hidden="true">10</div>
+    <h2 data-t="p3H">Our printed parts in 3D</h2>
+    <p class="lede" data-t="p3Lede">These shapes come straight from the files we sent to the 3D printer.</p>
+    <div class="p3">
+      <div class="p3stage" id="p3stage" tabindex="0" role="img" data-alt="p3Alt" aria-label="3D view of a printed part. Drag to turn it.">
+        <canvas id="p3cv"></canvas>
+        <p class="p3name" id="p3name" aria-live="polite"></p>
+        <p class="p3count" id="p3count" dir="ltr"></p>
+        <p class="p3meta"><span><span data-t="p3Size">Size</span> <b id="p3size" dir="ltr"></b> <span data-t="p3mm">mm</span></span><span id="p3col"></span></p>
+        <p class="p3nogl" data-t="p3NoGL">This browser cannot show 3D.</p>
+      </div>
+      <div>
+        <ul class="p3list" id="p3list"><li><button type="button" data-k="0" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_hull">Hull tub, front and rear halves</span></button></li><li><button type="button" data-k="1" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_cage">Float cage, front left</span></button></li><li><button type="button" data-k="2" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_cover">Rear cabin cover</span></button></li><li><button type="button" data-k="3" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_hood">Camera hood</span></button></li><li><button type="button" data-k="4" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_upper">Upper arm link</span></button></li><li><button type="button" data-k="5" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_fore">Forearm link</span></button></li><li><button type="button" data-k="6" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_scoop">Curved scoop</span></button></li><li><button type="button" data-k="7" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_basket">Collection basket</span></button></li><li><button type="button" data-k="8" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_nozzle">Propeller nozzle and guard</span></button></li><li><button type="button" data-k="9" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_gear">Spur gear</span></button></li><li><button type="button" data-k="10" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_tray">Electronics tray</span></button></li><li><button type="button" data-k="11" aria-pressed="false"><i aria-hidden="true"></i><span data-t="p3_jaw">Gripper thumb jaw</span></button></li></ul>
+        <p class="small p3note" data-t="p3Note">Real print files, one part at a time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="sec stop">
+  <div class="wrap">
+    <div class="kick" aria-hidden="true">11</div>
     <div class="team">
       <div><h2 data-t="teamH">Built by four</h2><p class="small" style="margin-top:18px" data-t="teamLede">Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: to be confirmed.</p></div>
       <ul class="mems" id="mems"></ul>
@@ -869,7 +921,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const vt=f=>{if(!document.startViewTransition||reduce){f();return}document.startViewTransition(f)};
 
 const T={en:{
-nWhy:'Why',nMoves:'Moving',nCollect:'Collecting',nInside:'Inside',nMeasure:'Measuring',nBuild:'Building',nParts:'Parts',nTeam:'Team',
+nWhy:'Why',nMoves:'Moving',nCollect:'Collecting',nInside:'Inside',nPrinted:'3D parts',p3H:'Our printed parts in 3D',p3Lede:'These shapes come straight from the files we sent to the 3D printer: 166 printed parts in 33 print files. Drag a part to turn it.',p3Size:'Size',p3mm:'mm',p3Black:'Printed in black',p3Red:'Printed in red',p3NoGL:'This browser cannot show 3D. Try Chrome or Edge.',p3Note:'Real print files, one part at a time, the way each one was printed.',p3Alt:'3D view of a printed part. Drag to turn it.',p3_hull:'Hull tub, front and rear halves',p3_cage:'Float cage, front left',p3_cover:'Rear cabin cover',p3_hood:'Camera hood',p3_upper:'Upper arm link',p3_fore:'Forearm link',p3_scoop:'Curved scoop',p3_basket:'Collection basket',p3_nozzle:'Propeller nozzle and guard',p3_gear:'Spur gear',p3_tray:'Electronics tray',p3_jaw:'Gripper thumb jaw',nMeasure:'Measuring',nBuild:'Building',nParts:'Parts',nTeam:'Team',
 sound:'Sound',present:'Present',exit:'Exit',close:'Close',remote:'Remote',prev:'Back',next:'Next',
 altFinal:'Amphiclean R4.4 final render: black rover with red trim, white side floats in black cages, an arm with a scoop at the front and a mesh basket on top',
 altCut:'Cutaway render of Amphiclean R4.4 showing the gears, motors, electronics trays, battery, screen, camera, sensors, float cage and propellers',
@@ -891,7 +943,7 @@ teamH:'Built by four',teamLede:'Electrical Measurement and Measuring Instruments
 foot:'Amphiclean R4.4. Saifeldin Sameh (team leader), Mahmoud Maher, Abdelrahman Ibrahim, Abdelrahman Adel. Electrical Measurement and Measuring Instruments, 14 December 2026.',
 remLinked:n=>`Linked: ${n} screens open. The buttons move every screen you control.`,remLocal:'Controls this screen.'},
 ar:{
-nWhy:'لماذا',nMoves:'الحركة',nCollect:'الجمع',nInside:'من الداخل',nMeasure:'القياس',nBuild:'التصنيع',nParts:'القطع',nTeam:'الفريق',
+nWhy:'لماذا',nMoves:'الحركة',nCollect:'الجمع',nInside:'من الداخل',nPrinted:'قطع ثلاثية الأبعاد',p3H:'قطعنا المطبوعة بالأبعاد الثلاثية',p3Lede:'هذه الأشكال مأخوذة مباشرة من الملفات التي أرسلناها إلى الطابعة ثلاثية الأبعاد: 166 قطعة مطبوعة في 33 ملف طباعة. اسحب القطعة لتدويرها.',p3Size:'المقاس',p3mm:'مم',p3Black:'مطبوعة بالأسود',p3Red:'مطبوعة بالأحمر',p3NoGL:'هذا المتصفح لا يعرض الأبعاد الثلاثية. جرّب كروم أو إيدج.',p3Note:'ملفات طباعة حقيقية، قطعة واحدة في كل مرة كما طُبعت.',p3Alt:'عرض ثلاثي الأبعاد لقطعة مطبوعة. اسحب لتدويرها.',p3_hull:'حوض الهيكل، النصفان الأمامي والخلفي',p3_cage:'قفص العوامة الأمامي الأيسر',p3_cover:'غطاء الكابينة الخلفية',p3_hood:'غطاء الكاميرا',p3_upper:'وصلة الذراع العلوية',p3_fore:'وصلة الساعد',p3_scoop:'الجاروف المنحني',p3_basket:'سلة التجميع',p3_nozzle:'فوهة المروحة وواقيها',p3_gear:'ترس عدل',p3_tray:'صينية الإلكترونيات',p3_jaw:'فك الإبهام في الماسك',nMeasure:'القياس',nBuild:'التصنيع',nParts:'القطع',nTeam:'الفريق',
 sound:'الصوت',present:'عرض',exit:'خروج',close:'إغلاق',remote:'الريموت',prev:'السابق',next:'التالي',
 altFinal:'تصميم Amphiclean R4.4 النهائي: روبوت أسود بحواف حمراء، وعوّامتان بيضاوان داخل أقفاص سوداء، وذراع بمجرفة في الأمام، وسلة شبكية في الأعلى',
 altCut:'مقطع داخلي لروبوت Amphiclean R4.4 يُظهر التروس والمحركات وصواني الإلكترونيات والبطارية والشاشة والكاميرا والحساسات وقفص العوّامة والمراوح',
@@ -1112,7 +1164,7 @@ const qrm=$('#qrm');$('#qrBtn').onclick=()=>qrm.classList.add('on');$('#qrClose'
 
 /* chapters: rail, presenter, shutter */
 const stops=$$('.stop'),topOf=el=>el.getBoundingClientRect().top+scrollY;let cur=0,lastGo=0,busy=false;
-const NK={top:'nTop',measure:'nMeasure',power:'nPower',parts:'nParts',why:'nWhy',ride:'nMoves',modes:'nCollect',inside:'nInside',team:'nTeam',story:'nStory'};
+const NK={top:'nTop',measure:'nMeasure',power:'nPower',parts:'nParts',why:'nWhy',ride:'nMoves',modes:'nCollect',inside:'nInside',printed:'nPrinted',team:'nTeam',story:'nStory'};
 const stopName=i=>t(NK[stops[i].id]),pad2=i=>String(i+1).padStart(2,'0');
 function renderRail(){$('#rlist').innerHTML=stops.map((s,i)=>`<li><a href="#${s.id}" data-i="${i}"><b>${i+1}</b><span>${esc(stopName(i))}</span></a></li>`).join('')}
 function markStop(){if(root.classList.contains('pres')&&performance.now()-lastGo<900)return;const y=scrollY+innerHeight*.4;cur=0;stops.forEach((s,i)=>{if(topOf(s)<=y)cur=i});
@@ -1125,13 +1177,14 @@ let goDir=1;function arrive(){const on=root.classList.contains('pres');if(!on)re
   if(st===ride){presP=0;drive(0);playRide()}
   if(st===story){sIdx=-1;setStory(goDir>0?0:3)}
   if(st.id==='parts')startCycle();else stopCycle();
+  if(st.id==='printed')p3Start();else p3Stop();
   stops.forEach(x=>x!==st&&x.classList.remove('in'));st.classList.remove('in');void st.offsetWidth;st.classList.add('in')}
 function go(i,anim=true){const to=cl(i,0,stops.length-1);if(busy)return;goDir=to>=cur?1:-1;cur=to;lastGo=performance.now();$('#hudN').textContent=`${cur+1} / ${stops.length}`;
   const jump=()=>{scrollTo({top:topOf(stops[cur]),behavior:'instant'});scene();arrive()};
   if(root.classList.contains('pres')){if(reduce||!anim){jump();return}$('#wipeN').textContent=pad2(cur);$('#wipeT').textContent=stopName(cur);shutter(jump)}
   else scrollTo({top:topOf(stops[cur]),behavior:reduce?'auto':'smooth'})}
 function step(d){if(!root.classList.contains('pres'))markStop();else if(stops[cur]===story&&!busy){const n=sIdx+d;if(n>=0&&n<=3){setStory(n);tone(520+n*90,.08,'sine',.025);return}}go(cur+d)}
-function pres(on){root.classList.toggle('pres',on);if(on){try{root.requestFullscreen?.().catch(()=>{})}catch(e){}requestAnimationFrame(()=>go(cur,false))}else{cancelAnimationFrame(presAnim);stopCycle();stops.forEach(x=>x.classList.add('in'));try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}requestAnimationFrame(()=>{scrollTo({top:topOf(stops[cur]),behavior:'instant'});scene()})}}
+function pres(on){root.classList.toggle('pres',on);if(on){try{root.requestFullscreen?.().catch(()=>{})}catch(e){}requestAnimationFrame(()=>go(cur,false))}else{cancelAnimationFrame(presAnim);stopCycle();p3Stop();stops.forEach(x=>x.classList.add('in'));try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}requestAnimationFrame(()=>{scrollTo({top:topOf(stops[cur]),behavior:'instant'});scene()})}}
 $('#presBtn').onclick=()=>{markStop();pres(true)};$('#startBtn').onclick=()=>{cur=0;pres(true)};$('#hudExit').onclick=()=>pres(false);
 $('#hudNext').onclick=()=>step(1);$('#hudPrev').onclick=()=>step(-1);
 addEventListener('keydown',e=>{const tag=e.target.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -1153,6 +1206,55 @@ function remStatus(){$('#remSt').textContent=room&&peers>1?t('remLinked')(peers)
 $('#remBtn').onclick=()=>{remStatus();$('#rem').classList.add('on')};$('#remClose').onclick=()=>$('#rem').classList.remove('on');
 (async()=>{try{if(!window.claude||!window.claude.use)return;room=await window.claude.use('room');if(!room)return;room.on('ctl',d=>apply(d&&typeof d==='object'&&d.data&&typeof d.data==='object'?d.data:d));room.onPeers(ps=>{peers=Array.isArray(ps)?ps.length:0;remStatus()})}catch(e){room=null}})();
 /* language */
+
+const P3K=["hull","cage","cover","hood","upper","fore","scoop","basket","nozzle","gear","tray","jaw"],P3RED={jaw:1};let p3gl=null,p3i=-1,p3T=0,p3vis=false,p3started=false;
+const p3=(()=>{const st=$('#p3stage'),cv=$('#p3cv');let gl,prog,U={},M=null,cache=new Map(),yaw=.6,pitch=.42,rev=1,revT=0,drag=null,idle=0,raf=0,last=0,tok=0;
+  const VS='#version 300 es\nin vec3 a;uniform vec3 uS;uniform mat4 uM,uP;uniform float uK;out vec3 vP;out float vH;void main(){vec3 p=(a-.5)*uS;vH=a.z;vec3 q=vec3(p.x,p.z,-p.y)*uK;vec4 w=uM*vec4(q,1.);vP=w.xyz;gl_Position=uP*w;}';
+  const FS='#version 300 es\nprecision highp float;in vec3 vP;in float vH;uniform vec3 uC;uniform float uR;out vec4 o;void main(){if(vH>uR+.002)discard;vec3 n=normalize(cross(dFdx(vP),dFdy(vP)));vec3 v=normalize(-vP);if(dot(n,v)<0.)n=-n;vec3 L=normalize(vec3(.45,.8,.55));float d=max(dot(n,L),0.);float f=max(dot(n,normalize(vec3(-.7,.15,.35))),0.);float s=pow(max(dot(n,normalize(L+v)),0.),40.);float rim=pow(1.-max(dot(n,v),0.),2.5);vec3 c=uC*(.22+.9*d+.35*f)+vec3(.35)*s+vec3(.75,.77,.8)*rim*.32;float b=(1.-smoothstep(0.,.025,abs(uR-vH)))*step(uR,.995);c=mix(c,vec3(.9,.14,.1),b);o=vec4(pow(c,vec3(1./2.2)),1.);}';
+  function init(){gl=cv.getContext('webgl2',{antialias:true,alpha:true});if(!gl){st.classList.add('nogl');return false}
+    const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x};
+    prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(prog,0,'a');gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){st.classList.add('nogl');return false}
+    ['uS','uM','uP','uK','uC','uR'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));gl.enable(gl.DEPTH_TEST);
+    st.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,t:e.pointerType};st.setPointerCapture(e.pointerId);st.classList.add('grab')});
+    st.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.01;if(drag.t==='mouse')pitch=cl(pitch+(e.clientY-drag.y)*.006,-.5,1.1);drag.x=e.clientX;drag.y=e.clientY;idle=performance.now();kick()});
+    const up=()=>{drag=null;idle=performance.now();st.classList.remove('grab')};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+    st.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){yaw+=(e.key==='ArrowLeft'?-.25:.25);idle=performance.now();kick();e.preventDefault();e.stopPropagation()}});
+    return true}
+  async function load(k){if(cache.has(k))return cache.get(k);const buf=await (await fetch('models/'+k+'.bin')).arrayBuffer();const dv=new DataView(buf);
+    const nv=dv.getUint32(0,true),nt=dv.getUint32(4,true),big=dv.getUint32(8,true),S=[dv.getFloat32(12,true),dv.getFloat32(16,true),dv.getFloat32(20,true)];
+    const off=24+nv*6,pos=new Uint16Array(buf.slice(24,off)),idx=big?new Uint32Array(buf.slice(off,off+nt*12)):new Uint16Array(buf.slice(off,off+nt*6));
+    const vao=gl.createVertexArray();gl.bindVertexArray(vao);const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,0,0);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);gl.bindVertexArray(null);
+    const m={vao,n:nt*3,type:big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,S,k:1/(.5*Math.hypot(S[0],S[1],S[2]))};cache.set(k,m);return m}
+  const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let v=0;for(let k=0;k<4;k++)v+=a[k*4+r]*b[c*4+k];o[c*4+r]=v}return o};
+  function frame(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+    gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    if(!reduce&&!drag&&now-idle>2500)yaw+=dt*.45;
+    if(rev<1){rev=reduce?1:Math.min(1,(now-revT)/1500);}
+    if(M){const asp=w/h,f=1/Math.tan(15*Math.PI/180),n=.1,fa=20,dist=4.25/Math.min(1,asp*1.05);
+      const P=new Float32Array([f/asp,0,0,0,0,f,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]);
+      const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+      const Ry=new Float32Array([cy,0,-sy,0,0,1,0,0,sy,0,cy,0,0,0,0,1]),Rx=new Float32Array([1,0,0,0,0,cp,sp,0,0,-sp,cp,0,0,0,0,1]),T=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,-.04,-dist,1]);
+      const e=1-Math.pow(1-rev,3);gl.useProgram(prog);gl.uniformMatrix4fv(U.uP,false,P);gl.uniformMatrix4fv(U.uM,false,mul(T,mul(Rx,Ry)));gl.uniform3fv(U.uS,M.S);gl.uniform1f(U.uK,M.k);
+      gl.uniform3fv(U.uC,M.red?[.62,.035,.025]:[.075,.075,.08]);gl.uniform1f(U.uR,e*1.002);gl.bindVertexArray(M.vao);gl.drawElements(gl.TRIANGLES,M.n,M.type,0);gl.bindVertexArray(null)}
+    if(p3vis&&!document.hidden&&(!reduce||rev<1||drag))raf=requestAnimationFrame(frame)}
+  function kick(){if(!raf&&gl)raf=requestAnimationFrame(frame)}
+  async function show(i){if(!gl&&!init())return;const k=P3K[i],my=++tok;st.classList.add('loading');let m;try{m=await load(k)}catch(e){st.classList.remove('loading');return}if(my!==tok)return;st.classList.remove('loading');
+    M=Object.assign(m,{red:!!P3RED[k]});rev=reduce?1:0;revT=performance.now();kick()}
+  return {show,kick,ok:()=>!!gl}})();
+function p3sel(i){p3started=true;p3i=(i+P3K.length)%P3K.length;const k=P3K[p3i];$$('#p3list button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===p3i)));
+  const nm=$('#p3name');nm.dataset.t='p3_'+k;nm.textContent=t('p3_'+k);$('#p3count').textContent=pad2(p3i)+' / '+pad2(P3K.length-1);
+  const c=$('#p3col');c.dataset.t=P3RED[k]?'p3Red':'p3Black';c.textContent=t(c.dataset.t);c.classList.toggle('red',!!P3RED[k]);
+  p3.show(p3i).then(()=>{});p3size(k)}
+const P3SIZE={};function p3size(k){const b=$('#p3size');if(P3SIZE[k]){b.textContent=P3SIZE[k];return}b.textContent='';fetch('models/'+k+'.bin').then(r=>r.arrayBuffer()).then(buf=>{const dv=new DataView(buf);P3SIZE[k]=[12,16,20].map(o=>Math.round(dv.getFloat32(o,true))).join(' × ');if(P3K[p3i]===k)b.textContent=P3SIZE[k]}).catch(()=>{})}
+$('#p3list').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;p3Stop();p3sel(+b.dataset.k)});
+$('#p3list').addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;const bs=$$('#p3list button'),j=bs.indexOf(document.activeElement);if(j<0)return;e.preventDefault();e.stopPropagation();const n=bs[(j+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length];n.focus();p3Stop();p3sel(+n.dataset.k)});
+new IntersectionObserver(es=>{p3vis=es[0].isIntersecting;if(p3vis){if(!p3started){p3started=true;p3sel(0)}else p3.kick()}},{rootMargin:'200px'}).observe($('#p3stage'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)p3.kick()});
+function p3Start(){p3Stop();if(reduce)return;p3T=setInterval(()=>p3sel(p3i+1),5200)}
+function p3Stop(){clearInterval(p3T)}
 function setLang(l){L=l;store.set('ac-lang',l);root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
   $$('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==='string')el.textContent=v});
   $$('[data-alt]').forEach(el=>{const v=T[l][el.dataset.alt];if(typeof v!=='string')return;if(el.tagName==='IMG')el.alt=v;else el.setAttribute('aria-label',v)});

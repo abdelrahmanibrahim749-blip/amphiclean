@@ -292,18 +292,18 @@ footer p{max-width:none;color:var(--dim);font-size:14px}
 html.pres .made2{display:flex;margin-top:6px;font-size:14px}
 html.pres #team .end{margin-top:min(3vh,24px)}
 /* presenter team slide: title + thank-you on the left, big names on the right, compact QR under the names */
-html.pres #team .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:56px;align-content:center}
-html.pres #team .kick{grid-column:1/-1}
-html.pres #team .team,html.pres #team .end{display:contents}
-html.pres #team .team>div{grid-column:1;grid-row:2;align-self:start}
-html.pres #team .mems{grid-column:2;grid-row:2/span 2;align-self:center}
-html.pres #team .mems li{font-size:clamp(40px,min(5.6vw,10svh),92px)}
-html.pres #team .end>div:not(.qrcard){grid-column:1;grid-row:3;align-self:end}
-html.pres #team .thanks{font-size:clamp(48px,min(7vw,13svh),120px)}
-html.pres #team .qrcard{grid-column:2;grid-row:4;justify-self:end;display:flex;align-items:center;gap:14px;width:auto;max-width:360px;padding:10px 14px;margin-top:18px;text-align:start}
-html.pres #team .qrcard .qrslot{width:84px;flex:none}
-html.pres #team .qrcard .qrslot svg,html.pres #team .qrcard .qrslot canvas,html.pres #team .qrcard .qrslot img{width:84px;height:84px}
-html.pres #team .made2{grid-column:2;grid-row:5}
+
+
+
+
+
+
+
+
+
+
+
+
 
 .r3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:clamp(24px,3.5vw,52px);align-items:start;margin-top:30px}
 .r3stage{position:relative;aspect-ratio:16/11;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse 55% 22% at 50% 80%,rgba(255,255,255,.06),transparent 70%),radial-gradient(circle,rgba(255,255,255,.06) 1.2px,transparent 1.6px) 0 0/18px 18px,#0c0c0c;box-shadow:inset 0 0 0 1px var(--line);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -370,7 +370,8 @@ html.pres #printed .lede{display:none}
 html.pres #printed .r3{display:contents}
 html.pres #printed .r3stage{grid-column:2;grid-row:2/span 2;aspect-ratio:auto;height:calc(100svh - 170px);min-height:300px}
 html.pres #printed .r3side{grid-column:1;grid-row:3}
-html.pres #printed .r3gh,html.pres #printed .r3cats,html.pres #printed .r3row,html.pres #printed .r3ex,html.pres #printed .r3tools{display:none}
+html.pres #printed .r3gh,html.pres #printed .r3cats{display:none}
+html.pres #printed .r3card{min-height:0;padding-bottom:10px}html.pres #printed .r3card h3{font-size:clamp(20px,1.8vw,26px);margin:2px 0 6px}html.pres #printed .r3steps{font-size:14px;gap:3px;line-height:1.45}html.pres #printed .r3m{margin-top:6px;font-size:14px}html.pres #printed .r3row{margin-top:10px}html.pres #printed h2{font-size:clamp(40px,4.4vw,72px)}
 @media(max-width:1000px){.r3{grid-template-columns:1fr}html.pres #printed .wrap{display:block}html.pres #printed .r3stage{height:min(58svh,520px)}}
 @media(max-width:640px){.r3stage{aspect-ratio:4/5}.r3tabs button{padding:8px 11px;font-size:13px}.r3ic{width:34px;height:34px}}
 
@@ -414,6 +415,42 @@ html[dir=rtl] .in .kick .kp{animation-name:kpR}
 @keyframes kp{0%{transform:translateX(0);opacity:0}6%{opacity:1}55%{transform:translateX(var(--kw,600px));opacity:1}62%,100%{transform:translateX(var(--kw,600px));opacity:0}}
 @keyframes kpR{0%{transform:translateX(0);opacity:0}6%{opacity:1}55%{transform:translateX(calc(var(--kw,600px)*-1));opacity:1}62%,100%{transform:translateX(calc(var(--kw,600px)*-1));opacity:0}}
 @media (prefers-reduced-motion:reduce){.ptrace,.kick .kp{display:none}}
+/* team: heading on top, the four names side by side */
+.team{grid-template-columns:1fr!important}
+.mems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,2.4vw,36px);margin-top:clamp(18px,3vh,34px)}
+.mems li{font-size:clamp(28px,3.2vw,56px)!important;line-height:1.02!important;padding:16px 0 0!important;border-top:2px solid var(--line2)}
+.mems li:first-child{border-top-color:var(--red)}
+.mems li span{display:block}
+.mems li.lead{display:block!important}
+.mems li.lead em{display:inline-block;margin-top:12px}
+@media(max-width:640px){.mems{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+.qrcard[hidden],#fbBtn[hidden],#ownBtn[hidden]{display:none!important}
+.qrs{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-end}
+.qrslot2 svg{width:100%;height:auto;display:block}
+/* presenter team slide */
+html.pres #team .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-content:center}
+html.pres #team .kick,html.pres #team .team{grid-column:1/-1}
+html.pres #team .team{gap:0}
+html.pres #team .mems{margin-top:14px}
+html.pres #team .mems li{font-size:clamp(28px,min(3.3vw,7svh),60px)!important}
+html.pres #team .end{grid-column:1/-1;margin-top:clamp(14px,3vh,30px)!important;align-items:end}
+html.pres #team .thanks{font-size:clamp(44px,min(6vw,11svh),104px)}
+html.pres #team .qrcard{display:flex;align-items:center;gap:12px;width:auto;max-width:300px;padding:10px 12px;text-align:start}
+html.pres #team .qrcard .qrslot,html.pres #team .qrcard .qrslot2{width:78px;flex:none}
+html.pres #team .qrcard svg{width:78px;height:78px}
+html.pres #team .made2{grid-column:1/-1}
+/* feedback + owner modals */
+.mdl{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mdl[hidden]{display:none}
+.mdlc{width:min(760px,100%);max-height:calc(100svh - 32px);display:flex;flex-direction:column;gap:12px;background:#0c0c0c;border:1px solid var(--line2);border-radius:18px;padding:18px;animation:mdlIn .35s var(--out)}
+.mdlc.small{width:min(440px,100%)}
+@keyframes mdlIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.mdlh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mdlh h2{font-size:clamp(24px,3vw,34px)!important;margin:0}
+.mdlp{color:var(--dim);font-size:15px}
+#fbf{width:100%;height:min(70svh,640px);border:0;border-radius:12px;background:#fff}
+.ownl{display:block;padding:14px 16px;border:1px solid var(--line2);border-radius:12px;font-weight:500;text-decoration:none;color:var(--ink);transition:border-color .2s ease}
+.ownl:hover{border-color:var(--red)}
 /* part drawings */
 .dw{display:block;width:100%;height:auto}
 .ly .ic.dwbox{width:min(94%,620px);color:inherit;animation:dwIn .9s var(--io) both}
@@ -656,7 +693,7 @@ html.pres .pcred{display:none}
   <div class="tools">
     <button class="tb hide-s" id="sndBtn" type="button" aria-pressed="false" data-t="sound">Sound</button>
     <button class="tb" type="button" data-lang>العربية</button>
-    <button class="tb" id="qrBtn" type="button">QR</button>
+    <button class="tb" id="qrBtn" type="button">QR</button><button class="tb" id="fbBtn" type="button" data-t="fbBtn" hidden>Rate us</button><button class="tb" id="ownBtn" type="button" data-t="ownBtn" hidden>Owner</button>
     <button class="tb" id="remBtn" type="button" data-t="remote">Remote</button>
     <button class="go hide-s" id="presBtn" type="button" data-t="present">Present</button>
   </div>
@@ -985,12 +1022,12 @@ html.pres .pcred{display:none}
   <div class="wrap">
     <div class="kick" aria-hidden="true">11</div>
     <div class="team">
-      <div><h2 data-t="teamH">Built by four</h2><p class="small" style="margin-top:18px" data-t="teamLede">Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: to be confirmed.</p></div>
+      <div><h2 data-t="teamH">Built with care by</h2><p class="small" style="margin-top:18px" data-t="teamLede">Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: to be confirmed.</p></div>
       <ul class="mems" id="mems"></ul>
     </div>
     <div class="end">
       <div><p class="thanks" data-t="thanks">Thank you</p><p class="lede" style="margin-top:14px" data-t="questions">Questions?</p></div>
-      <div class="qrcard"><div class="qrslot"></div><span data-t="scanKeep">Scan to keep this page on your phone</span></div>
+      <div class="qrs"><div class="qrcard"><div class="qrslot"></div><span data-t="scanKeep">Scan to keep this page on your phone</span></div><div class="qrcard fbq" id="fbq" hidden><div class="qrslot2" id="fbqs"></div><span data-t="fbScan">Scan to rate our project</span></div></div>
     </div>
     <p class="made made2" data-t="made">Website designed and built by Abdelrahman Ibrahim</p>
   </div>
@@ -999,6 +1036,8 @@ html.pres .pcred{display:none}
 <footer><div class="fwrap"><p data-t="foot">Amphiclean R4.4. Saifeldin Sameh (team leader), Abdelrahman Ibrahim, Abdelrahman Adel, Mahmoud Maher. Electrical Measurement and Measuring Instruments, 14 December 2026.</p><p class="made" data-t="made">Website designed and built by Abdelrahman Ibrahim</p></div></footer>
 
 <div id="qrm" role="dialog" aria-modal="true" aria-label="QR code"><div class="qrcard"><div class="qrslot"></div><span data-t="scanKeep">Scan to keep this page on your phone</span><button class="tb" id="qrClose" type="button" data-t="close">Close</button></div></div>
+<div id="fbm" class="mdl" role="dialog" aria-modal="true" aria-labelledby="fbT" hidden><div class="mdlc"><div class="mdlh"><h2 id="fbT" data-t="fbT">Rate Amphiclean</h2><button class="tb" type="button" data-close data-t="fbClose">Close</button></div><p class="mdlp" data-t="fbP">Give stars to the project, the design, the website and every section.</p><iframe id="fbf" title="Feedback form" loading="lazy"></iframe><a id="fbl" class="cue" target="_blank" rel="noopener" data-t="fbOpen">Open the form in a new tab</a></div></div>
+<div id="ownm" class="mdl" role="dialog" aria-modal="true" aria-labelledby="ownT" hidden><div class="mdlc small"><div class="mdlh"><h2 id="ownT" data-t="ownT">Owner panel</h2><button class="tb" type="button" data-close data-t="fbClose">Close</button></div><a id="ownVis" class="ownl" target="_blank" rel="noopener" data-t="ownVis">Visitors</a><a id="ownAns" class="ownl" target="_blank" rel="noopener" data-t="ownAns">Feedback answers</a><p class="mdlp" data-t="ownNote">Both pages ask you to sign in.</p></div></div>
 <div id="hud" aria-label="Presenter controls"><button class="tb" id="hudPrev" type="button" aria-label="Previous">‹</button><span id="hudN" class="num">1 / 10</span><button class="tb" id="hudNext" type="button" aria-label="Next">›</button><button class="tb" id="hudExit" type="button" data-t="exit">Exit</button></div>
 <div id="wipe" aria-hidden="true"><b id="wipeN">01</b><span id="wipeT"></span></div>
 <div id="rem" role="dialog" aria-label="Phone remote"><div style="display:flex;justify-content:space-between;align-items:center"><b data-t="remote">Remote</b><button class="tb" id="remClose" type="button" data-t="close">Close</button></div>
@@ -1020,7 +1059,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const vt=f=>{if(!document.startViewTransition||reduce){f();return}document.startViewTransition(f)};
 
 const T={en:{
-nWhy:'Why',nMoves:'Moving',nCollect:'Collecting',nInside:'Inside',nPrinted:'3D rover',r3H:'The whole rover in 3D',r3Lede:'Built from our real print files: 168 printed pieces and 16 bought parts, each one in its place. Drag to turn it, and tap a piece to see what it is.',r3Explore:'Explore',r3Build:'Build it',r3Explode:'Take apart',r3Reset:'Reset view',r3In:'Zoom in',r3Out:'Zoom out',r3Load:'Loading the 3D rover',r3Hint:'Tap any piece on the rover, or pick a group.',r3Plate:'Plate',r3Batch:'Batch',r3Bought:'Bought, not printed',r3ShowGroup:'Show its group',r3Close:'Close',r3Prev:'Back',r3Next:'Next',r3Again:'Start again',r3Steps:'How it goes together',r3Groups:'Groups, in build order',r3Left:'left',r3Right:'right',r3Alt:'Interactive 3D model of the assembled rover. Drag to turn it.',r3Step:(i,n)=>`Step ${i} of ${n}`,r3Count:(a,b)=>`${a} printed`+(b?` + ${b} bought`:''),r3Mode:'View',r3Focus:'Zoom to it',r3HowMouse:'Drag to turn. Click inside, then scroll to zoom. Double-click a piece to fly to it.',r3HowTouch:'Use two fingers to turn and zoom. One finger scrolls the page.',p3H:'Our printed parts in 3D',p3Lede:'These shapes come straight from the files we sent to the 3D printer: 166 printed parts in 33 print files. Drag a part to turn it.',p3Size:'Size',p3mm:'mm',p3Black:'Printed in black',p3Red:'Printed in red',p3NoGL:'This browser cannot show 3D. Try Chrome or Edge.',p3Note:'Real print files, one part at a time, the way each one was printed.',p3Alt:'3D view of a printed part. Drag to turn it.',p3_hull:'Hull tub, front and rear halves',p3_cage:'Float cage, front left',p3_cover:'Rear cabin cover',p3_hood:'Camera hood',p3_upper:'Upper arm link',p3_fore:'Forearm link',p3_scoop:'Curved scoop',p3_basket:'Collection basket',p3_nozzle:'Propeller nozzle and guard',p3_gear:'Spur gear',p3_tray:'Electronics tray',p3_jaw:'Gripper thumb jaw',nMeasure:'Measuring',nBuild:'Building',nParts:'Parts',nTeam:'Team',
+nWhy:'Why',nMoves:'Moving',nCollect:'Collecting',nInside:'Inside',nPrinted:'3D rover',r3H:'The whole rover in 3D',r3Lede:'Built from our real print files: 168 printed pieces and 16 bought parts, each one in its place. Drag to turn it, and tap a piece to see what it is.',r3Explore:'Explore',r3Build:'Build it',r3Explode:'Take apart',r3Reset:'Reset view',r3In:'Zoom in',r3Out:'Zoom out',r3Load:'Loading the 3D rover',r3Hint:'Tap any piece on the rover, or pick a group.',r3Plate:'Plate',r3Batch:'Batch',r3Bought:'Bought, not printed',r3ShowGroup:'Show its group',r3Close:'Close',r3Prev:'Back',r3Next:'Next',r3Again:'Start again',r3Steps:'How it goes together',r3Groups:'Groups, in build order',r3Left:'left',r3Right:'right',r3Alt:'Interactive 3D model of the assembled rover. Drag to turn it.',r3Step:(i,n)=>`Step ${i} of ${n}`,r3Count:(a,b)=>`${a} printed`+(b?` + ${b} bought`:''),r3Mode:'View',fbBtn:'Rate us',fbT:'Rate Amphiclean',fbP:'Give stars to the project, the design, the website and every section. Sign in with Google to send.',fbOpen:'Open the form in a new tab',fbClose:'Close',fbScan:'Scan to rate our project',ownBtn:'Owner',ownT:'Owner panel',ownVis:'Visitors: how many opened the website',ownAns:'Feedback answers, stars and emails',ownNote:'Both pages ask you to sign in, so only you can see the data.',r3Focus:'Zoom to it',r3HowMouse:'Drag to turn. Click inside, then scroll to zoom. Double-click a piece to fly to it.',r3HowTouch:'Use two fingers to turn and zoom. One finger scrolls the page.',p3H:'Our printed parts in 3D',p3Lede:'These shapes come straight from the files we sent to the 3D printer: 166 printed parts in 33 print files. Drag a part to turn it.',p3Size:'Size',p3mm:'mm',p3Black:'Printed in black',p3Red:'Printed in red',p3NoGL:'This browser cannot show 3D. Try Chrome or Edge.',p3Note:'Real print files, one part at a time, the way each one was printed.',p3Alt:'3D view of a printed part. Drag to turn it.',p3_hull:'Hull tub, front and rear halves',p3_cage:'Float cage, front left',p3_cover:'Rear cabin cover',p3_hood:'Camera hood',p3_upper:'Upper arm link',p3_fore:'Forearm link',p3_scoop:'Curved scoop',p3_basket:'Collection basket',p3_nozzle:'Propeller nozzle and guard',p3_gear:'Spur gear',p3_tray:'Electronics tray',p3_jaw:'Gripper thumb jaw',nMeasure:'Measuring',nBuild:'Building',nParts:'Parts',nTeam:'Team',
 sound:'Sound',present:'Present',exit:'Exit',close:'Close',remote:'Remote',prev:'Back',next:'Next',
 altFinal:'Amphiclean R4.4 final render: black rover with red trim, white side floats in black cages, an arm with a scoop at the front and a mesh basket on top',
 altCut:'Cutaway render of Amphiclean R4.4 showing the gears, motors, electronics trays, battery, screen, camera, sensors, float cage and propellers',
@@ -1038,11 +1077,11 @@ buildH:'29 printed files, about 101 hours',buildNote:'Times are slicer estimates
 groups:['Hull and decks','Drive','Floats','Arm and basket','Cabin and electronics','Red trim'],h:'h',min:'min',
 partsH:'Every part on board',searchL:'Search parts',search:'Search parts, e.g. servo',all:'All',cats:['Electronics','Sensors','Motion','Mechanical and power'],set:'Set',none:'No part matches',
 psum:(n,c)=>`${n} kinds of part and ${c} counted pieces, plus the sets.`,safeN:'Power supply, compatible charger, protection and wiring',safeC:'A qualified adult or technician must select and review the power supply, charger, protection and wiring.',
-teamH:'Built by four',teamLede:'Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: to be confirmed.',thanks:'Thank you',questions:'Questions?',scanKeep:'Scan to keep this page on your phone',
+teamH:'Built with care by',teamLede:'Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: to be confirmed.',thanks:'Thank you',questions:'Questions?',scanKeep:'Scan to keep this page on your phone',
 foot:'Amphiclean R4.4. Saifeldin Sameh (team leader), Abdelrahman Ibrahim, Abdelrahman Adel, Mahmoud Maher. Electrical Measurement and Measuring Instruments, 14 December 2026.',
 remLinked:n=>`Linked: ${n} screens open. The buttons move every screen you control.`,remLocal:'Controls this screen.'},
 ar:{
-nWhy:'لماذا',nMoves:'الحركة',nCollect:'الجمع',nInside:'من الداخل',nPrinted:'العربية ثلاثية الأبعاد',r3H:'العربية كاملة بالأبعاد الثلاثية',r3Lede:'مبنية من ملفات الطباعة الحقيقية: 168 قطعة مطبوعة و16 قطعة مشتراة، كل قطعة في مكانها. اسحب لتدويرها، واضغط على أي قطعة لتعرف ما هي.',r3Explore:'استكشف',r3Build:'ركّبها',r3Explode:'فكّ القطع',r3Reset:'إعادة العرض',r3In:'تكبير',r3Out:'تصغير',r3Load:'جارٍ تحميل العربية',r3Hint:'اضغط على أي قطعة في العربية، أو اختر مجموعة.',r3Plate:'لوح',r3Batch:'الدفعة',r3Bought:'مشتراة، غير مطبوعة',r3ShowGroup:'اعرض مجموعتها',r3Close:'إغلاق',r3Prev:'السابق',r3Next:'التالي',r3Again:'من البداية',r3Steps:'طريقة التركيب',r3Groups:'المجموعات بترتيب التركيب',r3Left:'اليسار',r3Right:'اليمين',r3Alt:'نموذج تفاعلي ثلاثي الأبعاد للعربية مركّبة. اسحب لتدويرها.',r3Step:(i,n)=>`الخطوة ${i} من ${n}`,r3Count:(a,b)=>`${a} مطبوعة`+(b?` + ${b} مشتراة`:''),r3Fix:'التثبيت',r3Mode:'العرض',r3Focus:'قرّب عليها',r3HowMouse:'اسحب للتدوير. اضغط داخل العرض ثم مرّر للتكبير. اضغط مرتين على قطعة للانتقال إليها.',r3HowTouch:'استخدم إصبعين للتدوير والتكبير. إصبع واحد يحرّك الصفحة.',p3H:'قطعنا المطبوعة بالأبعاد الثلاثية',p3Lede:'هذه الأشكال مأخوذة مباشرة من الملفات التي أرسلناها إلى الطابعة ثلاثية الأبعاد: 166 قطعة مطبوعة في 33 ملف طباعة. اسحب القطعة لتدويرها.',p3Size:'المقاس',p3mm:'مم',p3Black:'مطبوعة بالأسود',p3Red:'مطبوعة بالأحمر',p3NoGL:'هذا المتصفح لا يعرض الأبعاد الثلاثية. جرّب كروم أو إيدج.',p3Note:'ملفات طباعة حقيقية، قطعة واحدة في كل مرة كما طُبعت.',p3Alt:'عرض ثلاثي الأبعاد لقطعة مطبوعة. اسحب لتدويرها.',p3_hull:'حوض الهيكل، النصفان الأمامي والخلفي',p3_cage:'قفص العوامة الأمامي الأيسر',p3_cover:'غطاء الكابينة الخلفية',p3_hood:'غطاء الكاميرا',p3_upper:'وصلة الذراع العلوية',p3_fore:'وصلة الساعد',p3_scoop:'الجاروف المنحني',p3_basket:'سلة التجميع',p3_nozzle:'فوهة المروحة وواقيها',p3_gear:'ترس عدل',p3_tray:'صينية الإلكترونيات',p3_jaw:'فك الإبهام في الماسك',nMeasure:'القياس',nBuild:'التصنيع',nParts:'القطع',nTeam:'الفريق',
+nWhy:'لماذا',nMoves:'الحركة',nCollect:'الجمع',nInside:'من الداخل',nPrinted:'العربية ثلاثية الأبعاد',r3H:'العربية كاملة بالأبعاد الثلاثية',r3Lede:'مبنية من ملفات الطباعة الحقيقية: 168 قطعة مطبوعة و16 قطعة مشتراة، كل قطعة في مكانها. اسحب لتدويرها، واضغط على أي قطعة لتعرف ما هي.',r3Explore:'استكشف',r3Build:'ركّبها',r3Explode:'فكّ القطع',r3Reset:'إعادة العرض',r3In:'تكبير',r3Out:'تصغير',r3Load:'جارٍ تحميل العربية',r3Hint:'اضغط على أي قطعة في العربية، أو اختر مجموعة.',r3Plate:'لوح',r3Batch:'الدفعة',r3Bought:'مشتراة، غير مطبوعة',r3ShowGroup:'اعرض مجموعتها',r3Close:'إغلاق',r3Prev:'السابق',r3Next:'التالي',r3Again:'من البداية',r3Steps:'طريقة التركيب',r3Groups:'المجموعات بترتيب التركيب',r3Left:'اليسار',r3Right:'اليمين',r3Alt:'نموذج تفاعلي ثلاثي الأبعاد للعربية مركّبة. اسحب لتدويرها.',r3Step:(i,n)=>`الخطوة ${i} من ${n}`,r3Count:(a,b)=>`${a} مطبوعة`+(b?` + ${b} مشتراة`:''),r3Fix:'التثبيت',r3Mode:'العرض',fbBtn:'قيّمنا',fbT:'قيّم مشروع Amphiclean',fbP:'أعطِ نجومًا للمشروع والتصميم والموقع وكل قسم. سجّل الدخول بحساب Google للإرسال.',fbOpen:'افتح النموذج في نافذة جديدة',fbClose:'إغلاق',fbScan:'امسح لتقييم مشروعنا',ownBtn:'المالك',ownT:'لوحة المالك',ownVis:'الزوار: كم شخصًا فتح الموقع',ownAns:'التقييمات والنجوم والبريد الإلكتروني',ownNote:'الصفحتان تطلبان تسجيل الدخول، لذلك أنت فقط من يرى البيانات.',r3Focus:'قرّب عليها',r3HowMouse:'اسحب للتدوير. اضغط داخل العرض ثم مرّر للتكبير. اضغط مرتين على قطعة للانتقال إليها.',r3HowTouch:'استخدم إصبعين للتدوير والتكبير. إصبع واحد يحرّك الصفحة.',p3H:'قطعنا المطبوعة بالأبعاد الثلاثية',p3Lede:'هذه الأشكال مأخوذة مباشرة من الملفات التي أرسلناها إلى الطابعة ثلاثية الأبعاد: 166 قطعة مطبوعة في 33 ملف طباعة. اسحب القطعة لتدويرها.',p3Size:'المقاس',p3mm:'مم',p3Black:'مطبوعة بالأسود',p3Red:'مطبوعة بالأحمر',p3NoGL:'هذا المتصفح لا يعرض الأبعاد الثلاثية. جرّب كروم أو إيدج.',p3Note:'ملفات طباعة حقيقية، قطعة واحدة في كل مرة كما طُبعت.',p3Alt:'عرض ثلاثي الأبعاد لقطعة مطبوعة. اسحب لتدويرها.',p3_hull:'حوض الهيكل، النصفان الأمامي والخلفي',p3_cage:'قفص العوامة الأمامي الأيسر',p3_cover:'غطاء الكابينة الخلفية',p3_hood:'غطاء الكاميرا',p3_upper:'وصلة الذراع العلوية',p3_fore:'وصلة الساعد',p3_scoop:'الجاروف المنحني',p3_basket:'سلة التجميع',p3_nozzle:'فوهة المروحة وواقيها',p3_gear:'ترس عدل',p3_tray:'صينية الإلكترونيات',p3_jaw:'فك الإبهام في الماسك',nMeasure:'القياس',nBuild:'التصنيع',nParts:'القطع',nTeam:'الفريق',
 sound:'الصوت',present:'عرض',exit:'خروج',close:'إغلاق',remote:'الريموت',prev:'السابق',next:'التالي',
 altFinal:'تصميم Amphiclean R4.4 النهائي: روبوت أسود بحواف حمراء، وعوّامتان بيضاوان داخل أقفاص سوداء، وذراع بمجرفة في الأمام، وسلة شبكية في الأعلى',
 altCut:'مقطع داخلي لروبوت Amphiclean R4.4 يُظهر التروس والمحركات وصواني الإلكترونيات والبطارية والشاشة والكاميرا والحساسات وقفص العوّامة والمراوح',
@@ -1060,7 +1099,7 @@ buildH:'29 ملف طباعة، حوالي 101 ساعة',buildNote:'الأوقا�
 groups:['الهيكل والأسطح','نظام الحركة','العوّامات','الذراع والسلة','الكابينة والإلكترونيات','الحواف الحمراء'],h:'س',min:'د',
 partsH:'كل قطعة على الروبوت',searchL:'ابحث في القطع',search:'ابحث عن قطعة، مثل servo',all:'الكل',cats:['الإلكترونيات','الحساسات','الحركة','الميكانيكا والطاقة'],set:'مجموعة',none:'لا توجد قطعة مطابقة لـ',
 psum:(n,c)=>`${n} نوعًا من القطع و${c} قطعة معدودة، بالإضافة إلى المجموعات.`,safeN:'مصدر الطاقة والشاحن المتوافق والحماية والتوصيلات',safeC:'يجب أن يختارها ويراجعها شخص بالغ مؤهل أو فني.',
-teamH:'بناه أربعة',teamLede:'Electrical Measurement and Measuring Instruments، 14 ديسمبر 2026. المتحدثون: سيتم تحديدهم.',thanks:'شكرًا لكم',questions:'أسئلة؟',scanKeep:'امسح الكود لتحتفظ بالصفحة على هاتفك',
+teamH:'صُنع بعناية على يد',teamLede:'Electrical Measurement and Measuring Instruments، 14 ديسمبر 2026. المتحدثون: سيتم تحديدهم.',thanks:'شكرًا لكم',questions:'أسئلة؟',scanKeep:'امسح الكود لتحتفظ بالصفحة على هاتفك',
 foot:'Amphiclean R4.4. سيف الدين سامح (قائد الفريق)، عبد الرحمن إبراهيم، عبد الرحمن عادل، محمود ماهر. Electrical Measurement and Measuring Instruments، 14 ديسمبر 2026.',
 remLinked:n=>`متصل: ${n} شاشات مفتوحة. الأزرار تحرك كل شاشة تتحكم فيها.`,remLocal:'يتحكم في هذه الشاشة.'}};
 Object.assign(T.en,{f1h:'Land',f1:'Drives on four wheels',f2h:'Water',f2:'Floats and drives with two propellers',f3h:'Litter',f3:'Scoops it into a mesh basket',f4h:'Stop',f4:'One red emergency-stop button',landW:'Land',waterW:'Water',scanHint:'Scroll to scan it. Tap a number to read about that part.',totHt:'hours of printing (estimate)',totKgt:'kg of PLA+ (estimate)'});
@@ -1331,7 +1370,7 @@ function r3Stop(){window.R3&&window.R3.stop()}
   if(fine&&!reduce)['#sviz','#measure .inst','#ph','#why .ledw','#diag','#fig','#team .qrcard'].forEach(q=>{const el=$(q);if(!el)return;el.classList.add('tilt');el.parentElement.classList.add('dzp');
     const sh=document.createElement('span');sh.className='sheen';sh.setAttribute('aria-hidden','true');el.appendChild(sh);
     let r=null;
-    el.addEventListener('pointermove',e=>{if(root.classList.contains('pres'))return;r=r||el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.addEventListener('pointermove',e=>{r=r||el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       el.style.setProperty('--ry',((x-.5)*18).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y)*14).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%');el.classList.add('tilting')});
     el.addEventListener('pointerleave',()=>{r=null;el.classList.remove('tilting');el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})});
   /* hero rover turns a little in 3D as you scroll away */
@@ -1395,6 +1434,26 @@ function r3Stop(){window.R3&&window.R3.stop()}
   // keep the pulse count steady: hot pulses from the mouse are extra and drop out when they finish
   setInterval(()=>{const base=Math.max(26,Math.round(traces.length*.32));if(pulses.length>base)pulses=pulses.filter((p,i)=>i<base||p.s<p.t.len)},1500);
 })();
+
+/* presenter: the mouse wheel moves between slides (3D zoom keeps the wheel after you click inside it) */
+(()=>{let acc=0,lock=0,lastW=0;addEventListener('wheel',e=>{if(!root.classList.contains('pres'))return;const t3=e.target.closest&&e.target.closest('#r3stage');if(t3&&t3.classList.contains('zoomon'))return;
+  e.preventDefault();e.stopPropagation();const now=performance.now();if(now-lastW>220)acc=0;lastW=now;if(now<lock)return;acc+=e.deltaY;if(Math.abs(acc)>50){const d=acc>0?1:-1;acc=0;lock=now+750;step(d)}},{passive:false,capture:true})})();
+
+/* feedback pop-up, rate-us QR, owner panel, visitor counter: switched on once the links below are filled in */
+const FB={form:'',answers:'',goat:'',owner:'4902067dde9d86ee0b33d44fa0c5f54747284e9c2227c9f7beb9e7cff4a0cb25'}; // form: Google Form link · answers: link to the answers sheet · goat: GoatCounter code · owner: SHA-256 of the owner key
+(()=>{const fbm=$('#fbm'),own=$('#ownm');
+  const open=m=>{m.hidden=false;const c=m.querySelector('[data-close]');c&&c.focus()},close=m=>{m.hidden=true;if(m===fbm&&location.hash==='#feedback')history.replaceState(null,'',location.pathname+location.search)};
+  [fbm,own].forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))close(m)});m.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close(m)}})});
+  if(FB.form){const f=FB.form,emb=f+(f.includes('?')?'&':'?')+'embedded=true';
+    $('#fbBtn').hidden=false;$('#fbl').href=f;$('#fbq').hidden=false;
+    const showFb=()=>{if(!$('#fbf').src)$('#fbf').src=emb;open(fbm)};$('#fbBtn').onclick=showFb;
+    try{if(window.ACQR&&/^https?:$/.test(location.protocol))$('#fbqs').innerHTML=window.ACQR(location.origin+location.pathname+'#feedback')}catch(e){}
+    if(location.hash==='#feedback')setTimeout(showFb,600);addEventListener('hashchange',()=>{if(location.hash==='#feedback')showFb()})}
+  if(FB.goat&&!/localhost|127\.0\.0\.1/.test(location.hostname)){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter='https://'+FB.goat+'.goatcounter.com/count';sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
+  const showOwner=()=>{$('#ownBtn').hidden=false;$('#ownVis').href=FB.goat?'https://'+FB.goat+'.goatcounter.com':'#';$('#ownAns').href=FB.answers||FB.form||'#';$('#ownBtn').onclick=()=>open(own)};
+  const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  (async()=>{if(!FB.owner||!crypto.subtle)return;const m=location.hash.match(/^#owner-(.+)$/);if(m){if(await sha(m[1])===FB.owner){localStorage.setItem('ac-owner',FB.owner);history.replaceState(null,'',location.pathname+location.search)}}if(localStorage.getItem('ac-owner')===FB.owner)showOwner()})();
+})();
 function setLang(l){L=l;store.set('ac-lang',l);root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
   $$('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==='string')el.textContent=v});
   $$('[data-alt]').forEach(el=>{const v=T[l][el.dataset.alt];if(typeof v!=='string')return;if(el.tagName==='IMG')el.alt=v;else el.setAttribute('aria-label',v)});
@@ -1402,7 +1461,7 @@ function setLang(l){L=l;store.set('ac-lang',l);root.lang=l;root.dir=l==='ar'?'rt
   [0,2,3,4].forEach((c,k)=>$('#lab'+k).textContent=CO[c][l][0]);
   $('#land').innerHTML=t('land').map(x=>`<li>${esc(x)}</li>`).join('');
   $('#also').innerHTML=t('also').map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td dir="ltr" style="text-align:start">${esc(b)}</td></tr>`).join('');
-  $('#mems').innerHTML=TEAM.map((n,i)=>`<li${i?'':' class="lead"'}><span>${esc(n)}</span>${i?'':`<em>${esc(t('leader'))}</em>`}</li>`).join('');
+  $('#mems').innerHTML=TEAM.map((n,i)=>{const [a,...b]=n.split(' ');return `<li${i?'':' class="lead"'}><span>${esc(a)}<br>${esc(b.join(' '))}</span>${i?'':`<em>${esc(t('leader'))}</em>`}</li>`}).join('');
   renderRail();renderSys();renderStory();$('#cBat').textContent=t('cBat');$('#cLoad').textContent=t('cLoad');renderModes();showMode(mi,false);renderLegend();renderTools();renderParts();r3.lang();remStatus();scene();markStop()}
 $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(L==='ar'?'en':'ar'));
 setLang(L);

@@ -308,6 +308,9 @@ function present() {
   }, reduce ? 3500 : 2300);
 }
 function stop() { clearInterval(pT); pending = false }
+// any touch on the 3D, its card or its group list hands control to the presenter: the automatic build stops
+[st, card, cats].forEach(el => el.addEventListener('pointerdown', () => stop(), true));
+st.addEventListener('keydown', () => stop(), true);
 
 window.R3 = { present, stop, lang() { if (D) { renderCats(); renderCard() } } };
 vis = true; setLoop();

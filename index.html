@@ -1440,7 +1440,7 @@ function r3Stop(){window.R3&&window.R3.stop()}
   e.preventDefault();e.stopPropagation();const now=performance.now();if(now-lastW>220)acc=0;lastW=now;if(now<lock)return;acc+=e.deltaY;if(Math.abs(acc)>50){const d=acc>0?1:-1;acc=0;lock=now+750;step(d)}},{passive:false,capture:true})})();
 
 /* feedback pop-up, rate-us QR, owner panel, visitor counter: switched on once the links below are filled in */
-const FB={form:'',answers:'',goat:'',owner:'4902067dde9d86ee0b33d44fa0c5f54747284e9c2227c9f7beb9e7cff4a0cb25'}; // form: Google Form link · answers: link to the answers sheet · goat: GoatCounter code · owner: SHA-256 of the owner key
+const FB={form:'https://docs.google.com/forms/d/e/1FAIpQLSciNZkC-KelDCxCmEOh-3o_mNWOgmRypMJwtMeggo0Jr3Vbnw/viewform',answers:'https://docs.google.com/spreadsheets/d/1rc5RPNNin5dF6UOMebNy7Nr1oAzwyGLUX7fyDWFeu44/edit',goat:'amphiclean',owner:'4902067dde9d86ee0b33d44fa0c5f54747284e9c2227c9f7beb9e7cff4a0cb25'}; // form: Google Form link · answers: link to the answers sheet · goat: GoatCounter code · owner: SHA-256 of the owner key
 (()=>{const fbm=$('#fbm'),own=$('#ownm');
   const open=m=>{m.hidden=false;const c=m.querySelector('[data-close]');c&&c.focus()},close=m=>{m.hidden=true;if(m===fbm&&location.hash==='#feedback')history.replaceState(null,'',location.pathname+location.search)};
   [fbm,own].forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))close(m)});m.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close(m)}})});
@@ -1452,7 +1452,8 @@ const FB={form:'',answers:'',goat:'',owner:'4902067dde9d86ee0b33d44fa0c5f5474728
   if(FB.goat&&!/localhost|127\.0\.0\.1/.test(location.hostname)){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter='https://'+FB.goat+'.goatcounter.com/count';sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
   const showOwner=()=>{$('#ownBtn').hidden=false;$('#ownVis').href=FB.goat?'https://'+FB.goat+'.goatcounter.com':'#';$('#ownAns').href=FB.answers||FB.form||'#';$('#ownBtn').onclick=()=>open(own)};
   const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-  (async()=>{if(!FB.owner||!crypto.subtle)return;const m=location.hash.match(/^#owner-(.+)$/);if(m){if(await sha(m[1])===FB.owner){localStorage.setItem('ac-owner',FB.owner);history.replaceState(null,'',location.pathname+location.search)}}if(localStorage.getItem('ac-owner')===FB.owner)showOwner()})();
+  const checkOwner=async()=>{if(!FB.owner||!window.crypto||!crypto.subtle)return;const m=location.hash.match(/^#owner-(.+)$/);if(m){if(await sha(m[1])===FB.owner){localStorage.setItem('ac-owner',FB.owner);history.replaceState(null,'',location.pathname+location.search)}}if(localStorage.getItem('ac-owner')===FB.owner)showOwner()};
+  checkOwner();addEventListener('hashchange',checkOwner);
 })();
 function setLang(l){L=l;store.set('ac-lang',l);root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
   $$('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==='string')el.textContent=v});

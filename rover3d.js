@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 
 const AC = window.AC3;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -14,24 +15,27 @@ const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, out = 
 
 // team's exploded-view directions per group (x bow→stern, y up, z = left side)
 const EXP = { hull: { k: .45 }, inside: { up: 150, k: .55 }, deck: { up: 250, k: .3 }, floats: { out: 200, up: 20, k: .25 }, rear: { x: 40, out: 150, upC: 210, k: .45 }, front: { x: -30, out: 150, upC: 190, k: .45 }, arm: { x: -150, up: 200, k: .5 }, basket: { up: 330, k: .45 }, cabin: { x: 80, up: 400, k: .5 }, shark: { x: -170, up: 50, out: 40, k: .5 } };
+// materials tuned to the real things: satin black PLA, glossy red trim, steel, brass, rubber, EPS foam
 const MAT = {
-  print: { color: 0x34363b, roughness: .58, metalness: .04 },
-  red: { color: 0xd8382d, roughness: .45, metalness: .02 },
-  JGA25: { color: 0x9aa1a8, roughness: .35, metalness: .75 },
-  RS385: { color: 0xa7adb3, roughness: .32, metalness: .8 },
-  Tyre: { color: 0x1a1b1d, roughness: .92, metalness: 0 },
-  Axle: { color: 0xc4cad0, roughness: .25, metalness: .95 },
-  Prop: { color: 0xc9a46a, roughness: .3, metalness: .9 },
-  EPS: { color: 0xeeebe3, roughness: .95, metalness: 0 }
+  print: { color: 0x2c2e32, roughness: .5, metalness: 0, specularIntensity: .6, sheen: .25, sheenRoughness: .6, sheenColor: 0x9aa0a8 },
+  red: { color: 0xd7342a, roughness: .38, metalness: 0, clearcoat: .45, clearcoatRoughness: .3 },
+  JGA25: { color: 0xb9bfc5, roughness: .32, metalness: 1 },
+  RS385: { color: 0xc3c8cd, roughness: .28, metalness: 1 },
+  Tyre: { color: 0x141516, roughness: .86, metalness: 0, sheen: .4, sheenRoughness: .8, sheenColor: 0x3a3a3a },
+  Axle: { color: 0xd4d8dc, roughness: .2, metalness: 1 },
+  Prop: { color: 0xd1a865, roughness: .26, metalness: 1 },
+  EPS: { color: 0xf1efe8, roughness: 1, metalness: 0, sheen: .6, sheenRoughness: .9, sheenColor: 0xffffff }
 };
 const HI = new THREE.Color(0xe8392c), HIE = new THREE.Color(0x3a0805), BLACK = new THREE.Color(0x050505);
 
 // ---------- renderer, scene, camera ----------
-const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
+const coarseP = matchMedia('(pointer: coarse)').matches;
+const useAO = !coarseP && !reduce; // ambient occlusion on computers; phones keep it light
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance', ...(useAO ? { outputBufferType: THREE.HalfFloatType } : {}) });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 renderer.setClearColor(0x000000, 0);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMapping = THREE.NeutralToneMapping; // product-render look, keeps the red true
+renderer.toneMappingExposure = 1.15;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.shadowMap.autoUpdate = false; // only re-render shadows when pieces move
@@ -40,17 +44,19 @@ const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 const room = new RoomEnvironment();
 scene.environment = pmrem.fromScene(room, .04).texture;
-scene.environmentIntensity = .55;
+scene.environmentIntensity = .8;
+scene.environmentRotation.set(0, -.8, 0);
 room.dispose(); pmrem.dispose();
 
-scene.add(new THREE.HemisphereLight(0xe4ebff, 0x141416, .55));
-const key = new THREE.DirectionalLight(0xffffff, 2.2);
+scene.add(new THREE.HemisphereLight(0xeef2ff, 0x101012, .35));
+const key = new THREE.DirectionalLight(0xfff6ec, 2.6);
 key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048);
-key.shadow.normalBias = .6; key.shadow.bias = -.0004; key.shadow.intensity = .85; key.shadow.radius = 4;
+key.shadow.mapSize.set(coarseP ? 2048 : 4096, coarseP ? 2048 : 4096);
+key.shadow.normalBias = .5; key.shadow.bias = -.0003; key.shadow.intensity = .9; key.shadow.radius = 6;
 scene.add(key, key.target);
-const rim = new THREE.DirectionalLight(0xc4d2ff, 1.1);
-scene.add(rim);
+const rim = new THREE.DirectionalLight(0xc4d2ff, 1.4);
+const fill = new THREE.DirectionalLight(0xffffff, .45);
+scene.add(rim, fill);
 
 const camera = new THREE.PerspectiveCamera(30, 1, 5, 20000);
 const controls = new OrbitControls(camera, cv);
@@ -64,7 +70,7 @@ controls.touches = { ONE: coarse ? null : THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.D
 cv.style.touchAction = coarse ? 'pan-y' : 'none'; // phones keep one-finger page scroll
 
 const root = new THREE.Group(); scene.add(root);
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: .45 }));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: .55 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
 // ---------- state ----------
@@ -94,7 +100,7 @@ async function load() {
     g.setIndex(new THREE.BufferAttribute(p.i32 ? new Uint32Array(ab.slice(p.oi, p.oi + p.nt * 12)) : new Uint16Array(ab.slice(p.oi, p.oi + p.nt * 6)), 1));
     g.computeBoundingSphere();
     const kind = p.bought || (p.red ? 'red' : 'print');
-    const m = new THREE.MeshStandardMaterial({ ...MAT[kind], side: THREE.DoubleSide });
+    const m = new THREE.MeshPhysicalMaterial({ ...MAT[kind], side: THREE.DoubleSide });
     if (kind === 'EPS') { m.polygonOffset = true; m.polygonOffsetFactor = 2; m.polygonOffsetUnits = 8 } // foam sits under the cage struts
     const mesh = new THREE.Mesh(g, m);
     mesh.position.fromArray(p.mn); mesh.scale.fromArray(p.mx.map((v, a) => (v - p.mn[a]) || 1e-3));
@@ -112,7 +118,8 @@ async function load() {
   floor.scale.set(R * 5, R * 5, 1); floor.position.y = 0;
   key.position.set(-R * 1.1, R * 2.2, R * 1.3);
   const sc = key.shadow.camera; sc.left = -R * 1.4; sc.right = R * 1.4; sc.top = R * 1.4; sc.bottom = -R * 1.4; sc.near = R * .5; sc.far = R * 5; sc.updateProjectionMatrix();
-  rim.position.set(R * 1.2, R * .8, -R * 1.6);
+  rim.position.set(R * 1.2, R * .8, -R * 1.6); fill.position.set(R * 1.6, R * .5, R * 1.2);
+  if (useAO) setupAO(R);
   camera.near = R * .08; camera.far = R * 14; camera.updateProjectionMatrix();
   // explode vectors (same rule as the team's viewer)
   const cc = {};
@@ -130,6 +137,14 @@ async function load() {
   ready = true; st.classList.remove('loading'); st.classList.add('ready');
   renderCats(); renderCard(); size();
   if (!AC.isPres()) intro(); else if (pending) { pending = false; present() }
+}
+let ao = null, slow = 0;
+function setupAO(R) {
+  ao = new GTAOPass(scene, camera, cv.clientWidth || 800, cv.clientHeight || 600);
+  ao.updateGtaoMaterial({ radius: R * .07, distanceExponent: 1.4, thickness: R * .03, scale: 1.1, samples: 16 });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 8, rings: 2, samples: 16 });
+  ao.blendIntensity = 1;
+  renderer.setEffects([ao]); st.dataset.fx = 'ao';
 }
 function fitDist(R) { const a = Math.min(1, cv.clientWidth / Math.max(1, cv.clientHeight)); const hf = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * a); return R / Math.sin(hf) * .9 }
 function intro() { if (reduce || S.intro) return; S.intro = true; tw(S, 'E', .55, 1400, io, 350); setTimeout(() => { if (S.mode === 'explore' && !S.sel && !S.grp && Math.abs(S.E - .55) < .01) tw(S, 'E', 0, 1200, io) }, 2500) }
@@ -169,6 +184,7 @@ function frame(now) {
   if (!ready) return;
   controls.autoRotate = !reduce && !S.sel && S.mode === 'explore' && now - S.idleAt > 3500 && !S.active;
   update(now, dt);
+  if (ao && dt > .024) { if (++slow > 90) { renderer.setEffects(null); ao.dispose(); ao = null; st.dataset.fx = 'basic' } } else slow = Math.max(0, slow - 1);
   controls.update(dt);
   renderer.render(scene, camera);
 }

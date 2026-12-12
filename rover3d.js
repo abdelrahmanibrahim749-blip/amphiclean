@@ -82,7 +82,7 @@ const tweenVec = (v, to, d, e = io) => ['x', 'y', 'z'].forEach(a => tw(v, a, to[
 async function load() {
   st.classList.add('loading');
   const [meta, res] = await Promise.all([fetch('models/rover.json').then(r => r.json()), fetch('models/rover.dat')]);
-  const tot = +res.headers.get('Content-Length') || 2345397, rd = res.body.getReader(), ch = []; let got = 0;
+  const tot = +res.headers.get('Content-Length') || 2982112, rd = res.body.getReader(), ch = []; let got = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); got += value.length; $('#r3lb').style.transform = 'scaleX(' + Math.min(1, got / tot).toFixed(3) + ')'; $('#r3ln').textContent = (got / 1048576).toFixed(1) + ' / ' + (tot / 1048576).toFixed(1) + ' MB' }
   const ab = await new Response(new Blob(ch).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   D = meta; D.catsFull = meta.cats; D.cats = meta.cats.map(c => c.id); D.cats.forEach((c, i) => CI[c] = i);

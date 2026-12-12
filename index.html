@@ -273,7 +273,7 @@ html[lang=ar] .mlist b{font-family:var(--f);font-size:22px}
 /* team */
 .team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .mems{list-style:none}
-.mems li{font:700 clamp(34px,3.8vw,62px)/1.05 var(--d);font-stretch:75%;padding:14px 0;border-top:1px solid var(--line);direction:ltr}
+.mems li{font:700 clamp(44px,6vw,96px)/1 var(--d);font-stretch:75%;padding:14px 0;border-top:1px solid var(--line);direction:ltr}
 html[dir=rtl] .mems li{text-align:right}
 .end{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:96px}
 .thanks{white-space:nowrap;font:800 clamp(80px,12vw,220px)/.82 var(--d);font-stretch:62.5%;color:var(--red)}
@@ -287,10 +287,23 @@ footer p{max-width:none;color:var(--dim);font-size:14px}
 .made::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
 .made2{justify-content:flex-end;margin-top:40px;font-size:15px}
 .mems li.lead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.mems li.lead em{font:600 15px/1 var(--f);font-style:normal;color:#000;background:var(--red);border-radius:999px;padding:6px 12px;letter-spacing:0;white-space:nowrap}
+.mems li.lead em{font:600 clamp(15px,1.3vw,19px)/1 var(--f);font-style:normal;color:#000;background:var(--red);border-radius:999px;padding:6px 12px;letter-spacing:0;white-space:nowrap}
 .made2{display:none;max-width:none!important}
 html.pres .made2{display:flex;margin-top:6px;font-size:14px}
 html.pres #team .end{margin-top:min(3vh,24px)}
+/* presenter team slide: title + thank-you on the left, big names on the right, compact QR under the names */
+html.pres #team .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:56px;align-content:center}
+html.pres #team .kick{grid-column:1/-1}
+html.pres #team .team,html.pres #team .end{display:contents}
+html.pres #team .team>div{grid-column:1;grid-row:2;align-self:start}
+html.pres #team .mems{grid-column:2;grid-row:2/span 2;align-self:center}
+html.pres #team .mems li{font-size:clamp(40px,min(5.6vw,10svh),92px)}
+html.pres #team .end>div:not(.qrcard){grid-column:1;grid-row:3;align-self:end}
+html.pres #team .thanks{font-size:clamp(48px,min(7vw,13svh),120px)}
+html.pres #team .qrcard{grid-column:2;grid-row:4;justify-self:end;display:flex;align-items:center;gap:14px;width:auto;max-width:360px;padding:10px 14px;margin-top:18px;text-align:start}
+html.pres #team .qrcard .qrslot{width:84px;flex:none}
+html.pres #team .qrcard .qrslot svg,html.pres #team .qrcard .qrslot canvas,html.pres #team .qrcard .qrslot img{width:84px;height:84px}
+html.pres #team .made2{grid-column:2;grid-row:5}
 
 .r3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:clamp(24px,3.5vw,52px);align-items:start;margin-top:30px}
 .r3stage{position:relative;aspect-ratio:16/11;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse 55% 22% at 50% 80%,rgba(255,255,255,.06),transparent 70%),radial-gradient(circle,rgba(255,255,255,.06) 1.2px,transparent 1.6px) 0 0/18px 18px,#0c0c0c;box-shadow:inset 0 0 0 1px var(--line);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -371,11 +384,20 @@ html.pres #printed .r3gh,html.pres #printed .r3cats,html.pres #printed .r3row,ht
 .tilt>.sheen{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12),transparent 60%);opacity:0;transition:opacity .4s ease}
 .tilt.tilting>.sheen{opacity:1}
 .mems{perspective:700px}
-.mems li{transform-origin:50% 100%;transition:translate .95s var(--out),rotate .95s var(--out),opacity .6s ease;transition-delay:var(--d,0s)}
-.mems li:nth-child(1){--d:.1s}.mems li:nth-child(2){--d:.24s}.mems li:nth-child(3){--d:.36s}.mems li:nth-child(4){--d:.46s}
+.mems li{transform-origin:50% 100%;transition:translate .95s var(--out),rotate .95s var(--out),opacity .6s ease;transition-delay:var(--dl,0s)}
+.mems li:nth-child(1){--dl:.1s}.mems li:nth-child(2){--dl:.24s}.mems li:nth-child(3){--dl:.36s}.mems li:nth-child(4){--dl:.46s}
 #team.dzon:not(.in) .mems li{opacity:0;translate:0 .8em;rotate:x 95deg}
 @media (prefers-reduced-motion:reduce){.stop:not(.in) .dz{translate:none;rotate:none;scale:none}#team.dzon:not(.in) .mems li{translate:none;rotate:none}.dz,.tilt{transform:none!important}}
 html.pres .dz{--sx:0deg!important}
+/* animated background: a dot grid with slow water waves and two drifting red glows */
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+.bgglow{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.bgglow i{position:absolute;width:110vmax;height:110vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(242,57,45,.17),rgba(242,57,45,0));will-change:transform}
+.bgglow i:nth-child(1){left:-30vmax;top:-35vmax;animation:glowA 26s ease-in-out infinite alternate}
+.bgglow i:nth-child(2){right:-35vmax;bottom:-40vmax;background:radial-gradient(closest-side,rgba(242,57,45,.12),rgba(242,57,45,0));animation:glowB 32s ease-in-out infinite alternate}
+@keyframes glowA{to{transform:translate(22vw,18vh) scale(1.1)}}
+@keyframes glowB{to{transform:translate(-20vw,-16vh) scale(.92)}}
+@media (prefers-reduced-motion:reduce){.bgglow i{animation:none}}
 /* part drawings */
 .dw{display:block;width:100%;height:auto}
 .ly .ic.dwbox{width:min(94%,620px);color:inherit;animation:dwIn .9s var(--io) both}
@@ -609,6 +631,8 @@ html.pres .pcred{display:none}
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
+<div class="bgglow" aria-hidden="true"><i></i><i></i></div>
+<canvas id="bgfx" aria-hidden="true"></canvas>
 <a class="vh" href="#measure">Skip to the story</a>
 <nav class="rail" aria-label="Chapters"><span class="r44">R4.4</span><i class="sc" aria-hidden="true"></i><i class="fill" id="rfill" aria-hidden="true"></i><ol id="rlist"></ol></nav>
 <header class="bar">
@@ -956,7 +980,7 @@ html.pres .pcred{display:none}
   </div>
 </section>
 </main>
-<footer><div class="fwrap"><p data-t="foot">Amphiclean R4.4. Saifeldin Sameh (team leader), Mahmoud Maher, Abdelrahman Ibrahim, Abdelrahman Adel. Electrical Measurement and Measuring Instruments, 14 December 2026.</p><p class="made" data-t="made">Website designed and built by Abdelrahman Ibrahim</p></div></footer>
+<footer><div class="fwrap"><p data-t="foot">Amphiclean R4.4. Saifeldin Sameh (team leader), Abdelrahman Ibrahim, Abdelrahman Adel, Mahmoud Maher. Electrical Measurement and Measuring Instruments, 14 December 2026.</p><p class="made" data-t="made">Website designed and built by Abdelrahman Ibrahim</p></div></footer>
 
 <div id="qrm" role="dialog" aria-modal="true" aria-label="QR code"><div class="qrcard"><div class="qrslot"></div><span data-t="scanKeep">Scan to keep this page on your phone</span><button class="tb" id="qrClose" type="button" data-t="close">Close</button></div></div>
 <div id="hud" aria-label="Presenter controls"><button class="tb" id="hudPrev" type="button" aria-label="Previous">‹</button><span id="hudN" class="num">1 / 10</span><button class="tb" id="hudNext" type="button" aria-label="Next">›</button><button class="tb" id="hudExit" type="button" data-t="exit">Exit</button></div>
@@ -999,7 +1023,7 @@ groups:['Hull and decks','Drive','Floats','Arm and basket','Cabin and electronic
 partsH:'Every part on board',searchL:'Search parts',search:'Search parts, e.g. servo',all:'All',cats:['Electronics','Sensors','Motion','Mechanical and power'],set:'Set',none:'No part matches',
 psum:(n,c)=>`${n} kinds of part and ${c} counted pieces, plus the sets.`,safeN:'Power supply, compatible charger, protection and wiring',safeC:'A qualified adult or technician must select and review the power supply, charger, protection and wiring.',
 teamH:'Built by four',teamLede:'Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: to be confirmed.',thanks:'Thank you',questions:'Questions?',scanKeep:'Scan to keep this page on your phone',
-foot:'Amphiclean R4.4. Saifeldin Sameh (team leader), Mahmoud Maher, Abdelrahman Ibrahim, Abdelrahman Adel. Electrical Measurement and Measuring Instruments, 14 December 2026.',
+foot:'Amphiclean R4.4. Saifeldin Sameh (team leader), Abdelrahman Ibrahim, Abdelrahman Adel, Mahmoud Maher. Electrical Measurement and Measuring Instruments, 14 December 2026.',
 remLinked:n=>`Linked: ${n} screens open. The buttons move every screen you control.`,remLocal:'Controls this screen.'},
 ar:{
 nWhy:'لماذا',nMoves:'الحركة',nCollect:'الجمع',nInside:'من الداخل',nPrinted:'العربية ثلاثية الأبعاد',r3H:'العربية كاملة بالأبعاد الثلاثية',r3Lede:'مبنية من ملفات الطباعة الحقيقية: 168 قطعة مطبوعة و16 قطعة مشتراة، كل قطعة في مكانها. اسحب لتدويرها، واضغط على أي قطعة لتعرف ما هي.',r3Explore:'استكشف',r3Build:'ركّبها',r3Explode:'فكّ القطع',r3Reset:'إعادة العرض',r3In:'تكبير',r3Out:'تصغير',r3Load:'جارٍ تحميل العربية',r3Hint:'اضغط على أي قطعة في العربية، أو اختر مجموعة.',r3Plate:'لوح',r3Batch:'الدفعة',r3Bought:'مشتراة، غير مطبوعة',r3ShowGroup:'اعرض مجموعتها',r3Close:'إغلاق',r3Prev:'السابق',r3Next:'التالي',r3Again:'من البداية',r3Steps:'طريقة التركيب',r3Groups:'المجموعات بترتيب التركيب',r3Left:'اليسار',r3Right:'اليمين',r3Alt:'نموذج تفاعلي ثلاثي الأبعاد للعربية مركّبة. اسحب لتدويرها.',r3Step:(i,n)=>`الخطوة ${i} من ${n}`,r3Count:(a,b)=>`${a} مطبوعة`+(b?` + ${b} مشتراة`:''),r3Fix:'التثبيت',r3Mode:'العرض',r3Focus:'قرّب عليها',r3HowMouse:'اسحب للتدوير. اضغط داخل العرض ثم مرّر للتكبير. اضغط مرتين على قطعة للانتقال إليها.',r3HowTouch:'استخدم إصبعين للتدوير والتكبير. إصبع واحد يحرّك الصفحة.',p3H:'قطعنا المطبوعة بالأبعاد الثلاثية',p3Lede:'هذه الأشكال مأخوذة مباشرة من الملفات التي أرسلناها إلى الطابعة ثلاثية الأبعاد: 166 قطعة مطبوعة في 33 ملف طباعة. اسحب القطعة لتدويرها.',p3Size:'المقاس',p3mm:'مم',p3Black:'مطبوعة بالأسود',p3Red:'مطبوعة بالأحمر',p3NoGL:'هذا المتصفح لا يعرض الأبعاد الثلاثية. جرّب كروم أو إيدج.',p3Note:'ملفات طباعة حقيقية، قطعة واحدة في كل مرة كما طُبعت.',p3Alt:'عرض ثلاثي الأبعاد لقطعة مطبوعة. اسحب لتدويرها.',p3_hull:'حوض الهيكل، النصفان الأمامي والخلفي',p3_cage:'قفص العوامة الأمامي الأيسر',p3_cover:'غطاء الكابينة الخلفية',p3_hood:'غطاء الكاميرا',p3_upper:'وصلة الذراع العلوية',p3_fore:'وصلة الساعد',p3_scoop:'الجاروف المنحني',p3_basket:'سلة التجميع',p3_nozzle:'فوهة المروحة وواقيها',p3_gear:'ترس عدل',p3_tray:'صينية الإلكترونيات',p3_jaw:'فك الإبهام في الماسك',nMeasure:'القياس',nBuild:'التصنيع',nParts:'القطع',nTeam:'الفريق',
@@ -1021,7 +1045,7 @@ groups:['الهيكل والأسطح','نظام الحركة','العوّاما�
 partsH:'كل قطعة على الروبوت',searchL:'ابحث في القطع',search:'ابحث عن قطعة، مثل servo',all:'الكل',cats:['الإلكترونيات','الحساسات','الحركة','الميكانيكا والطاقة'],set:'مجموعة',none:'لا توجد قطعة مطابقة لـ',
 psum:(n,c)=>`${n} نوعًا من القطع و${c} قطعة معدودة، بالإضافة إلى المجموعات.`,safeN:'مصدر الطاقة والشاحن المتوافق والحماية والتوصيلات',safeC:'يجب أن يختارها ويراجعها شخص بالغ مؤهل أو فني.',
 teamH:'بناه أربعة',teamLede:'Electrical Measurement and Measuring Instruments، 14 ديسمبر 2026. المتحدثون: سيتم تحديدهم.',thanks:'شكرًا لكم',questions:'أسئلة؟',scanKeep:'امسح الكود لتحتفظ بالصفحة على هاتفك',
-foot:'Amphiclean R4.4. سيف الدين سامح (قائد الفريق)، محمود ماهر، عبد الرحمن إبراهيم، عبد الرحمن عادل. Electrical Measurement and Measuring Instruments، 14 ديسمبر 2026.',
+foot:'Amphiclean R4.4. سيف الدين سامح (قائد الفريق)، عبد الرحمن إبراهيم، عبد الرحمن عادل، محمود ماهر. Electrical Measurement and Measuring Instruments، 14 ديسمبر 2026.',
 remLinked:n=>`متصل: ${n} شاشات مفتوحة. الأزرار تحرك كل شاشة تتحكم فيها.`,remLocal:'يتحكم في هذه الشاشة.'}};
 Object.assign(T.en,{f1h:'Land',f1:'Drives on four wheels',f2h:'Water',f2:'Floats and drives with two propellers',f3h:'Litter',f3:'Scoops it into a mesh basket',f4h:'Stop',f4:'One red emergency-stop button',landW:'Land',waterW:'Water',scanHint:'Scroll to scan it. Tap a number to read about that part.',totHt:'hours of printing (estimate)',totKgt:'kg of PLA+ (estimate)'});
 Object.assign(T.ar,{f1h:'اليابسة',f1:'يسير على أربع عجلات',f2h:'الماء',f2:'يطفو ويتحرك بمروحتين',f3h:'المخلفات',f3:'يجرفها إلى سلة شبكية',f4h:'التوقف',f4:'زر طوارئ أحمر واحد',landW:'اليابسة',waterW:'الماء',scanHint:'مرّر لمسح الداخل. اضغط على رقم لتقرأ عن هذا الجزء.',totHt:'ساعة طباعة (تقدير)',totKgt:'كجم من خيط PLA+ (تقدير)'});
@@ -1051,7 +1075,7 @@ const PARTS=[
  ['chip','ESP32-S and HC-SR04',null,0],['gps','BN-880 GPS',null,1],['sonar','JSN-SR04T',3,1],['scale','Load cell + HX711',null,1],['ir','IR sensor',null,1]
 ].map(([icon,name,qty,cat],id)=>({id,icon,name,qty,cat}));
 const TOTAL=PARTS.reduce((s,p)=>s+(p.qty||0),0);
-const TEAM=['Saifeldin Sameh','Mahmoud Maher','Abdelrahman Ibrahim','Abdelrahman Adel'];
+const TEAM=['Saifeldin Sameh','Abdelrahman Ibrahim','Abdelrahman Adel','Mahmoud Maher'];
 const hm=m=>`${Math.floor(m/60)} ${t('h')} ${String(m%60).padStart(2,'0')} ${t('min')}`;
 
 /* sound: off until switched on */
@@ -1295,6 +1319,22 @@ function r3Stop(){window.R3&&window.R3.stop()}
     addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()}
   /* panels tip as they travel up the screen, like a 3D object */
   if(!reduce){const D=[...document.querySelectorAll('.dz')].filter(e=>e.id!=='r3stage');let qq=0;const g=()=>{qq=0;if(root.classList.contains('pres'))return;const vh=innerHeight;for(const el of D){const r=el.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)continue;const p=Math.max(-1,Math.min(1,((r.top+r.height/2)-vh/2)/(vh*.75)));el.style.setProperty('--sx',(p*9).toFixed(2)+'deg')}};addEventListener('scroll',()=>{if(!qq)qq=requestAnimationFrame(g)},{passive:true});addEventListener('resize',g);g()}
+})();
+
+/* animated background */
+(()=>{const cv=document.getElementById('bgfx');if(!cv||!cv.getContext)return;const g=cv.getContext('2d',{alpha:true});let W=0,H=0,dpr=1,raf=0,last=0;const SP=26;
+  const LV=10,WC=[],RC=[];for(let i=0;i<LV;i++){WC.push('rgba(255,255,255,'+(.07+i/(LV-1)*.36).toFixed(3)+')');RC.push('rgba(242,57,45,'+(.45+i/(LV-1)*.5).toFixed(3)+')')}
+  const BW=Array.from({length:LV},()=>[]),BR=Array.from({length:LV},()=>[]);
+  function draw(now){const t=now/1000,off=scrollY*.18,sy=off%SP;g.clearRect(0,0,W,H);for(const q of BW)q.length=0;for(const q of BR)q.length=0;
+    for(let y=-sy;y<H+SP;y+=SP){const wy=y+off,cy=Math.cos(wy*.016-t*.35);for(let x=SP/2;x<W;x+=SP){
+      const w=Math.sin(x*.011+t*.55)*cy+.7*Math.sin((x+wy)*.0075-t*.8);const k=Math.max(0,w)/1.7;
+      if(k>.5)BR[Math.min(LV-1,((k-.5)/.5*LV)|0)].push(x,y,1+k*2.4);else BW[Math.min(LV-1,(k/.5*LV)|0)].push(x,y,1+k*2.4)}}
+    for(let i=0;i<LV;i++){for(const [B,C] of [[BW,WC],[BR,RC]]){const q=B[i];if(!q.length)continue;g.fillStyle=C[i];g.beginPath();for(let j=0;j<q.length;j+=3){const r=q[j+2];g.rect(q[j]-r/2,q[j+1]-r/2,r,r)}g.fill()}}}
+  const size=()=>{dpr=Math.min(1.25,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);draw(performance.now())};
+  function loop(now){raf=0;if(document.hidden)return;if(now-last>33){last=now;draw(now)}raf=requestAnimationFrame(loop)}
+  addEventListener('resize',size);size();
+  if(!reduce){raf=requestAnimationFrame(loop);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf)raf=requestAnimationFrame(loop)})}
+  else addEventListener('scroll',()=>draw(performance.now()),{passive:true});
 })();
 function setLang(l){L=l;store.set('ac-lang',l);root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
   $$('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==='string')el.textContent=v});

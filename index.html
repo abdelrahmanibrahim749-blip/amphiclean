@@ -424,7 +424,7 @@ html[dir=rtl] .in .kick .kp{animation-name:kpR}
 .mems li.lead{display:block!important}
 .mems li.lead em{display:inline-block;margin-top:12px}
 @media(max-width:640px){.mems{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
-.qrcard[hidden],#fbBtn[hidden],#ownBtn[hidden]{display:none!important}
+.qrcard[hidden],#fbBtn[hidden],#ownBtn[hidden],.fbok[hidden],.fbown[hidden],#fbl[hidden],#fbf[hidden]{display:none!important}
 .qrs{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-end}
 .qrslot2 svg{width:100%;height:auto;display:block}
 /* presenter team slide */
@@ -1476,7 +1476,7 @@ function r3Stop(){window.R3&&window.R3.stop()}
   e.preventDefault();e.stopPropagation();const now=performance.now();if(now-lastW>220)acc=0;lastW=now;if(now<lock)return;acc+=e.deltaY;if(Math.abs(acc)>50){const d=acc>0?1:-1;acc=0;lock=now+750;step(d)}},{passive:false,capture:true})})();
 
 /* feedback pop-up, rate-us QR, owner panel, visitor counter: switched on once the links below are filled in */
-const FBX={client:'',endpoint:''}; // own form: Google sign-in key + Apps Script web app URL
+const FBX={client:'513823180507-g26gakqftis12bjku47nq8ll9mlh37g7.apps.googleusercontent.com',endpoint:'https://script.google.com/macros/s/AKfycby-UDe7V_oAoZq1Sfy43-XUXHClrj3dOWnUBamL6JJTgU-_UvFM4x83nIQbqC-6tZ6f/exec'}; // own form: Google sign-in key + Apps Script web app URL
 const FB={form:'https://docs.google.com/forms/d/e/1FAIpQLSciNZkC-KelDCxCmEOh-3o_mNWOgmRypMJwtMeggo0Jr3Vbnw/viewform',answers:'https://docs.google.com/spreadsheets/d/1rc5RPNNin5dF6UOMebNy7Nr1oAzwyGLUX7fyDWFeu44/edit',goat:'amphiclean',owner:'4902067dde9d86ee0b33d44fa0c5f54747284e9c2227c9f7beb9e7cff4a0cb25'}; // form: Google Form link · answers: link to the answers sheet · goat: GoatCounter code · owner: SHA-256 of the owner key
 (()=>{const fbm=$('#fbm'),own=$('#ownm');
   const open=m=>{m.hidden=false;const c=m.querySelector('[data-close]');c&&c.focus()},close=m=>{m.hidden=true;if(m===fbm&&location.hash==='#feedback')history.replaceState(null,'',location.pathname+location.search)};
@@ -1484,12 +1484,12 @@ const FB={form:'https://docs.google.com/forms/d/e/1FAIpQLSciNZkC-KelDCxCmEOh-3o_
   const OWN=!!(FBX.client&&FBX.endpoint);
   /* own form: 3 overall questions + every section, 5 stars each */
   const QS=[['project','fbProject'],['design','fbDesign'],['website','fbWebsite']],SECS=['top','story','measure','power','parts','why','ride','modes','inside','printed','team'];
-  const ALL=QS.length+SECS.length,rate={};let gsiReady=false,cred=null;
+  const ALL=QS.length+SECS.length,rate={};let gsiReady=false,cred=null,prompted=false;
   const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg>';
   function row(k,label){return '<div class="fbr"><span id="fbl_'+k+'">'+esc(label)+'</span><div class="fbs" role="radiogroup" aria-labelledby="fbl_'+k+'" data-k="'+k+'">'+[1,2,3,4,5].map(n=>'<button type="button" role="radio" aria-checked="'+(rate[k]===n)+'" aria-label="'+esc(t('fbStar')(n))+'" data-n="'+n+'" tabindex="'+((rate[k]||1)===n?0:-1)+'"'+(rate[k]>=n?' class="on"':'')+'>'+STAR+'</button>').join('')+'</div></div>'}
   function renderQ(){$('#fbq2').innerHTML='<p class="fbg">'+esc(t('fbOverall'))+'</p>'+QS.map(([k,l])=>row(k,t(l))).join('')+'<p class="fbg">'+esc(t('fbSections'))+'</p>'+SECS.map(k=>row(k,t(NK[k]))).join('');state()}
   function done(){return Object.keys(rate).length}
-  function state(){const n=done();$('#fbbar').style.transform='scaleX('+(n/ALL)+')';const st=$('#fbstate');st.classList.remove('err');st.textContent=n<ALL?t('fbNeed')(ALL-n)+' · '+t('fbCount')(n,ALL):t('fbReady');$('#gsiBtn').classList.toggle('off',n<ALL)}
+  function state(){const n=done();$('#fbbar').style.transform='scaleX('+(n/ALL)+')';const st=$('#fbstate');st.classList.remove('err');st.textContent=n<ALL?t('fbNeed')(ALL-n)+' · '+t('fbCount')(n,ALL):t('fbReady');$('#gsiBtn').classList.toggle('off',n<ALL);if(n===ALL&&gsiReady&&!prompted&&!fbm.hidden){prompted=true;try{google.accounts.id.prompt()}catch(e){}}}
   function setStars(g,n,pop){const k=g.dataset.k;rate[k]=n;g.querySelectorAll('button').forEach((b,i)=>{const on=i<n;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(i+1===n));b.tabIndex=i+1===n?0:-1;b.classList.remove('pop');if(on&&pop&&!reduce){void b.offsetWidth;b.style.setProperty('--sd',(i*40)+'ms');b.classList.add('pop')}});state()}
   if(OWN){const q=$('#fbq2');
     q.addEventListener('click',e=>{const b=e.target.closest('.fbs button');if(b)setStars(b.parentElement,+b.dataset.n,true)});
@@ -1499,8 +1499,8 @@ const FB={form:'https://docs.google.com/forms/d/e/1FAIpQLSciNZkC-KelDCxCmEOh-3o_
       if(e.key===fwd||e.key==='ArrowUp')n=Math.min(5,n+1);else if(e.key===back||e.key==='ArrowDown')n=Math.max(1,n-1);else if(e.key===' '||e.key==='Enter'){}else return;e.preventDefault();e.stopPropagation();setStars(g,n,true);g.querySelectorAll('button')[n-1].focus()});
     $('#fbown').hidden=false;$('#fbf').remove();renderQ();
     addEventListener('acLang',()=>{renderQ();if(gsiReady)drawGsi()})}
-  function drawGsi(){const el=$('#gsiBtn');el.innerHTML='';google.accounts.id.renderButton(el,{theme:'filled_black',size:'large',shape:'pill',text:'signin_with',locale:L==='ar'?'ar':'en',width:280})}
-  function loadGsi(){if(gsiReady||!OWN)return;const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=()=>{google.accounts.id.initialize({client_id:FBX.client,callback:onCred,ux_mode:'popup',auto_select:false,cancel_on_tap_outside:true});gsiReady=true;drawGsi()};sc.onerror=()=>{const st=$('#fbstate');st.textContent=t('fbErr');st.classList.add('err')};document.head.appendChild(sc)}
+  function drawGsi(){const el=$('#gsiBtn');el.innerHTML='';const box=document.createElement('div');el.appendChild(box);google.accounts.id.renderButton(box,{theme:'filled_black',size:'large',shape:'pill',text:'signin_with',locale:L==='ar'?'ar':'en',width:280})}
+  function loadGsi(){if(gsiReady||!OWN)return;const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=()=>{google.accounts.id.initialize({client_id:FBX.client,callback:onCred,ux_mode:'popup',auto_select:false,cancel_on_tap_outside:false,use_fedcm_for_prompt:true,itp_support:true,context:'signin'});gsiReady=true;drawGsi();state()};sc.onerror=()=>{const st=$('#fbstate');st.textContent=t('fbErr');st.classList.add('err')};document.head.appendChild(sc)}
   async function onCred(r){if(done()<ALL){state();return}const st=$('#fbstate');st.classList.remove('err');st.textContent=t('fbSending');$('#gsiBtn').classList.add('off');
     try{const res=await fetch(FBX.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({credential:r.credential,ratings:rate,comment:$('#fbtxt').value,lang:L})});const j=await res.json();if(!j.ok)throw new Error(j.error||'failed');
       $('#fbown').hidden=true;$('#fbl').hidden=true;$('.fbprog',fbm)&&($('#fbbar').style.transform='scaleX(1)');$('#fbok').hidden=false;try{localStorage.setItem('ac-fb-sent','1')}catch(e){}}

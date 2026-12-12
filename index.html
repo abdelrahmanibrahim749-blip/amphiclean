@@ -360,6 +360,20 @@ html.pres #printed .r3side{grid-column:1;grid-row:3}
 html.pres #printed .r3gh,html.pres #printed .r3cats,html.pres #printed .r3row,html.pres #printed .r3ex,html.pres #printed .r3tools{display:none}
 @media(max-width:1000px){.r3{grid-template-columns:1fr}html.pres #printed .wrap{display:block}html.pres #printed .r3stage{height:min(58svh,520px)}}
 @media(max-width:640px){.r3stage{aspect-ratio:4/5}.r3tabs button{padding:8px 11px;font-size:13px}.r3ic{width:34px;height:34px}}
+
+/* depth motion: section panels lift in, tilt on hover; hero turns on scroll; team names flip up */
+.dzp{perspective:1400px}
+.dz{transition:translate .95s var(--out) .14s,rotate .95s var(--out) .14s,scale .95s var(--out) .14s,opacity .7s ease .14s}
+.stop:not(.in) .dz{translate:0 44px;rotate:x 10deg;scale:.96;opacity:0}
+.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s var(--out)}
+.tilt.tilting{transition:transform .14s linear}
+.tilt>.sheen{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.075),transparent 60%);opacity:0;transition:opacity .4s ease}
+.tilt.tilting>.sheen{opacity:1}
+.mems{perspective:900px}
+.mems li{transform-origin:50% 100%;transition:translate .7s var(--out),rotate .7s var(--out),opacity .5s ease;transition-delay:var(--d,0s)}
+.mems li:nth-child(1){--d:.1s}.mems li:nth-child(2){--d:.19s}.mems li:nth-child(3){--d:.27s}.mems li:nth-child(4){--d:.34s}
+#team.dzon:not(.in) .mems li{opacity:0;translate:0 .35em;rotate:x 70deg}
+@media (prefers-reduced-motion:reduce){.stop:not(.in) .dz{translate:none;rotate:none;scale:none}#team.dzon:not(.in) .mems li{translate:none;rotate:none}.tilt{transform:none!important}}
 /* part drawings */
 .dw{display:block;width:100%;height:auto}
 .ly .ic.dwbox{width:min(94%,620px);color:inherit;animation:dwIn .9s var(--io) both}
@@ -1260,6 +1274,24 @@ const r3={lang(){window.R3&&window.R3.lang()}};
   new IntersectionObserver(es=>{if(es[0].isIntersecting)go3()},{rootMargin:'700px'}).observe(st);window.r3Load=go3})();
 function r3Start(){if(window.R3){window.R3.present();return}window.r3Load&&window.r3Load();const w=setInterval(()=>{if(window.R3){clearInterval(w);if(root.classList.contains('pres'))window.R3.present()}},300);setTimeout(()=>clearInterval(w),20000)}
 function r3Stop(){window.R3&&window.R3.stop()}
+
+/* depth motion */
+(()=>{const P=['#sviz','#measure .inst','#sys','#pview','#why .ledw','#scene','#diag','#fig','#r3stage','#team .qrcard'];
+  P.forEach(q=>{const el=$(q);if(!el)return;el.classList.add('dz');el.parentElement.classList.add('dzp')});
+  $('#team').classList.add('dzon');
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine&&!reduce)['#sviz','#measure .inst','#ph','#why .ledw','#diag','#fig','#team .qrcard'].forEach(q=>{const el=$(q);if(!el)return;el.classList.add('tilt');el.parentElement.classList.add('dzp');
+    const sh=document.createElement('span');sh.className='sheen';sh.setAttribute('aria-hidden','true');el.appendChild(sh);
+    let r=null;
+    el.addEventListener('pointermove',e=>{if(root.classList.contains('pres'))return;r=r||el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      el.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%');el.classList.add('tilting')});
+    el.addEventListener('pointerleave',()=>{r=null;el.classList.remove('tilting');el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})});
+  /* hero rover turns a little in 3D as you scroll away */
+  const card=$('#card'),top=$('#top');if(card&&!reduce){card.parentElement.classList.add('dzp');let q=0;
+    const f=()=>{q=0;if(root.classList.contains('pres')){card.style.rotate='';card.style.translate='';return}const h=top.offsetHeight||1,k=Math.min(1,Math.max(0,scrollY/h));
+      card.style.rotate='y '+(-14*k).toFixed(2)+'deg';card.style.translate='0 '+(-48*k).toFixed(1)+'px'};
+    addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()}
+})();
 function setLang(l){L=l;store.set('ac-lang',l);root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
   $$('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==='string')el.textContent=v});
   $$('[data-alt]').forEach(el=>{const v=T[l][el.dataset.alt];if(typeof v!=='string')return;if(el.tagName==='IMG')el.alt=v;else el.setAttribute('aria-label',v)});

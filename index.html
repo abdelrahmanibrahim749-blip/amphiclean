@@ -391,13 +391,15 @@ html.pres #printed .r3card{min-height:0;padding-bottom:10px}html.pres #printed .
 @media (prefers-reduced-motion:reduce){.stop:not(.in) .dz{translate:none;rotate:none;scale:none}#team.dzon:not(.in) .mems li{translate:none;rotate:none}.dz,.tilt{transform:none!important}}
 html.pres .dz{--sx:0deg!important}
 /* animated background: a dot grid with slow water waves and two drifting red glows */
-#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
-.bgglow{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
-.bgglow i{position:absolute;width:110vmax;height:110vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(242,57,45,.13),rgba(242,57,45,0));will-change:transform}
-.bgglow i:nth-child(1){left:-30vmax;top:-35vmax;animation:glowA 34s ease-in-out infinite alternate}
-.bgglow i:nth-child(2){right:-35vmax;bottom:-40vmax;background:radial-gradient(closest-side,rgba(242,57,45,.09),rgba(242,57,45,0));animation:glowB 40s ease-in-out infinite alternate}
-@keyframes glowA{50%{transform:translate(30vw,8vh) scale(1.2)}to{transform:translate(12vw,34vh) scale(.95)}}
-@keyframes glowB{50%{transform:translate(-34vw,-6vh) scale(.85)}to{transform:translate(-10vw,-30vh) scale(1.15)}}
+/* background: soft red stage light that slowly drifts */
+.bgglow{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 120% 70% at 50% 0%,rgba(242,57,45,.10),transparent 60%),#000}
+.bgglow i{position:absolute;border-radius:50%;filter:blur(40px);will-change:transform,opacity;mix-blend-mode:screen}
+.bgglow i:nth-child(1){width:85vmax;height:85vmax;left:-28vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(242,57,45,.72),rgba(242,57,45,.24) 55%,rgba(242,57,45,0));animation:glowA 17s ease-in-out infinite alternate}
+.bgglow i:nth-child(2){width:75vmax;height:75vmax;right:-26vmax;bottom:-32vmax;background:radial-gradient(closest-side,rgba(255,70,50,.62),rgba(242,57,45,.2) 55%,rgba(242,57,45,0));animation:glowB 21s ease-in-out infinite alternate}
+.bgglow i:nth-child(3){width:55vmax;height:55vmax;left:30vw;top:35vh;background:radial-gradient(closest-side,rgba(210,35,28,.55),rgba(210,35,28,0));animation:glowC 14s ease-in-out infinite alternate}
+@keyframes glowA{0%{transform:translate(0,0) scale(1);opacity:.85}50%{transform:translate(28vw,12vh) scale(1.15);opacity:1}100%{transform:translate(10vw,38vh) scale(.95);opacity:.8}}
+@keyframes glowB{0%{transform:translate(0,0) scale(1);opacity:.9}50%{transform:translate(-30vw,-8vh) scale(.88);opacity:.7}100%{transform:translate(-12vw,-34vh) scale(1.12);opacity:1}}
+@keyframes glowC{0%{transform:translate(-20vw,-10vh) scale(.9);opacity:.5}100%{transform:translate(18vw,12vh) scale(1.2);opacity:.9}}
 @media (prefers-reduced-motion:reduce){.bgglow i{animation:none}}
 /* circuit motion: panel border current + kick wire pulse */
 .dz:not(#pview):not(#sviz):not(#scene){position:relative}
@@ -720,8 +722,8 @@ html.pres .pcred{display:none}
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
-<div class="bgglow" aria-hidden="true"><i></i><i></i></div>
-<canvas id="bgfx" aria-hidden="true"></canvas>
+<div class="bgglow" aria-hidden="true"><i></i><i></i><i></i></div>
+
 <a class="vh" href="#measure">Skip to the story</a>
 <nav class="rail" aria-label="Chapters"><span class="r44">R4.4</span><i class="sc" aria-hidden="true"></i><i class="fill" id="rfill" aria-hidden="true"></i><ol id="rlist"></ol></nav>
 <header class="bar">
@@ -1418,21 +1420,6 @@ function r3Stop(){window.R3&&window.R3.stop()}
   if(!reduce){const D=[...document.querySelectorAll('.dz')].filter(e=>e.id!=='r3stage');let qq=0;const g=()=>{qq=0;if(root.classList.contains('pres'))return;const vh=innerHeight;for(const el of D){const r=el.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)continue;const p=Math.max(-1,Math.min(1,((r.top+r.height/2)-vh/2)/(vh*.75)));el.style.setProperty('--sx',(p*9).toFixed(2)+'deg')}};addEventListener('scroll',()=>{if(!qq)qq=requestAnimationFrame(g)},{passive:true});addEventListener('resize',g);g()}
 })();
 
-/* animated background */
-(()=>{const cv=document.getElementById('bgfx');if(!cv||!cv.getContext)return;const g=cv.getContext('2d',{alpha:true});let W=0,H=0,dpr=1,raf=0,last=0;const SP=26;
-  const LV=10,WC=[],RC=[];for(let i=0;i<LV;i++){WC.push('rgba(255,255,255,'+(.05+i/(LV-1)*.17).toFixed(3)+')');RC.push('rgba(242,57,45,'+(.22+i/(LV-1)*.28).toFixed(3)+')')}
-  const BW=Array.from({length:LV},()=>[]),BR=Array.from({length:LV},()=>[]);
-  function draw(now){const t=now/1000,off=scrollY*.18,sy=off%SP;g.clearRect(0,0,W,H);for(const q of BW)q.length=0;for(const q of BR)q.length=0;
-    for(let y=-sy;y<H+SP;y+=SP){const wy=y+off,cy=Math.cos(wy*.009-t*.24);for(let x=SP/2;x<W;x+=SP){
-      const w=Math.sin(x*.006+t*.32)*cy+.7*Math.sin((x+wy)*.0045-t*.42)+.1*Math.sin(Math.hypot(x-W*.5,wy-off-H*.5)*.012-t*.6);const k=Math.max(0,w)/1.8;
-      if(k>.72)BR[Math.min(LV-1,((k-.72)/.28*LV)|0)].push(x,y,1.2+k*1.6);else BW[Math.min(LV-1,(k/.72*LV)|0)].push(x,y,1.1+k*1.5)}}
-    for(let i=0;i<LV;i++){for(const [B,C] of [[BW,WC],[BR,RC]]){const q=B[i];if(!q.length)continue;g.fillStyle=C[i];g.beginPath();for(let j=0;j<q.length;j+=3){const r=q[j+2];g.rect(q[j]-r/2,q[j+1]-r/2,r,r)}g.fill()}}}
-  const size=()=>{dpr=Math.min(1.25,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);draw(performance.now())};
-  function loop(now){raf=0;if(document.hidden)return;if(now-last>33){last=now;draw(now)}raf=requestAnimationFrame(loop)}
-  addEventListener('resize',size);size();
-  if(!reduce){raf=requestAnimationFrame(loop);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf)raf=requestAnimationFrame(loop)})}
-  else addEventListener('scroll',()=>draw(performance.now()),{passive:true});
-})();
 
 /* presenter: the mouse wheel moves between slides (3D zoom keeps the wheel after you click inside it) */
 (()=>{let acc=0,lock=0,lastW=0;addEventListener('wheel',e=>{if(!root.classList.contains('pres'))return;const t3=e.target.closest&&e.target.closest('#r3stage');if(t3&&t3.classList.contains('zoomon'))return;

@@ -489,6 +489,20 @@ html.pres #team .made2{grid-column:1/-1}
 .fbok p{color:var(--dim)}
 @media(max-width:520px){.fbr{flex-direction:column;align-items:flex-start;gap:4px}.fbs button{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.fbs button.pop,.fbok circle,.fbok path{animation:none!important;stroke-dashoffset:0}}
+/* university logos (home page) */
+.unis{display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);margin-bottom:clamp(16px,3vh,28px)}
+.unis img{display:block;height:clamp(58px,6vw,86px);width:auto;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.28))}
+@media(max-width:560px){.unis{flex-direction:column;align-items:flex-start}.unis img{height:64px}}
+/* academic supervision */
+.sup{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(28px,5vh,60px)}
+.sup h3{font:600 16px/1.2 var(--f);color:var(--red);padding-bottom:12px;border-bottom:2px solid var(--red)}
+.sup ul{list-style:none}
+.sup li{font:700 clamp(24px,2.3vw,38px)/1.08 var(--d);font-stretch:80%;padding:16px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:start}
+html[dir=rtl] .sup li,html[dir=rtl] .sup h3{text-align:right}
+.sup h3{unicode-bidi:plaintext}
+@media(max-width:860px){.sup{grid-template-columns:1fr;gap:34px}}
+html.pres #supervision .sup{margin-top:min(4vh,32px)}
+html.pres #supervision .sup li{padding:12px 0}
 /* part drawings */
 .dw{display:block;width:100%;height:auto}
 .ly .ic.dwbox{width:min(94%,620px);color:inherit;animation:dwIn .9s var(--io) both}
@@ -742,6 +756,11 @@ html.pres .pcred{display:none}
 <section id="top" class="stop">
   <div class="wrap hero">
     <div class="hl">
+      <div class="unis">
+        <img src="images/logos/logo1.png" width="512" height="512" alt="New Mansoura University, Faculty of Engineering logo">
+        <img src="images/logos/logo2.png" width="512" height="512" alt="New Mansoura University, Faculty of Computer Science &amp; Engineering logo">
+        <img src="images/logos/logo3.png" width="512" height="512" alt="New Mansoura University logo">
+      </div>
       <p class="code" dir="ltr">R4.4</p>
       <h1 class="ttl" aria-label="Amphiclean R4.4"><span class="w" aria-hidden="true"><span>Amphiclean</span></span></h1>
       <p class="tag1 hfade" data-t="tagline">An amphibious rover that picks up litter on land and in water. Built and tested by four students.</p>
@@ -1056,9 +1075,21 @@ html.pres .pcred{display:none}
   </div>
 </section>
 
-<section id="team" class="sec stop">
+<section id="supervision" class="sec stop">
   <div class="wrap">
     <div class="kick" aria-hidden="true">11</div>
+    <h2 data-t="supH">Academic supervision</h2>
+    <div class="sup">
+      <div><h3 data-t="supProf">Professors</h3><ul><li>Prof. Meawad Mohammed ElKholy</li><li>Prof. Khaled Mohamed Foad</li><li>Prof. Dr. Wael Seddik Abdel Latif</li></ul></div>
+      <div><h3 data-t="supTA">Teaching Assistant Prof.</h3><ul><li>Magda I. El-Afifi</li></ul></div>
+      <div><h3 data-t="supEng">Engineers</h3><ul><li>Eng. FatmaElzahraa Khaled</li><li>Eng. Shimaa Mossad</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="sec stop">
+  <div class="wrap">
+    <div class="kick" aria-hidden="true">12</div>
     <div class="team">
       <div><h2 data-t="teamH">Built with care by</h2><p class="small" style="margin-top:18px" data-t="teamLede">Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: to be confirmed.</p></div>
       <ul class="mems" id="mems"></ul>
@@ -1115,7 +1146,7 @@ buildH:'29 printed files, about 101 hours',buildNote:'Times are slicer estimates
 groups:['Hull and decks','Drive','Floats','Arm and basket','Cabin and electronics','Red trim'],h:'h',min:'min',
 partsH:'Every part on board',searchL:'Search parts',search:'Search parts, e.g. servo',all:'All',cats:['Electronics','Sensors','Motion','Mechanical and power'],set:'Set',none:'No part matches',
 psum:(n,c)=>`${n} kinds of part and ${c} counted pieces, plus the sets.`,safeN:'Power supply, compatible charger, protection and wiring',safeC:'A qualified adult or technician must select and review the power supply, charger, protection and wiring.',
-teamH:'Built with care by',teamLede:'Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: to be confirmed.',thanks:'Thank you',questions:'Questions?',scanKeep:'Scan to keep this page on your phone',
+nSuper:'Supervision',supH:'Academic supervision',supProf:'Professors',supTA:'Teaching Assistant Prof.',supEng:'Engineers',teamH:'Built with care by',teamLede:'Electrical Measurement and Measuring Instruments, 14 December 2026. Speakers: to be confirmed.',thanks:'Thank you',questions:'Questions?',scanKeep:'Scan to keep this page on your phone',
 foot:'Amphiclean R4.4. Saifeldin Sameh (team leader), Abdelrahman Ibrahim, Abdelrahman Adel, Mahmoud Maher. Electrical Measurement and Measuring Instruments, 14 December 2026.',
 remLinked:n=>`Linked: ${n} screens open. The buttons move every screen you control.`,remLocal:'Controls this screen.'},
 ar:{
@@ -1137,7 +1168,7 @@ buildH:'29 ملف طباعة، حوالي 101 ساعة',buildNote:'الأوقا�
 groups:['الهيكل والأسطح','نظام الحركة','العوّامات','الذراع والسلة','الكابينة والإلكترونيات','الحواف الحمراء'],h:'س',min:'د',
 partsH:'كل قطعة على الروبوت',searchL:'ابحث في القطع',search:'ابحث عن قطعة، مثل servo',all:'الكل',cats:['الإلكترونيات','الحساسات','الحركة','الميكانيكا والطاقة'],set:'مجموعة',none:'لا توجد قطعة مطابقة لـ',
 psum:(n,c)=>`${n} نوعًا من القطع و${c} قطعة معدودة، بالإضافة إلى المجموعات.`,safeN:'مصدر الطاقة والشاحن المتوافق والحماية والتوصيلات',safeC:'يجب أن يختارها ويراجعها شخص بالغ مؤهل أو فني.',
-teamH:'صُنع بعناية على يد',teamLede:'Electrical Measurement and Measuring Instruments، 14 ديسمبر 2026. المتحدثون: سيتم تحديدهم.',thanks:'شكرًا لكم',questions:'أسئلة؟',scanKeep:'امسح الكود لتحتفظ بالصفحة على هاتفك',
+nSuper:'الإشراف',supH:'الإشراف الأكاديمي',supProf:'الأساتذة',supTA:'Teaching Assistant Prof.',supEng:'المهندسون',teamH:'صُنع بعناية على يد',teamLede:'Electrical Measurement and Measuring Instruments، 14 ديسمبر 2026. المتحدثون: سيتم تحديدهم.',thanks:'شكرًا لكم',questions:'أسئلة؟',scanKeep:'امسح الكود لتحتفظ بالصفحة على هاتفك',
 foot:'Amphiclean R4.4. سيف الدين سامح (قائد الفريق)، عبد الرحمن إبراهيم، عبد الرحمن عادل، محمود ماهر. Electrical Measurement and Measuring Instruments، 14 ديسمبر 2026.',
 remLinked:n=>`متصل: ${n} شاشات مفتوحة. الأزرار تحرك كل شاشة تتحكم فيها.`,remLocal:'يتحكم في هذه الشاشة.'}};
 Object.assign(T.en,{f1h:'Land',f1:'Drives on four wheels',f2h:'Water',f2:'Floats and drives with two propellers',f3h:'Litter',f3:'Scoops it into a mesh basket',f4h:'Stop',f4:'One red emergency-stop button',landW:'Land',waterW:'Water',scanHint:'Scroll to scan it. Tap a number to read about that part.',totHt:'hours of printing (estimate)',totKgt:'kg of PLA+ (estimate)'});
@@ -1340,7 +1371,7 @@ const qrm=$('#qrm');$('#qrBtn').onclick=()=>qrm.classList.add('on');$('#qrClose'
 
 /* chapters: rail, presenter, shutter */
 const stops=$$('.stop'),topOf=el=>el.getBoundingClientRect().top+scrollY;let cur=0,lastGo=0,busy=false;
-const NK={top:'nTop',measure:'nMeasure',power:'nPower',parts:'nParts',why:'nWhy',ride:'nMoves',modes:'nCollect',inside:'nInside',printed:'nPrinted',team:'nTeam',story:'nStory'};
+const NK={top:'nTop',measure:'nMeasure',power:'nPower',parts:'nParts',why:'nWhy',ride:'nMoves',modes:'nCollect',inside:'nInside',printed:'nPrinted',supervision:'nSuper',team:'nTeam',story:'nStory'};
 const stopName=i=>t(NK[stops[i].id]),pad2=i=>String(i+1).padStart(2,'0');
 function renderRail(){$('#rlist').innerHTML=stops.map((s,i)=>`<li><a href="#${s.id}" data-i="${i}"><b>${i+1}</b><span>${esc(stopName(i))}</span></a></li>`).join('')}
 function markStop(){if(root.classList.contains('pres')&&performance.now()-lastGo<900)return;const y=scrollY+innerHeight*.4;cur=0;stops.forEach((s,i)=>{if(topOf(s)<=y)cur=i});

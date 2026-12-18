@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Amphiclean Rover Framework · Cover</title>
 <script src="icons.js"></script>
+<script type="importmap">{"imports":{"three":"../cover/vendor/three/build/three.module.min.js","three/addons/":"../cover/vendor/three/addons/"}}</script>
 <style>
 @page { size: 1920px 1080px; margin: 0 }
 :root{
@@ -19,7 +20,18 @@ body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);position:relat
 /* blueprint background */
 .grid{inset:0;background-image:linear-gradient(rgba(120,138,158,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(120,138,158,.10) 1px,transparent 1px),linear-gradient(rgba(120,138,158,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,138,158,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
 .ghost{left:-120px;top:560px;width:900px;opacity:.07;transform:rotate(-4deg)}
-.sketch{left:1010px;top:118px;width:560px;opacity:.9}
+.r3{left:960px;top:84px;width:620px;height:380px}
+.r3 canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s;cursor:grab}
+.r3 canvas:active{cursor:grabbing}
+.r3.ready canvas{opacity:1}
+.r3 .fb{position:absolute;left:40px;top:40px;width:540px;opacity:.9;transition:opacity .4s}
+.r3.ready .fb{opacity:0}
+.r3ui{position:absolute;right:60px;left:auto;top:238px;display:flex;align-items:center;gap:12px;z-index:2}
+.r3ui button{font:600 13px "Segoe UI",system-ui;color:var(--ink);background:var(--card);border:1.5px solid var(--line2);border-radius:8px;padding:6px 12px;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.r3ui button:active{transform:scale(.97)}
+.r3ui button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.r3ui span{font-size:12px;color:var(--mute)}
+html.still .r3ui{display:none}
 
 /* header (faculty template) */
 .logo{top:26px;width:92px;height:92px;object-fit:contain}
@@ -118,7 +130,8 @@ addEventListener('resize',fitCover);addEventListener('DOMContentLoaded',fitCover
 <img class="abs logo" style="right:60px" src="img/logo-cse.png" alt="Faculty of Computer Science and Engineering">
 <div class="abs fac">Faculty of Computer Science &amp; Engineering<br>New Mansoura University</div>
 
-<img class="abs sketch" src="img/rover-sketch.png" alt="Line drawing of the Amphiclean rover">
+<div class="abs r3" id="r3" data-base="../cover/"><img class="fb" src="img/rover-sketch.png" alt="Line drawing of the Amphiclean rover"><canvas id="r3c" aria-label="3D model of the Amphiclean rover. Drag to turn it."></canvas></div>
+<div class="abs r3ui"><button id="r3apart" aria-pressed="false">Take it apart</button><span id="r3hint">Drag to turn · double-click to reset</span></div>
 
 <!-- title -->
 <div class="abs title">
@@ -242,6 +255,8 @@ addEventListener('resize',fitCover);addEventListener('DOMContentLoaded',fitCover
 <script>
 document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=(window.AC_ICONS||{})[e.dataset.i]||''});
 </script>
-<div class="webbar"><a class="alt" href="dark.html">Dark version</a><a href="Amphiclean-Framework-Cover.png" download>Download 4K</a></div>
+<script>if(/[?&]still\b/.test(location.search))document.documentElement.classList.add("still")</script>
+<script type="module" src="rover3d.js"></script>
+<div class="webbar"><a class="alt" href="dark.html">Dark version</a><a class="alt" href="../cover/">Full 3D build</a><a href="Amphiclean-Framework-Cover.png" download>Download 4K</a></div>
 </body>
 </html>

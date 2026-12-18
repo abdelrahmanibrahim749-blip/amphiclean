@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amphiclean · Projects Exhibition 2026 – 2027</title>
+<meta name="description" content="Amphiclean R4.4, an amphibious rover that collects litter on land and in water. Faculty of Computer Science & Engineering, New Mansoura University.">
+<meta name="theme-color" content="#0d0d0e">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<style>
+:root{--bg:#0d0d0e;--ink:#fff;--soft:#b4b4b9;--mute:#8e8e94;--red:#f2392d;--line:#2a2a2e;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(20px,4.6vw,88px)}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* header: the faculty template */
+header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:clamp(16px,2.4vw,40px) var(--pad) 0}
+header img{width:clamp(64px,8.4vw,150px);height:auto;display:block}
+.fac{text-align:center;font-weight:800;font-size:clamp(15px,1.75vw,32px);line-height:1.18;letter-spacing:.005em}
+.fac:after{content:"";display:block;width:min(64%,680px);height:2px;background:#f4f4f5;margin:clamp(10px,1.4vw,22px) auto 0;border-radius:2px}
+
+/* main: text left, 3D right */
+main{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);column-gap:clamp(16px,2vw,40px);align-items:center;padding:0 var(--pad);min-height:0}
+.left{display:grid;grid-template-columns:minmax(0,1fr);position:relative;z-index:1;min-width:0}
+.left>section{grid-area:1/1;min-width:0;padding:clamp(18px,2vw,40px) 0;transition:opacity .45s,transform .45s,visibility 0s .45s}
+.build{opacity:0;visibility:hidden;transform:translateX(-16px)}
+body.building .copy{opacity:0;visibility:hidden;transform:translateX(-16px)}
+body.building .build{opacity:1;visibility:visible;transform:none;transition:opacity .45s .15s,transform .45s .15s,visibility 0s}
+
+.label{color:var(--red);font-weight:700;font-size:clamp(11px,.95vw,17px);letter-spacing:.26em;text-transform:uppercase}
+h1{font-family:"Segoe UI Black","Segoe UI",var(--sans);font-weight:900;font-size:clamp(52px,7.6vw,150px);line-height:.92;letter-spacing:-.025em;margin:.18em 0 0 -.04em}
+.bar{width:clamp(56px,6.2vw,118px);height:clamp(4px,.4vw,7px);background:var(--red);margin:clamp(14px,1.5vw,28px) 0}
+.sub{color:var(--soft);font-size:clamp(16px,1.55vw,28px);line-height:1.35;max-width:22em}
+.copy h2{color:var(--red);font-size:clamp(10px,.85vw,15px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;padding-bottom:.8em;border-bottom:1px solid var(--line);margin:clamp(20px,2.3vw,44px) 0 .9em;max-width:640px}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:.25em 2em;font-weight:600;font-size:clamp(14px,1.2vw,22px);max-width:640px}
+.team em{font-style:normal;color:var(--red);font-weight:700;font-size:.58em;letter-spacing:.14em;margin-left:.7em;vertical-align:.15em}
+.sup{list-style:none;padding:0;font-weight:600;font-size:clamp(13px,1.08vw,20px);line-height:1.6}
+
+/* build steps panel */
+.build .num{font-family:"Segoe UI Black","Segoe UI",var(--sans);font-weight:900;font-size:clamp(64px,7vw,132px);line-height:.85;color:var(--red);letter-spacing:-.03em;margin-top:.15em}
+.build .num small{font-size:.32em;color:var(--mute);letter-spacing:0;margin-left:.25em;font-weight:700}
+.build h3{font-family:"Segoe UI Black","Segoe UI",var(--sans);font-weight:900;font-size:clamp(28px,3vw,56px);line-height:1.02;letter-spacing:-.015em;margin:.25em 0 .35em}
+.build .desc{color:var(--soft);font-size:clamp(15px,1.25vw,23px);line-height:1.4;max-width:30em}
+.build ol{list-style:none;padding:0;margin:clamp(16px,1.6vw,30px) 0 0;counter-reset:s;max-width:34em;border-top:1px solid var(--line)}
+.build li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;padding:.65em 0;border-bottom:1px solid var(--line);font-size:clamp(13px,1.02vw,19px);line-height:1.45}
+.build li:before{content:counter(s,decimal-leading-zero);color:var(--red);font-weight:700;font-size:.85em;padding-top:.12em}
+.build .swap{animation:swap .5s cubic-bezier(.23,1,.32,1)}
+.build .swap li{animation:swap .45s cubic-bezier(.23,1,.32,1) backwards;animation-delay:calc(var(--k) * 60ms + 120ms)}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+.track{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:clamp(18px,1.8vw,34px) 0 clamp(12px,1.2vw,20px);max-width:34em}
+.track button{height:22px;position:relative}
+.track button:before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:#3a3a3e;transition:background .3s}
+.track button.done:before{background:#8a2a24}
+.track button.on:before{background:var(--red)}
+.track button:after{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:#fff;transform:scaleX(0);transform-origin:left;opacity:0}
+body.playing .track button.on:after{opacity:.35;animation:fill var(--dwell,4800ms) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.track button:hover:before{background:#d8d8dc}
+.ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.55em;height:44px;padding:0 18px;border:1px solid #3a3a3e;border-radius:4px;font-weight:600;font-size:15px;transition:background .2s,border-color .2s,transform 160ms cubic-bezier(.23,1,.32,1)}
+.btn:active,.track button:active{transform:scale(.97)}
+.btn:hover{border-color:#77777c}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:#ff4a3e}
+.btn svg{width:16px;height:16px}
+.btn.icon{width:44px;padding:0;justify-content:center}
+.back{margin-left:auto;color:var(--mute);font-size:14px;font-weight:600}
+.back:hover{color:#fff}
+
+/* the 3D stage */
+.stage{position:relative;height:min(68svh,58vw);min-height:320px;margin-right:calc(var(--pad) * -1)}
+.stage:before{content:"";position:absolute;inset:4% 2% 0 4%;background:radial-gradient(closest-side,rgba(242,57,45,.62),rgba(242,57,45,.22) 45%,rgba(242,57,45,0) 100%);pointer-events:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline:none}
+.stage canvas:active{cursor:grabbing}
+.stage .fallback{position:absolute;inset:6% 0 4%;width:100%;height:90%;object-fit:contain;opacity:0;transition:opacity .6s}
+.stage.nogl .fallback{opacity:1}
+.load{position:absolute;left:50%;bottom:12%;width:180px;height:2px;margin-left:-90px;background:var(--line);overflow:hidden;transition:opacity .4s}
+.load i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.stage.ready .load,.stage.nogl .load{opacity:0}
+.tools{position:absolute;left:4%;right:var(--pad);bottom:2%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;opacity:0;transition:opacity .8s;z-index:2}
+.stage.ready .tools{opacity:1}
+.stage.nogl .tools{display:none}
+.btn[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.btn.red[aria-pressed=true]{color:#fff}
+body.building #goBuild{display:none}
+.hint{margin-left:auto;color:var(--mute);font-size:13px;letter-spacing:.04em;display:flex;align-items:center;gap:.6em}
+.hint svg{width:18px;height:18px}
+
+footer{padding:0 var(--pad) clamp(14px,1.8vw,30px)}
+footer p{border-top:1px solid var(--line);padding-top:clamp(10px,1.1vw,18px);text-align:center;color:var(--mute);font-size:clamp(12px,1.05vw,18px)}
+
+/* entrance */
+.in{opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 70ms + 150ms)}
+@keyframes up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in,.build .swap,.build .swap li{animation:none;opacity:1;transform:none}.left>section{transition:none}}
+
+@media (max-width:860px){
+  header{gap:12px}
+  main{grid-template-columns:1fr;padding-bottom:8px}
+  .stage{order:-1;height:72vw;min-height:300px;margin:0 calc(var(--pad) * -1)}
+  .tools{left:var(--pad)}
+  .hint{display:none}
+  .team{grid-template-columns:1fr}
+  .back{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo-nmu.png" alt="New Mansoura University logo">
+  <div class="fac">Faculty of Computer Science &amp; Engineering<br>New Mansoura University</div>
+  <img src="img/logo-cse.png" alt="Faculty of Computer Science &amp; Engineering logo">
+</header>
+
+<main>
+  <div class="left">
+    <section class="copy" aria-hidden="false">
+      <p class="label in" style="--i:0">Amphibious cleaning rover · R4.4</p>
+      <h1 class="in" style="--i:1">AMPHICLEAN</h1>
+      <div class="bar in" style="--i:2"></div>
+      <p class="sub in" style="--i:3">An amphibious rover that collects litter<br>on land and in water.</p>
+      <h2 class="in" style="--i:4">Project team</h2>
+      <div class="team in" style="--i:5">
+        <span>Saifeldin Sameh<em>TEAM LEADER</em></span><span>Abdelrahman Adel</span>
+        <span>Abdelrahman Ibrahim</span><span>Mahmoud Maher</span>
+      </div>
+      <h2 class="in" style="--i:6">Supervised by</h2>
+      <ul class="sup in" style="--i:7">
+        <li>Prof. Meawad Mohammed ElKholy</li>
+        <li>Prof. Dr. Wael Seddik Abdel Latif</li>
+        <li>Dr. Nesma Abdelmawla</li>
+      </ul>
+    </section>
+
+    <section class="build" aria-hidden="true" aria-live="polite">
+      <p class="label">How we built it</p>
+      <div id="stepBody">
+        <div class="num"><span id="sNum">01</span><small>/ 10</small></div>
+        <h3 id="sName"></h3>
+        <p class="desc" id="sDesc"></p>
+        <ol id="sList"></ol>
+      </div>
+      <div class="track" id="track" aria-label="Build steps"></div>
+      <div class="ctrls">
+        <button class="btn icon" id="prev" aria-label="Previous step"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="btn red" id="play" aria-pressed="false"><svg id="playIco" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><span id="playT">Play all steps</span></button>
+        <button class="btn icon" id="next" aria-label="Next step"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button>
+        <button class="back" id="back">← Back to cover</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="stage" id="stage" aria-label="3D model of the Amphiclean rover. Drag to turn it.">
+    <img class="fallback" src="img/rover.webp" alt="The Amphiclean R4.4 rover">
+    <canvas id="cv" tabindex="0"></canvas>
+    <div class="load"><i id="prog"></i></div>
+    <div class="tools">
+      <button class="btn red" id="goBuild"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5 8 2l6 3.5v5L8 14l-6-3.5z"/><path d="M2 5.5 8 9l6-3.5M8 9v5"/></svg>How we built it</button>
+      <button class="btn" id="apart" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3"/><rect x="6" y="6" width="4" height="4"/></svg>Take it apart</button>
+      <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span id="hintt">Drag to turn · double-click to reset</span></p>
+    </div>
+  </section>
+</main>
+
+<footer><p>© Faculty of Computer Science &amp; Engineering — Projects Exhibition 2026 - 2027</p></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $ = s => document.getElementById(s);
+const stage = $('stage'), cv = $('cv'), prog = $('prog');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = matchMedia('(pointer: coarse)').matches;
+
+// the team's build order (same text as the website's 3D section)
+const STEPS = [
+  ['hull', 'Hull', 'The front and rear hull halves. They join at X = 240.', ['The two hull halves join at X = 240 with M3 screws into brass heat-set nuts, with a 1.5 mm silicone gasket between them.', '24-hour water test: not a single drop may get in before it ends.']],
+  ['inside', 'Inside and under the hull', 'Shaft tubes, the pump and drain, the sonar, and the foam strips under the hull.', ['The shaft tubes are glued with epoxy from outside and inside.', 'Then the pump well, sump well, drip trays and clips, and the sonar pocket.', 'The foam strips under the hull go on after the foam is in its pockets.']],
+  ['deck', 'Deck and rings', 'Deck v2, the rings, the seam bars and the removable covers.', ['Front and rear deck v2: 15 M3×8 screws through Ø3.2 holes in the hull, with silicone.', 'The middle ring and the rear hatch ring, and the seam bars with 4 M3×16 screws.']],
+  ['floats', 'Floats', 'The six float cages with foam inside, and the cradles that hold them on the side of the hull.', ['Foam goes inside the three cages, and the cages close with their retaining pins.', 'The two cradles go on the side of the hull and the float hangs on them. Float test in the bathtub.']],
+  ['rear', 'Gearboxes and rear wheels', 'Wheel drive: JGA25 motor and its bridge, the v2 gearbox outside the hull, the arch and the rear wheel.', ['The wheel motor bridge goes inside the hull, with the motor in its cradles and the caps on top.', 'The gearbox base sits outside the hull with screws H1 and H2 (M3×12) and the shim, and the rear frame is glued to the hull.', 'The gears go on Ø8 steel pins, then the cover with 6 M3×8 screws, then the arch and the wheel.']],
+  ['front', 'Front wheels and water drive', 'The front block and arch, the RS385 propeller motor bridge, the propeller nozzles and the fins.', ['The front axle block is glued to the hull, and the beam is held by screws F1 and F2 into the backing pad inside.', 'The propeller motor bridge uses screws H2, H3 and H4, with a cap on each motor.', 'The fin goes on the transom with T1 and T2, and the nozzle on its tab with a screw and epoxy.']],
+  ['arm', 'Arm', 'Turntable base, shoulder, upper arm, forearm and scoop, with four servos.', ['The arm base sits on the deck with M3 screws, and every servo is centred at 90° before the horns go on.', 'Shoulder, upper arm, elbow, forearm, then the gripper and the scoop. The trim goes on last.']],
+  ['basket', 'Basket and its holder', 'The basket holder (halves A and B), the hinges, the tip servo tray and the mesh basket.', ['The two halves of the basket holder are glued with epoxy and left for 24 hours.', 'The hinges, stops and servo tray, then the basket with its four clips.']],
+  ['cabin', 'Cabin and electronics', 'Cabin floor, electronics trays, the screen, camera and buttons, and the covers.', ['The floor, the first level and the two battery guides, the spacers and the second level.', 'The screen, camera and buttons, then the covers with a 1.5 mm gasket and M3 screws.', 'The red trim goes on last with CA glue.']],
+  ['shark', 'Shark headlights', 'The two lamps on the bow: dry cup, LED holder, body and brow.', ['The LEDs sit in their collars and holder inside the dry cup, and the lens is sealed with RTV silicone.', 'The baffle and lamp body go on the bow, then the brow and the trim are glued on last.']]
+];
+const CI = Object.fromEntries(STEPS.map((s, i) => [s[0], i]));
+// the team's exploded-view directions per group (x bow→stern, y up, z = left side)
+const EXP = { hull: { k: .45 }, inside: { up: 150, k: .55 }, deck: { up: 250, k: .3 }, floats: { out: 200, up: 20, k: .25 }, rear: { x: 40, out: 150, upC: 210, k: .45 }, front: { x: -30, out: 150, upC: 190, k: .45 }, arm: { x: -150, up: 200, k: .5 }, basket: { up: 330, k: .45 }, cabin: { x: 80, up: 400, k: .5 }, shark: { x: -170, up: 50, out: 40, k: .5 } };
+
+try {
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setClearColor(0, 0);
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = .5; scene.environmentRotation.set(0, -.8, 0);
+  pm.dispose();
+
+  // materials tuned to the real rover: satin black PLA, glossy red trim, steel, brass, rubber, EPS foam
+  const MAT = {
+    print: { color: 0x17181b, roughness: .4, specularIntensity: .8, sheen: .3, sheenRoughness: .55, sheenColor: 0xa0a6ae },
+    red: { color: 0xe0281c, roughness: .32, clearcoat: .6, clearcoatRoughness: .22 },
+    JGA25: { color: 0xb9bfc5, roughness: .32, metalness: 1 }, RS385: { color: 0xc3c8cd, roughness: .28, metalness: 1 },
+    Tyre: { color: 0x141516, roughness: .82, sheen: .4, sheenRoughness: .8, sheenColor: 0x3a3a3a },
+    Axle: { color: 0xd4d8dc, roughness: .2, metalness: 1 }, Prop: { color: 0xd1a865, roughness: .26, metalness: 1 },
+    EPS: { color: 0xf4f3f0, roughness: .92 }
+  };
+  const HI = new THREE.Color(0xe8392c), HIE = new THREE.Color(0x3a0805);
+
+  // download both model files with one progress bar
+  async function get(url, w, done) {
+    const res = await fetch(url); if (!res.ok) throw new Error(url);
+    const total = +res.headers.get('content-length') || 0, rd = res.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done: d, value } = await rd.read(); if (d) break; parts.push(value); got += value.length; if (total) done(w * got / total) }
+    return new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  }
+  const pr = [0, 0], show = () => prog.style.width = Math.round((pr[0] + pr[1]) * 100) + '%';
+  const [meta, cmeta] = await Promise.all([fetch('models/rover.json').then(r => r.json()), fetch('models/cages.json').then(r => r.json())]);
+  const [ab, cb] = await Promise.all([get('models/rover.dat', .5, v => { pr[0] = v; show() }), get('models/cages.dat', .5, v => { pr[1] = v; show() })]);
+
+  const root = new THREE.Group(), model = new THREE.Group(); root.add(model); scene.add(root);
+  const box = new THREE.Box3(), V = a => new THREE.Vector3().fromArray(a);
+  const P = []; // every piece: { cat, side, c, holder, m, base, ex, dir, fly, hi }
+  function add(geo, kind, mn, mx, cat, side) {
+    const m = new THREE.MeshPhysicalMaterial({ ...MAT[kind], side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(geo, m);
+    for (let a = 0; a < 3; a++) { mesh.position.setComponent(a, mn[a]); mesh.scale.setComponent(a, (mx[a] - mn[a]) || 1e-3) }
+    mesh.castShadow = mesh.receiveShadow = true;
+    const holder = new THREE.Group(); holder.add(mesh); model.add(holder);
+    P.push({ cat, side, c: mn.map((v, a) => (v + mx[a]) / 2), holder, m, base: m.color.clone(), ex: new THREE.Vector3(), dir: new THREE.Vector3(0, 1, 0), fly: 0, hi: 0 });
+  }
+  for (const p of meta.pieces) {
+    box.expandByPoint(V(p.mn)).expandByPoint(V(p.mx));
+    if (p.bought === 'EPS' || /^PontoonCage_/.test(p.id)) continue; // replaced by the full-detail cages + foam below
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Uint16Array(ab.slice(p.op, p.op + p.nv * 6)), 3, true));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(ab.slice(p.on, p.on + p.nv * 3)), 3, true));
+    g.setIndex(new THREE.BufferAttribute(p.i32 ? new Uint32Array(ab.slice(p.oi, p.oi + p.nt * 12)) : new Uint16Array(ab.slice(p.oi, p.oi + p.nt * 6)), 1));
+    add(g, p.bought || (p.red ? 'red' : 'print'), p.mn, p.mx, p.cat, p.side);
+  }
+  for (const c of cmeta) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Uint16Array(cb.slice(c.op, c.op + c.nv * 6)), 3, true));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(cb.slice(c.oi, c.oi + c.nt * 12)), 1));
+    g.computeVertexNormals();
+    add(g, c.id.startsWith('Foam') ? 'EPS' : 'print', c.mn, c.mx, 'floats', /Left/.test(c.id) ? 'L' : 'R');
+  }
+  // headlights and the cabin screen ride with their groups
+  const glow = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 4.9, 4.6), toneMapped: false });
+  const lamps = new THREE.Group(), screen = new THREE.Group();
+  for (const z of [1, -1]) for (const [x, y, zz] of [[31.5, 92.5, 79.5], [21, 92, 68.5]]) { const l = new THREE.Mesh(new THREE.SphereGeometry(3.6, 24, 12), glow); l.position.set(x, y, zz * z); lamps.add(l) }
+  { const scr = new THREE.Mesh(new THREE.PlaneGeometry(36, 80), new THREE.MeshPhysicalMaterial({ color: 0x0d1a26, emissive: 0x2c5a7a, emissiveIntensity: .9, roughness: .05, clearcoat: 1 })); scr.rotation.x = -Math.PI / 2; scr.position.set(395, 263.6, 0); screen.add(scr) }
+  model.add(lamps, screen);
+
+  // explode vectors (same rule as the team's viewer)
+  const cc = {};
+  for (const o of P) { const q = cc[o.cat] || (cc[o.cat] = { s: new THREE.Vector3(), n: 0 }); q.s.add(V(o.c)); q.n++ }
+  for (const o of P) {
+    const e = EXP[o.cat] || { k: .4 }, mid = cc[o.cat].s.clone().divideScalar(cc[o.cat].n), sg = o.side === 'L' ? 1 : o.side === 'R' ? -1 : 0;
+    o.ex.set(e.x || 0, (e.up || 0) + (sg ? 0 : (e.upC || 0)), (e.out || 0) * sg).add(V(o.c).sub(mid).multiplyScalar(e.k));
+    if (o.ex.lengthSq() > 1) o.dir.copy(o.ex).normalize();
+  }
+  const sharkEx = new THREE.Vector3(EXP.shark.x, EXP.shark.up, 0), cabinEx = new THREE.Vector3(EXP.cabin.x, EXP.cabin.up, 0);
+
+  const c = box.getCenter(new THREE.Vector3()); model.position.set(-c.x, -box.min.y, -c.z);
+  const size = box.getSize(new THREE.Vector3()), R = size.length() / 2, H = size.y;
+
+  // lights: warm key with soft shadow, cool rim, a red kicker from behind to echo the glow
+  const key = new THREE.DirectionalLight(0xfff6ec, 2.8); key.position.set(-R * 1.3, R * 2.6, R * 1.4); key.castShadow = true;
+  key.shadow.mapSize.set(coarse ? 2048 : 4096, coarse ? 2048 : 4096); key.shadow.radius = 8; key.shadow.bias = -.0005; key.shadow.normalBias = 1.2;
+  Object.assign(key.shadow.camera, { left: -R * 2, right: R * 2, top: R * 2, bottom: -R * 2, near: R * .5, far: R * 7 }); key.shadow.camera.updateProjectionMatrix();
+  const rim = new THREE.DirectionalLight(0xc4d2ff, 1.8); rim.position.set(R * 1.4, R * 1.2, -R * 1.6);
+  const kick = new THREE.DirectionalLight(0xff3a2a, 1.6); kick.position.set(-R * 1.8, R * .5, -R * 1.2);
+  const fill = new THREE.DirectionalLight(0xffffff, .6); fill.position.set(R * 1.6, R * .4, R * 1.3);
+  scene.add(key, rim, kick, fill);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(R * 10, R * 10), new THREE.ShadowMaterial({ opacity: .55 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  const cam = new THREE.PerspectiveCamera(26, 1, R * .05, R * 40);
+  const target = new THREE.Vector3(0, H * .42, 0);
+  const controls = new OrbitControls(cam, cv);
+  Object.assign(controls, { enableDamping: true, dampingFactor: .08, enablePan: false, enableZoom: false, rotateSpeed: .7, minPolarAngle: .35, maxPolarAngle: 1.45, autoRotateSpeed: .6 });
+  controls.target.copy(target);
+  controls.touches = { ONE: coarse ? null : THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
+
+  // ---------- state + tweens ----------
+  const S = { build: false, step: 0, E: 0, zoom: 1, active: false, idleAt: 0, playing: false };
+  const TW = [];
+  const out = x => 1 - Math.pow(1 - x, 3), io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  function tw(o, k, to, d, e = io, delay = 0) { for (let i = TW.length - 1; i >= 0; i--) if (TW[i].o === o && TW[i].k === k) TW.splice(i, 1); const t0 = performance.now() + delay; if (reduce) { o[k] = to; return } TW.push({ o, k, from: o[k], to, d, e, t0 }) }
+
+  const HOME = { az: -38 * Math.PI / 180, el: 15 * Math.PI / 180 };
+  let dist = 1;
+  function place(az, el) { cam.position.set(Math.sin(az) * Math.cos(el) * dist, Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist).add(target); cam.lookAt(target) }
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false);
+    cam.aspect = w / h;
+    const vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * cam.aspect);
+    dist = R * .9 / Math.sin(Math.min(vf, hf)) * S.zoom; cam.near = dist * .03; cam.far = dist * 12; cam.updateProjectionMatrix();
+    const off = cam.position.clone().sub(target); if (off.lengthSq() > 0) cam.position.copy(target).add(off.setLength(dist));
+  }
+  resize(); new ResizeObserver(resize).observe(stage);
+
+  // ---------- build steps UI ----------
+  const track = $('track');
+  STEPS.forEach((s, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + s[1]); b.onclick = () => { stopPlay(); goStep(i) }; track.append(b) });
+  function renderStep() {
+    const [, name, desc, list] = STEPS[S.step];
+    $('sNum').textContent = String(S.step + 1).padStart(2, '0'); $('sName').textContent = name; $('sDesc').textContent = desc;
+    $('sList').innerHTML = ''; list.forEach((t, k) => { const li = document.createElement('li'); li.textContent = t; li.style.setProperty('--k', k); $('sList').append(li) })
+    const body = $('stepBody'); body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
+    [...track.children].forEach((b, i) => { b.classList.toggle('on', i === S.step); b.classList.toggle('done', i < S.step); b.setAttribute('aria-current', i === S.step ? 'step' : 'false') });
+  }
+  function goStep(i) {
+    S.step = (i + STEPS.length) % STEPS.length; S.stepAt = performance.now(); const cat = STEPS[S.step][0];
+    P.forEach(o => { if (o.cat !== cat) o.fly = 0 });
+    P.filter(o => o.cat === cat).sort((a, b) => a.c[1] - b.c[1]).forEach((o, k) => { o.fly = reduce ? 0 : 1; tw(o, 'fly', 0, 820, out, Math.min(k * 22, 600)) });
+    renderStep();
+  }
+  function setBuild(on) {
+    S.build = on; document.body.classList.toggle('building', on);
+    document.querySelector('.copy').setAttribute('aria-hidden', String(on)); document.querySelector('.build').setAttribute('aria-hidden', String(!on));
+    setApart(false);
+    tw(S, 'zoom', on ? 1.18 : 1, 700);
+    if (on) { goStep(0); startPlay() } else { stopPlay(); P.forEach(o => { tw(o, 'fly', 0, 300) }) }
+  }
+  function setApart(on) { $('apart').setAttribute('aria-pressed', String(on)); tw(S, 'E', on ? 1 : 0, 1100); tw(S, 'zoom', on ? 1.65 : (S.build ? 1.18 : 1), 1100) }
+  let timer = 0;
+  function startPlay() { if (reduce) return; S.playing = true; document.body.classList.add('playing'); $('play').setAttribute('aria-pressed', 'true'); $('playT').textContent = 'Pause'; $('playIco').innerHTML = '<path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/>'; clearInterval(timer); timer = setInterval(() => { if (S.step === STEPS.length - 1) { stopPlay(); return } goStep(S.step + 1) }, 4800) }
+  function stopPlay() { S.playing = false; document.body.classList.remove('playing'); clearInterval(timer); $('play').setAttribute('aria-pressed', 'false'); $('playT').textContent = S.step === STEPS.length - 1 ? 'Play again' : 'Play all steps'; $('playIco').innerHTML = '<path d="M4 2.5v11l9-5.5z"/>' }
+  $('goBuild').onclick = () => setBuild(true);
+  $('back').onclick = () => setBuild(false);
+  $('apart').onclick = () => { if (S.build) setBuild(false); setApart($('apart').getAttribute('aria-pressed') !== 'true') };
+  $('prev').onclick = () => { stopPlay(); goStep(S.step - 1) };
+  $('next').onclick = () => { stopPlay(); goStep(S.step + 1) };
+  $('play').onclick = () => { if (S.playing) stopPlay(); else { if (S.step === STEPS.length - 1) goStep(0); startPlay() } };
+  addEventListener('keydown', e => {
+    if (!S.build || e.target.closest('input,textarea')) return;
+    if (e.key === 'ArrowRight') { stopPlay(); goStep(S.step + 1) } else if (e.key === 'ArrowLeft') { stopPlay(); goStep(S.step - 1) } else if (e.key === 'Escape') setBuild(false); else return;
+    e.preventDefault();
+  });
+  controls.addEventListener('start', () => { S.active = true }); controls.addEventListener('end', () => { S.active = false; S.idleAt = performance.now() });
+  if (coarse) $('hintt').textContent = 'Turn with two fingers · double-tap to reset';
+
+  // ---------- entrance + reset ----------
+  let t0 = performance.now(), intro = !reduce, y0 = intro ? -H * .12 : 0, fromAz = HOME.az + 2.1, fromEl = HOME.el + .25;
+  const ease = x => 1 - Math.pow(1 - x, 4);
+  place(intro ? fromAz : HOME.az, intro ? fromEl : HOME.el); root.position.y = y0; controls.enabled = !intro;
+  cv.addEventListener('dblclick', () => { intro = true; y0 = 0; t0 = performance.now(); fromAz = Math.atan2(cam.position.x - target.x, cam.position.z - target.z); fromEl = Math.asin(Math.max(-1, Math.min(1, (cam.position.y - target.y) / cam.position.distanceTo(target)))); controls.enabled = false });
+
+  // ---------- per frame ----------
+  const tmp = new THREE.Vector3(), tc = new THREE.Color(); let zPrev = S.zoom, last = 0;
+  function update(now, dt) {
+    for (let i = TW.length - 1; i >= 0; i--) { const x = TW[i]; if (now < x.t0) continue; const k = Math.min(1, (now - x.t0) / x.d); x.o[x.k] = x.from + (x.to - x.from) * x.e(k); if (k >= 1) TW.splice(i, 1) }
+    if (Math.abs(S.zoom - zPrev) > 1e-4) { cam.position.sub(controls.target).multiplyScalar(S.zoom / zPrev).add(controls.target); zPrev = S.zoom; dist = cam.position.distanceTo(target) }
+    const cur = S.build ? STEPS[S.step][0] : null;
+    for (const o of P) {
+      const ci = CI[o.cat] ?? 0;
+      o.holder.visible = !S.build || ci <= S.step;
+      tmp.copy(o.ex).multiplyScalar(S.E + o.fly * 1.1); tmp.y += o.fly * o.fly * 160;
+      o.holder.position.copy(tmp);
+      const hiT = cur && o.cat === cur && now - S.stepAt < 1900 ? 1 : 0, h0 = o.hi;
+      o.hi += (hiT - o.hi) * Math.min(1, dt * 4);
+      if (Math.abs(o.hi - h0) > 1e-4) { tc.copy(o.base).lerp(HI, o.hi * .22); o.m.color.copy(tc); o.m.emissive.copy(HIE).multiplyScalar(o.hi * .4) }
+    }
+    lamps.visible = !S.build || S.step >= CI.shark; lamps.position.copy(sharkEx).multiplyScalar(S.E);
+    screen.visible = !S.build || S.step >= CI.cabin; screen.position.copy(cabinEx).multiplyScalar(S.E);
+  }
+
+  let visible = true; new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(stage);
+  stage.classList.add('ready');
+  renderer.setAnimationLoop(now => {
+    const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    if (!visible || document.hidden) return;
+    update(now, dt);
+    if (intro) {
+      const k = Math.min(1, (now - t0) / 1800), e = ease(k);
+      place(fromAz + (HOME.az - fromAz) * e, fromEl + (HOME.el - fromEl) * e);
+      root.position.y = y0 * (1 - e);
+      if (k >= 1) { intro = false; controls.enabled = true; root.position.y = 0 }
+    } else {
+      controls.autoRotate = !reduce && !S.active && now - S.idleAt > 2500;
+      controls.update(dt);
+    }
+    renderer.render(scene, cam);
+  });
+} catch (e) {
+  console.error(e);
+  stage.classList.add('nogl');
+}
+</script>
+</body>
+</html>

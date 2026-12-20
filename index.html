@@ -501,16 +501,6 @@ html.pres #thanks .made2{grid-column:1/-1}
 .unis{display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);margin-bottom:clamp(16px,3vh,28px)}
 .unis img{display:block;height:clamp(58px,6vw,86px);width:auto;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.28))}
 @media(max-width:560px){.unis{flex-direction:column;align-items:flex-start}.unis img{height:64px}}
-/* academic supervision */
-.sup{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(28px,5vh,60px)}
-.sup h3{font:600 16px/1.2 var(--f);color:var(--red);padding-bottom:12px;border-bottom:2px solid var(--red)}
-.sup ul{list-style:none}
-.sup li{font:700 clamp(24px,2.3vw,38px)/1.08 var(--d);font-stretch:80%;padding:16px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:start}
-html[dir=rtl] .sup li,html[dir=rtl] .sup h3{text-align:right}
-.sup h3{unicode-bidi:plaintext}
-@media(max-width:860px){.sup{grid-template-columns:1fr;gap:34px}}
-html.pres #supervision .sup{margin-top:min(4vh,32px)}
-html.pres #supervision .sup li{padding:12px 0}
 /* future upgrades */
 #future .lede{margin-top:14px}
 .fut{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(28px,5vh,56px)}
@@ -527,6 +517,19 @@ html.pres #future .fut p{font-size:15px;line-height:1.45}
 .fart{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:2/1;margin-bottom:14px;color:rgba(243,242,238,.62);background:#050505 radial-gradient(circle,rgba(243,242,238,.08) 1px,transparent 1.4px) 0 0/14px 14px;border:1px solid var(--line);border-radius:14px}
 html.pres #future .fut li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;align-items:start}
 html.pres #future .fart{grid-row:span 2;margin:0;width:104px}
+#scope .lede{margin-top:14px}
+html.pres #scope .fut{margin-top:min(3vh,26px)}
+html.pres #scope .fut li{padding:11px 0}
+/* academic supervision */
+.sup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(28px,5vh,60px)}
+.sup h3{font:600 16px/1.2 var(--f);color:var(--red);padding-bottom:12px;border-bottom:2px solid var(--red)}
+.sup ul{list-style:none}
+.sup li{font:700 clamp(24px,2.3vw,38px)/1.08 var(--d);font-stretch:80%;padding:16px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:start}
+html[dir=rtl] .sup li,html[dir=rtl] .sup h3{text-align:right}
+.sup h3{unicode-bidi:plaintext}
+@media(max-width:860px){.sup{grid-template-columns:1fr;gap:34px}}
+html.pres #supervision .sup{margin-top:min(4vh,32px)}
+html.pres #supervision .sup li{padding:12px 0}
 /* thank-you page */
 #thanks .qrs{flex-direction:column;align-items:flex-end;gap:12px}
 .qrh{font:700 clamp(24px,2.2vw,34px)/1.1 var(--d);font-stretch:80%;color:var(--ink)}
@@ -770,7 +773,7 @@ html.pres .pcred{display:none}
 <body>
 <div class="bgglow" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<a class="vh" href="#measure">Skip to the story</a>
+<a class="vh" href="#why">Skip to the story</a>
 <nav class="rail" aria-label="Chapters"><span class="r44">R4.4</span><i class="sc" aria-hidden="true"></i><i class="fill" id="rfill" aria-hidden="true"></i><ol id="rlist"></ol></nav>
 <header class="bar">
   <a class="mark" href="#top">Amphiclean<i> R4.4</i></a>
@@ -789,7 +792,6 @@ html.pres .pcred{display:none}
   <div class="wrap hero">
     <div class="hl">
       <div class="unis">
-        <img src="images/logos/logo1.png" width="512" height="512" alt="New Mansoura University, Faculty of Engineering logo">
         <img src="images/logos/logo2.png" width="512" height="512" alt="New Mansoura University, Faculty of Computer Science &amp; Engineering logo">
         <img src="images/logos/logo3.png" width="512" height="512" alt="New Mansoura University logo">
       </div>
@@ -805,7 +807,7 @@ html.pres .pcred{display:none}
           <tr style="--i:3"><th data-t="f4h">Stop</th><td data-t="f4">One red emergency-stop button</td></tr>
         </tbody>
       </table>
-      <div class="acts hfade"><button class="go" id="startBtn" type="button" data-t="startBtn">Start presentation</button><a class="cue" href="#measure" data-t="cue">Scroll to read</a></div>
+      <div class="acts hfade"><button class="go" id="startBtn" type="button" data-t="startBtn">Start presentation</button><a class="cue" href="#why" data-t="cue">Scroll to read</a></div>
     </div>
     <div class="card" id="card">
         <img src="rover-final.webp" width="950" height="642" alt="Amphiclean R4.4 final render: black rover with red trim, white side floats in black cages, an arm with a scoop at the front and a mesh basket on top" data-alt="altFinal" fetchpriority="high">
@@ -824,10 +826,44 @@ html.pres .pcred{display:none}
   </div>
 </section>
 
+<section id="why" class="sec stop">
+  <div class="wrap">
+    <div class="kick" aria-hidden="true">02</div>
+    <div class="why">
+      <div class="pct num" aria-label="85%"><span id="pct" aria-hidden="true">85</span><span aria-hidden="true">%</span></div>
+      <div>
+        <h2 data-t="ideaH">Project idea</h2>
+        <p class="lede" data-t="whyH">Most of the waste in the sea is plastic</p>
+        <p data-t="whyFig">At least 85% of total marine waste is plastic.</p>
+        <p data-t="whyText">Amphiclean drives on land and floats in water, so one machine can work on both sides of the shoreline.</p>
+        <p class="src"><span data-t="source">Source: UNEP (2021),</span> <a href="https://www.unep.org/resources/pollution-solution-global-assessment-marine-litter-and-plastic-pollution" target="_blank" rel="noopener" dir="ltr"><i>From Pollution to Solution</i></a></p>
+      </div>
+    </div>
+    <div class="ledw">
+      <div class="waf" id="waf" role="img" aria-label="100 bars, 85 of them red" data-alt="wafAlt"></div>
+      <div class="lsc" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      <p class="small wkey" data-t="dots">Each bar is 1% of marine waste. Red bars are plastic.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scope" class="sec stop">
+  <div class="wrap">
+    <div class="kick" aria-hidden="true">03</div>
+    <h2 data-t="scH">Project scope</h2>
+    <p class="lede" data-t="scLede"></p>
+    <div class="fut">
+      <div class="fg"><h3 data-t="scG1"></h3><ul><li><h4 data-t="sa1T"></h4><p data-t="sa1D"></p></li><li><h4 data-t="sa2T"></h4><p data-t="sa2D"></p></li><li><h4 data-t="sa3T"></h4><p data-t="sa3D"></p></li></ul></div>
+      <div class="fg"><h3 data-t="scG2"></h3><ul><li><h4 data-t="sb1T"></h4><p data-t="sb1D"></p></li><li><h4 data-t="sb2T"></h4><p data-t="sb2D"></p></li><li><h4 data-t="sb3T"></h4><p data-t="sb3D"></p></li></ul></div>
+      <div class="fg"><h3 data-t="scG3"></h3><ul><li><h4 data-t="sc1T"></h4><p data-t="sc1D"></p></li><li><h4 data-t="sc2T"></h4><p data-t="sc2D"></p></li><li><h4 data-t="sc3T"></h4><p data-t="sc3D"></p></li></ul></div>
+    </div>
+  </div>
+</section>
+
 <section id="story" class="stop">
   <div class="pin">
     <div class="wrap">
-      <div class="kick" aria-hidden="true">02</div>
+      <div class="kick" aria-hidden="true">04</div>
       <div class="shead"><h2 data-t="stH">How Amphiclean works</h2><ol class="stabs" id="stabs"></ol></div>
       <div class="sgrid">
         <div class="sviz" id="sviz">
@@ -845,13 +881,44 @@ html.pres .pcred{display:none}
   </div>
 </section>
 
+<section id="parts" class="sec stop">
+  <div class="wrap">
+    <div class="kick" aria-hidden="true">05</div>
+    <h2 data-t="partsH">Project components</h2>
+    <p class="small" id="psum" style="margin-top:14px"></p>
+    <div class="ptools" id="ptools"><label class="vh" for="q" data-t="searchL">Search parts</label><input id="q" type="search" placeholder="Search parts, e.g. servo"></div>
+    <div class="pwrap">
+      <div class="plist" id="pgrid"></div>
+      <figure class="pview" id="pview">
+        <div class="ph" id="ph"><span class="pcount num" id="pcount" dir="ltr"></span></div>
+        <figcaption class="pcap">
+          <h3 class="pn" id="pn" dir="ltr"></h3>
+          <p class="prole" id="prole"></p>
+          <p class="pmeta" id="pmeta"></p>
+          <p class="pcred" id="pcred"></p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="power" class="sec stop">
+  <div class="wrap">
+    <div class="kick" aria-hidden="true">06</div>
+    <h2 data-t="powH">Circuit design</h2>
+    <p class="lede" style="margin-top:20px" data-t="powLede">Sensors are the inputs. The controllers make the decisions. The drivers carry them out, and the motors are the outputs. The battery powers it all.</p>
+    <div class="sys" id="sys"></div>
+    <p class="small" style="margin-top:22px"><span data-t="powNote">Parts grouped by their job, from our parts list. Simplified, for illustration: this is not a wiring diagram.</span> <span data-t="safeC">A qualified adult or technician must select and review the power supply, charger, protection and wiring.</span></p>
+  </div>
+</section>
+
 <section id="measure" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">03</div>
+    <div class="kick" aria-hidden="true">07</div>
     <div class="meas">
       <div>
         <h2 data-t="measH">What we measure</h2>
-        <p class="lede" data-t="measLede">We measure the battery's voltage (V) and current (I), then calculate power, P = V × I.</p>
+        <p class="lede" data-t="measLede">We read the battery's voltage (V) and current (I), then calculate power, P = V × I.</p>
         <ul class="sens"><li data-t="sV">Voltage: 0–25 V voltage sensor</li><li data-t="sI">Current: ACS712, up to 30 A</li></ul>
       </div>
       <div>
@@ -884,61 +951,10 @@ html.pres .pcred{display:none}
   </div>
 </section>
 
-<section id="power" class="sec stop">
-  <div class="wrap">
-    <div class="kick" aria-hidden="true">04</div>
-    <h2 data-t="powH">How the electrical parts work together</h2>
-    <p class="lede" style="margin-top:20px" data-t="powLede">Sensors send readings to the controllers. The controllers tell the drivers what to do, and the drivers run the motors. The battery powers it all.</p>
-    <div class="sys" id="sys"></div>
-    <p class="small" style="margin-top:22px"><span data-t="powNote">Parts grouped by their job, from our parts list. Simplified, for illustration: this is not a wiring diagram.</span> <span data-t="safeC">A qualified adult or technician must select and review the power supply, charger, protection and wiring.</span></p>
-  </div>
-</section>
-
-<section id="parts" class="sec stop">
-  <div class="wrap">
-    <div class="kick" aria-hidden="true">05</div>
-    <h2 data-t="partsH">Every part on board</h2>
-    <p class="small" id="psum" style="margin-top:14px"></p>
-    <div class="ptools" id="ptools"><label class="vh" for="q" data-t="searchL">Search parts</label><input id="q" type="search" placeholder="Search parts, e.g. servo"></div>
-    <div class="pwrap">
-      <div class="plist" id="pgrid"></div>
-      <figure class="pview" id="pview">
-        <div class="ph" id="ph"><span class="pcount num" id="pcount" dir="ltr"></span></div>
-        <figcaption class="pcap">
-          <h3 class="pn" id="pn" dir="ltr"></h3>
-          <p class="prole" id="prole"></p>
-          <p class="pmeta" id="pmeta"></p>
-          <p class="pcred" id="pcred"></p>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section id="why" class="sec stop">
-  <div class="wrap">
-    <div class="kick" aria-hidden="true">06</div>
-    <div class="why">
-      <div class="pct num" aria-label="85%"><span id="pct" aria-hidden="true">85</span><span aria-hidden="true">%</span></div>
-      <div>
-        <h2 data-t="whyH">Most of the waste in the sea is plastic</h2>
-        <p class="lede" data-t="whyFig">At least 85% of total marine waste is plastic.</p>
-        <p data-t="whyText">Amphiclean drives on land and floats in water, so one machine can work on both sides of the shoreline.</p>
-        <p class="src"><span data-t="source">Source: UNEP (2021),</span> <a href="https://www.unep.org/resources/pollution-solution-global-assessment-marine-litter-and-plastic-pollution" target="_blank" rel="noopener" dir="ltr"><i>From Pollution to Solution</i></a></p>
-      </div>
-    </div>
-    <div class="ledw">
-      <div class="waf" id="waf" role="img" aria-label="100 bars, 85 of them red" data-alt="wafAlt"></div>
-      <div class="lsc" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
-      <p class="small wkey" data-t="dots">Each bar is 1% of marine waste. Red bars are plastic.</p>
-    </div>
-  </div>
-</section>
-
 <section id="ride" class="stop">
   <div class="pin">
     <div class="wrap">
-      <div class="kick" aria-hidden="true">07</div>
+      <div class="kick" aria-hidden="true">08</div>
       <div class="rh">
         <h2 data-t="movesH">Wheels on land, propellers in water</h2>
         <div class="meter" id="meter" aria-hidden="true"><span data-t="landH">On land</span><span class="tr"><i></i></span><span data-t="waterH">In water</span></div>
@@ -1002,7 +1018,7 @@ html.pres .pcred{display:none}
 
 <section id="modes" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">08</div>
+    <div class="kick" aria-hidden="true">09</div>
     <div class="modes">
       <div class="diag" id="diag">
         <svg class="side" viewBox="0 0 820 470" role="img" aria-label="Side view diagram of the rover. The arm moves to the selected mode." data-alt="diagAlt">
@@ -1067,7 +1083,7 @@ html.pres .pcred{display:none}
 
 <section id="inside" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">09</div>
+    <div class="kick" aria-hidden="true">10</div>
     <h2 data-t="insideH" style="margin-bottom:30px">What is inside</h2>
     <div class="inside">
       <div>
@@ -1084,7 +1100,7 @@ html.pres .pcred{display:none}
 
 <section id="printed" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">10</div>
+    <div class="kick" aria-hidden="true">11</div>
     <h2 data-t="r3H">The whole rover in 3D</h2>
     <p class="lede" data-t="r3Lede">Built from our real print files.</p>
     <div class="r3">
@@ -1109,17 +1125,19 @@ html.pres .pcred{display:none}
 
 <section id="supervision" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">11</div>
+    <div class="kick" aria-hidden="true">12</div>
     <h2 data-t="supH">Academic supervision</h2>
     <div class="sup">
-      <div><h3 data-t="supProf">Supervised by</h3><ul><li>Prof. Meawad Mohammed ElKholy</li><li>Prof. Dr. Wael Seddik Abdel Latif</li><li>Dr. Nesma Abdelmawla</li></ul></div>
+      <div><h3 data-t="supProf">Professor</h3><ul><li>Prof. Meawad Mohammed ElKholy</li></ul></div>
+      <div><h3 data-t="supDr">Doctors</h3><ul><li>Dr. Khaled Fouad</li><li>Dr. Nesma Abdelmawla</li><li>Dr. Magda Ibrahim</li></ul></div>
+      <div><h3 data-t="supEng">Engineer</h3><ul><li>Eng. Manar Ashraf</li></ul></div>
     </div>
   </div>
 </section>
 
 <section id="future" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">12</div>
+    <div class="kick" aria-hidden="true">13</div>
     <h2 data-t="futH">What we want to add next</h2>
     <p class="lede" data-t="futLede">Our plans for the next version of Amphiclean.</p>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fuRover" viewBox="0 0 240 120">
@@ -1181,9 +1199,9 @@ html.pres .pcred{display:none}
 
 <section id="team" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">13</div>
+    <div class="kick" aria-hidden="true">14</div>
     <div class="team">
-      <div><h2 data-t="teamH">Built with care by</h2><p class="small" style="margin-top:18px" data-t="teamLede">Projects Exhibition 2026 - 2027 · Faculty of Computer Science & Engineering, New Mansoura University.</p></div>
+      <div><h2 data-t="teamH">Built with care by</h2><p class="small" style="margin-top:18px" data-t="teamLede">Logic Design. Projects Exhibition 2026 - 2027, Faculty of Computer Science & Engineering, New Mansoura University.</p></div>
       <ul class="mems" id="mems"></ul>
     </div>
   </div>
@@ -1191,7 +1209,7 @@ html.pres .pcred{display:none}
 
 <section id="thanks" class="sec stop">
   <div class="wrap">
-    <div class="kick" aria-hidden="true">14</div>
+    <div class="kick" aria-hidden="true">15</div>
     <div class="end">
       <div><p class="thanks" data-t="thanks">Thank you</p><p class="lede" style="margin-top:14px" data-t="questions">Questions?</p></div>
       <div class="qrs"><p class="qrh" data-t="fbAsk">Give us your review</p><div class="qrcard fbq" id="fbq" hidden><div class="qrslot2" id="fbqs"></div><span data-t="fbScan">Scan to rate our project</span></div></div>
@@ -1200,7 +1218,7 @@ html.pres .pcred{display:none}
   </div>
 </section>
 </main>
-<footer><div class="fwrap"><p data-t="foot">Amphiclean R4.4. Abdelrahman Ibrahim, Saifeldin Sameh (team leader), Abdelrahman Adel, Mahmoud Maher. Projects Exhibition 2026 - 2027, Faculty of Computer Science & Engineering, New Mansoura University.</p><p class="made" data-t="made">Website designed and built by Abdelrahman Ibrahim</p><p class="covers"><a class="cue" href="framework/" data-t="lnkFw">Project cover</a> · <a class="cue" href="cover/" data-t="lnk3d">3D cover and build</a> · <a class="cue" href="privacy.html" data-t="privacy">Privacy</a></p></div></footer>
+<footer><div class="fwrap"><p data-t="foot">Amphiclean R4.4. Saifeldin Sameh (team leader), Abdelrahman Ibrahim, Abdelrahman Adel, Mahmoud Maher. Logic Design. Projects Exhibition 2026 - 2027, Faculty of Computer Science & Engineering, New Mansoura University.</p><p class="made" data-t="made">Website designed and built by Abdelrahman Ibrahim</p><p class="covers"><a class="cue" href="framework/" data-t="lnkFw">Project cover</a> · <a class="cue" href="cover/" data-t="lnk3d">3D cover and build</a> · <a class="cue" href="privacy.html" data-t="privacy">Privacy</a></p></div></footer>
 
 <div id="qrm" role="dialog" aria-modal="true" aria-label="QR code"><div class="qrcard"><div class="qrslot"></div><span data-t="scanKeep">Scan to keep this page on your phone</span><button class="tb" id="qrClose" type="button" data-t="close">Close</button></div></div>
 <div id="fbm" class="mdl" role="dialog" aria-modal="true" aria-labelledby="fbT" hidden><div class="mdlc"><div class="mdlh"><h2 id="fbT" data-t="fbT">Rate Amphiclean</h2><button class="tb" type="button" data-close data-t="fbClose">Close</button></div><p class="mdlp" data-t="fbP">Give stars to the project, the design and the website.</p><div class="fbprog" aria-hidden="true"><i id="fbbar"></i></div><div id="fbown" class="fbown" hidden><div id="fbq2"></div><label class="fbcm"><span data-t="fbComment">Anything you want to tell us? (optional)</span><textarea id="fbtxt" rows="3" maxlength="2000"></textarea></label><div class="fbsend"><p id="fbstate" class="fbstate" aria-live="polite"></p><div id="gsiBtn"></div><p class="fbpriv" data-t="fbPrivacy">We use your email only to know who sent the feedback.</p></div></div><div id="fbok" class="fbok" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg><h3 data-t="fbThanks">Thank you!</h3><p data-t="fbThanksP">Your stars were sent to the Amphiclean team.</p><button type="button" class="go" data-close data-t="fbDone">Done</button></div><iframe id="fbf" title="Feedback form" loading="lazy" hidden></iframe><a id="fbl" class="cue fbalt" target="_blank" rel="noopener" data-t="fbAlt">Prefer the Google Form?</a></div></div>
@@ -1226,7 +1244,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const vt=f=>{if(!document.startViewTransition||reduce){f();return}document.startViewTransition(f)};
 
 const T={en:{
-nWhy:'Why',nMoves:'Moving',nCollect:'Collecting',nInside:'Inside',nPrinted:'3D rover',r3H:'The whole rover in 3D',r3Lede:'Built from our real print files: 168 printed pieces and 16 bought parts, each one in its place. Drag to turn it, and tap a piece to see what it is.',r3Explore:'Explore',r3Build:'Build it',r3Explode:'Take apart',r3Reset:'Reset view',r3In:'Zoom in',r3Out:'Zoom out',r3Load:'Loading the 3D rover',r3Hint:'Tap any piece on the rover, or pick a group.',r3Plate:'Plate',r3Batch:'Batch',r3Bought:'Bought, not printed',r3ShowGroup:'Show its group',r3Close:'Close',r3Prev:'Back',r3Next:'Next',r3Again:'Start again',r3Steps:'How it goes together',r3Groups:'Groups, in build order',r3Left:'left',r3Right:'right',r3Alt:'Interactive 3D model of the assembled rover. Drag to turn it.',r3Step:(i,n)=>`Step ${i} of ${n}`,r3Count:(a,b)=>`${a} printed`+(b?` + ${b} bought`:''),r3Mode:'View',fbBtn:'Rate us',privacy:'Privacy',lnkFw:'Project cover',lnk3d:'3D cover and build',fbOverall:'Overall',fbSections:'Every section',fbProject:'The project',fbDesign:'The design',fbWebsite:'The website',fbComment:'Anything you want to tell us? (optional)',fbNeed:n=>`Rate ${n} more to send`,fbReady:'All rated. Sign in with Google to send.',fbPrivacy:'We use your email only to know who sent the feedback.',fbSending:'Sending your stars…',fbThanks:'Thank you!',fbThanksP:'Your stars were sent to the Amphiclean team.',fbErr:'Could not send. Check your connection and try again.',fbAlt:'Prefer the Google Form?',fbStar:n=>`${n} of 5 stars`,fbAgain:'Send another',fbDone:'Done',fbCount:(a,b)=>`${a} of ${b} rated`,fbT:'Rate Amphiclean',fbP:'Give stars to the project, the design and the website. Sign in with Google to send.',fbOpen:'Open the form in a new tab',fbClose:'Close',fbAsk:'Give us your review',fbScan:'Scan to rate our project',ownBtn:'Owner',ownT:'Owner panel',ownVis:'Visitors: how many opened the website',ownAns:'Feedback answers, stars and emails',ownNote:'Both pages ask you to sign in, so only you can see the data.',r3Focus:'Zoom to it',r3HowMouse:'Drag to turn. Click inside, then scroll to zoom. Double-click a piece to fly to it.',r3HowTouch:'Use two fingers to turn and zoom. One finger scrolls the page.',p3H:'Our printed parts in 3D',p3Lede:'These shapes come straight from the files we sent to the 3D printer: 168 printed parts in 29 print files. Drag a part to turn it.',p3Size:'Size',p3mm:'mm',p3Black:'Printed in black',p3Red:'Printed in red',p3NoGL:'This browser cannot show 3D. Try Chrome or Edge.',p3Note:'Real print files, one part at a time, the way each one was printed.',p3Alt:'3D view of a printed part. Drag to turn it.',p3_hull:'Hull tub, front and rear halves',p3_cage:'Float cage, front left',p3_cover:'Rear cabin cover',p3_hood:'Camera hood',p3_upper:'Upper arm link',p3_fore:'Forearm link',p3_scoop:'Curved scoop',p3_basket:'Collection basket',p3_nozzle:'Propeller nozzle and guard',p3_gear:'Spur gear',p3_tray:'Electronics tray',p3_jaw:'Gripper thumb jaw',nMeasure:'Measuring',nBuild:'Building',nParts:'Parts',nTeam:'Team',
+nWhy:'Idea',nMoves:'Moving',nCollect:'Collecting',nInside:'Inside',nPrinted:'3D rover',r3H:'The whole rover in 3D',r3Lede:'Built from our real print files: 168 printed pieces and 16 bought parts, each one in its place. Drag to turn it, and tap a piece to see what it is.',r3Explore:'Explore',r3Build:'Build it',r3Explode:'Take apart',r3Reset:'Reset view',r3In:'Zoom in',r3Out:'Zoom out',r3Load:'Loading the 3D rover',r3Hint:'Tap any piece on the rover, or pick a group.',r3Plate:'Plate',r3Batch:'Batch',r3Bought:'Bought, not printed',r3ShowGroup:'Show its group',r3Close:'Close',r3Prev:'Back',r3Next:'Next',r3Again:'Start again',r3Steps:'How it goes together',r3Groups:'Groups, in build order',r3Left:'left',r3Right:'right',r3Alt:'Interactive 3D model of the assembled rover. Drag to turn it.',r3Step:(i,n)=>`Step ${i} of ${n}`,r3Count:(a,b)=>`${a} printed`+(b?` + ${b} bought`:''),r3Mode:'View',fbBtn:'Rate us',privacy:'Privacy',fbOverall:'Overall',fbSections:'Every section',fbProject:'The project',fbDesign:'The design',fbWebsite:'The website',fbComment:'Anything you want to tell us? (optional)',fbNeed:n=>`Rate ${n} more to send`,fbReady:'All rated. Sign in with Google to send.',fbPrivacy:'We use your email only to know who sent the feedback.',fbSending:'Sending your stars…',fbThanks:'Thank you!',fbThanksP:'Your stars were sent to the Amphiclean team.',fbErr:'Could not send. Check your connection and try again.',fbAlt:'Prefer the Google Form?',fbStar:n=>`${n} of 5 stars`,fbAgain:'Send another',fbDone:'Done',fbCount:(a,b)=>`${a} of ${b} rated`,fbT:'Rate Amphiclean',fbP:'Give stars to the project, the design and the website. Sign in with Google to send.',fbOpen:'Open the form in a new tab',fbClose:'Close',fbAsk:'Give us your review',fbScan:'Scan to rate our project',ownBtn:'Owner',ownT:'Owner panel',ownVis:'Visitors: how many opened the website',ownAns:'Feedback answers, stars and emails',ownNote:'Both pages ask you to sign in, so only you can see the data.',r3Focus:'Zoom to it',r3HowMouse:'Drag to turn. Click inside, then scroll to zoom. Double-click a piece to fly to it.',r3HowTouch:'Use two fingers to turn and zoom. One finger scrolls the page.',p3H:'Our printed parts in 3D',p3Lede:'These shapes come straight from the files we sent to the 3D printer: 168 printed parts in 29 print files. Drag a part to turn it.',p3Size:'Size',p3mm:'mm',p3Black:'Printed in black',p3Red:'Printed in red',p3NoGL:'This browser cannot show 3D. Try Chrome or Edge.',p3Note:'Real print files, one part at a time, the way each one was printed.',p3Alt:'3D view of a printed part. Drag to turn it.',p3_hull:'Hull tub, front and rear halves',p3_cage:'Float cage, front left',p3_cover:'Rear cabin cover',p3_hood:'Camera hood',p3_upper:'Upper arm link',p3_fore:'Forearm link',p3_scoop:'Curved scoop',p3_basket:'Collection basket',p3_nozzle:'Propeller nozzle and guard',p3_gear:'Spur gear',p3_tray:'Electronics tray',p3_jaw:'Gripper thumb jaw',nMeasure:'Measuring',nBuild:'Building',nParts:'Components',nTeam:'Team',
 sound:'Sound',present:'Present',exit:'Exit',close:'Close',remote:'Remote',prev:'Back',next:'Next',
 altFinal:'Amphiclean R4.4 final render: black rover with red trim, white side floats in black cages, an arm with a scoop at the front and a mesh basket on top',
 altCut:'Cutaway render of Amphiclean R4.4 showing the gears, motors, electronics trays, battery, screen, camera, sensors, float cage and propellers',
@@ -1238,17 +1256,17 @@ f1:'Drives on land',f2:'Floats and drives in water',f3:'Scoops and stores litter
 movesH:'Wheels on land, propellers in water',landH:'On land',land:['Battery','Two JGA25-370 motors','Printed spur-gear gearboxes, rear-wheel drive','Four 85 mm wheels'],waterH:'In water',upH:'Stays up',upT:'The hull and two side floats in printed cages.',mvH:'Moves',mvT:'Two RS-385 marine motors turn 44 mm propellers inside printed propeller guards.',
 collectH:'Four arm modes',modesNote:'Diagram, for illustration. Mode wording from our team deck.',sideV:'Side view',frontV:'Front view',playM:'Play all four',diagAlt:'Side view diagram of the rover. The arm moves to the selected mode.',
 insideH:'What is inside',render:'Render, for illustration.',
-measH:'What we measure',measLede:"We measure the battery's voltage (V) and current (I), then calculate power, P = V × I.",sV:'Voltage: 0–25 V voltage sensor',sI:'Current: ACS712, up to 30 A',volt:'Voltage (V)',curr:'Current (I)',powerLbl:'Power (P = V × I)',tag:'Interactive example',real:'The readings come from the 0–25 V voltage sensor and the ACS712 current sensor on board.',alsoH:'Also on board, from our parts list',
+measH:'What we measure',measLede:"We read the battery's voltage (V) and current (I), then calculate power, P = V × I.",sV:'Voltage: 0–25 V voltage sensor',sI:'Current: ACS712, up to 30 A',volt:'Voltage (V)',curr:'Current (I)',powerLbl:'Power (P = V × I)',tag:'Interactive example',real:'The readings come from the 0–25 V voltage sensor and the ACS712 current sensor on board.',alsoH:'Also on board, from our parts list',
 also:[['Weight of litter','Load cell + HX711'],['Temperature','NTC 10k probe'],['Water leaks','Two leak sensors'],['Distance','JSN-SR04T and HC-SR04']],
 buildH:'29 printed files, about 101 hours',buildNote:'Times are slicer estimates. Real printing can take about 10% longer.',totFiles:'print files',totH:'≈ 101 h',totHt:'of printing',totKg:'≈ 2.2 kg',totKgt:'of PLA+',seeAll:'See all 29 files',thG:'Group',thT:'Time',thW:'Weight',
 groups:['Hull and decks','Drive','Floats','Arm and basket','Cabin and electronics','Red trim'],h:'h',min:'min',
-partsH:'Every part on board',searchL:'Search parts',search:'Search parts, e.g. servo',all:'All',cats:['Electronics','Sensors','Motion','Mechanical and power'],set:'Set',none:'No part matches',
+partsH:'Project components',searchL:'Search parts',search:'Search parts, e.g. servo',all:'All',cats:['Electronics','Sensors','Motion','Mechanical and power'],set:'Set',none:'No part matches',
 psum:(n,c)=>`${n} kinds of part and ${c} counted pieces, plus the sets.`,safeN:'Power supply, compatible charger, protection and wiring',safeC:'A qualified adult or technician must select and review the power supply, charger, protection and wiring.',
-nSuper:'Supervision',nFuture:'Next steps',nThanks:'Thank you',futH:'What we want to add next',futLede:'Our plans for the next version of Amphiclean.',futG1:'Body and cooling',futG2:'Power and safety',futG3:'Software and AI',fu1T:'Cooling air system',fu1D:'Fans pull fresh air in. When it gets hot inside, the warm air goes out through a tunnel.',fu2T:'Wave-adaptive system',fu2D:'Helps the boat adapt to sea waves and stay steady.',fu3T:'Sea-water motor cooling',fu3D:'A shape under the hull that lets sea water cool the motors.',fu4T:'Power from sun and waves',fu4D:'Making electricity from sunlight and from sea waves.',fu5T:'Emergency capsule',fu5D:'If the boat sinks, a capsule at the very back pops up to the surface by itself. It holds a black box that records every move from the start of the trip, and a GPS so we can find it.',fu6T:'AI pilot and vision',fu6D:'AI that drives the boat, runs everything on board and recognises the objects around it.',supH:'Academic supervision',supProf:'Supervised by',supTA:'Teaching Assistant Prof.',supEng:'Engineers',teamH:'Built with care by',teamLede:'Projects Exhibition 2026 - 2027 · Faculty of Computer Science & Engineering, New Mansoura University.',thanks:'Thank you',questions:'Questions?',scanKeep:'Scan to keep this page on your phone',
-foot:'Amphiclean R4.4. Abdelrahman Ibrahim, Saifeldin Sameh (team leader), Abdelrahman Adel, Mahmoud Maher. Projects Exhibition 2026 - 2027, Faculty of Computer Science & Engineering, New Mansoura University.',
+nFuture:'Next steps',nSuper:'Supervision',lnkFw:'Project cover',lnk3d:'3D cover and build',supH:'Academic supervision',supProf:'Professor',supDr:'Doctors',supEng:'Engineer',nScope:'Scope',ideaH:'Project idea',scH:'Project scope',scLede:'What Amphiclean does, what we made, and what we left for later.',scG1:'What it does',scG2:'What we made',scG3:'Not in this version',sa1T:'Moves on land and water',sa1D:'Wheels on land, propellers and floats in water.',sa2T:'Picks up litter',sa2D:'The arm lifts the litter and drops it into a basket.',sa3T:'Reads its sensors',sa3D:'It checks distance, position and its own battery.',sb1T:'The 3D model',sb1D:'The body and its 3D-printed parts.',sb2T:'The circuit',sb2D:'Sensors, controllers, drivers and motors.',sb3T:'The website',sb3D:'It explains the project and shows the rover in 3D.',sc1T:'AI pilot and vision',sc1D:'The rover does not drive itself with AI yet.',sc2T:'Power from sun and waves',sc2D:'It runs on its battery only.',sc3T:'Emergency capsule',sc3D:'Planned, with the other ideas in Next steps.',nThanks:'Thank you',futH:'What we want to add next',futLede:'Our plans for the next version of Amphiclean.',futG1:'Body and cooling',futG2:'Power and safety',futG3:'Software and AI',fu1T:'Cooling air system',fu1D:'Fans pull fresh air in. When it gets hot inside, the warm air goes out through a tunnel.',fu2T:'Wave-adaptive system',fu2D:'Helps the boat adapt to sea waves and stay steady.',fu3T:'Sea-water motor cooling',fu3D:'A shape under the hull that lets sea water cool the motors.',fu4T:'Power from sun and waves',fu4D:'Making electricity from sunlight and from sea waves.',fu5T:'Emergency capsule',fu5D:'If the boat sinks, a capsule at the very back pops up to the surface by itself. It holds a black box that records every move from the start of the trip, and a GPS so we can find it.',fu6T:'AI pilot and vision',fu6D:'AI that drives the boat, runs everything on board and recognises the objects around it.',teamH:'Built with care by',teamLede:'Logic Design. Projects Exhibition 2026 - 2027, Faculty of Computer Science & Engineering, New Mansoura University.',thanks:'Thank you',questions:'Questions?',scanKeep:'Scan to keep this page on your phone',
+foot:'Amphiclean R4.4. Saifeldin Sameh (team leader), Abdelrahman Ibrahim, Abdelrahman Adel, Mahmoud Maher. Logic Design. Projects Exhibition 2026 - 2027, Faculty of Computer Science & Engineering, New Mansoura University.',
 remLinked:n=>`Linked: ${n} screens open. The buttons move every screen you control.`,remLocal:'Controls this screen.'},
 ar:{
-nWhy:'لماذا',nMoves:'الحركة',nCollect:'الجمع',nInside:'من الداخل',nPrinted:'العربية ثلاثية الأبعاد',r3H:'العربية كاملة بالأبعاد الثلاثية',r3Lede:'مبنية من ملفات الطباعة الحقيقية: 168 قطعة مطبوعة و16 قطعة مشتراة، كل قطعة في مكانها. اسحب لتدويرها، واضغط على أي قطعة لتعرف ما هي.',r3Explore:'استكشف',r3Build:'ركّبها',r3Explode:'فكّ القطع',r3Reset:'إعادة العرض',r3In:'تكبير',r3Out:'تصغير',r3Load:'جارٍ تحميل العربية',r3Hint:'اضغط على أي قطعة في العربية، أو اختر مجموعة.',r3Plate:'لوح',r3Batch:'الدفعة',r3Bought:'مشتراة، غير مطبوعة',r3ShowGroup:'اعرض مجموعتها',r3Close:'إغلاق',r3Prev:'السابق',r3Next:'التالي',r3Again:'من البداية',r3Steps:'طريقة التركيب',r3Groups:'المجموعات بترتيب التركيب',r3Left:'اليسار',r3Right:'اليمين',r3Alt:'نموذج تفاعلي ثلاثي الأبعاد للعربية مركّبة. اسحب لتدويرها.',r3Step:(i,n)=>`الخطوة ${i} من ${n}`,r3Count:(a,b)=>`${a} مطبوعة`+(b?` + ${b} مشتراة`:''),r3Fix:'التثبيت',r3Mode:'العرض',fbBtn:'قيّمنا',privacy:'الخصوصية',lnkFw:'غلاف المشروع',lnk3d:'الغلاف ثلاثي الأبعاد وطريقة البناء',fbOverall:'بشكل عام',fbSections:'كل قسم',fbProject:'المشروع',fbDesign:'التصميم',fbWebsite:'الموقع',fbComment:'هل تريد أن تقول لنا شيئًا؟ (اختياري)',fbNeed:n=>`قيّم ${n} أخرى للإرسال`,fbReady:'اكتمل التقييم. سجّل الدخول بحساب Google للإرسال.',fbPrivacy:'نستخدم بريدك فقط لنعرف من أرسل التقييم.',fbSending:'جارٍ إرسال تقييمك…',fbThanks:'شكرًا لك!',fbThanksP:'وصلت نجومك إلى فريق Amphiclean.',fbErr:'تعذّر الإرسال. تحقّق من الاتصال وحاول مرة أخرى.',fbAlt:'تفضّل نموذج Google؟',fbStar:n=>`${n} من 5 نجوم`,fbAgain:'أرسل تقييمًا آخر',fbDone:'تم',fbCount:(a,b)=>`${a} من ${b}`,fbT:'قيّم مشروع Amphiclean',fbP:'أعطِ نجومًا للمشروع والتصميم والموقع. سجّل الدخول بحساب Google للإرسال.',fbOpen:'افتح النموذج في نافذة جديدة',fbClose:'إغلاق',fbAsk:'شاركونا تقييمكم',fbScan:'امسح لتقييم مشروعنا',ownBtn:'المالك',ownT:'لوحة المالك',ownVis:'الزوار: كم شخصًا فتح الموقع',ownAns:'التقييمات والنجوم والبريد الإلكتروني',ownNote:'الصفحتان تطلبان تسجيل الدخول، لذلك أنت فقط من يرى البيانات.',r3Focus:'قرّب عليها',r3HowMouse:'اسحب للتدوير. اضغط داخل العرض ثم مرّر للتكبير. اضغط مرتين على قطعة للانتقال إليها.',r3HowTouch:'استخدم إصبعين للتدوير والتكبير. إصبع واحد يحرّك الصفحة.',p3H:'قطعنا المطبوعة بالأبعاد الثلاثية',p3Lede:'هذه الأشكال مأخوذة مباشرة من الملفات التي أرسلناها إلى الطابعة ثلاثية الأبعاد: 168 قطعة مطبوعة في 29 ملف طباعة. اسحب القطعة لتدويرها.',p3Size:'المقاس',p3mm:'مم',p3Black:'مطبوعة بالأسود',p3Red:'مطبوعة بالأحمر',p3NoGL:'هذا المتصفح لا يعرض الأبعاد الثلاثية. جرّب كروم أو إيدج.',p3Note:'ملفات طباعة حقيقية، قطعة واحدة في كل مرة كما طُبعت.',p3Alt:'عرض ثلاثي الأبعاد لقطعة مطبوعة. اسحب لتدويرها.',p3_hull:'حوض الهيكل، النصفان الأمامي والخلفي',p3_cage:'قفص العوامة الأمامي الأيسر',p3_cover:'غطاء الكابينة الخلفية',p3_hood:'غطاء الكاميرا',p3_upper:'وصلة الذراع العلوية',p3_fore:'وصلة الساعد',p3_scoop:'الجاروف المنحني',p3_basket:'سلة التجميع',p3_nozzle:'فوهة المروحة وواقيها',p3_gear:'ترس عدل',p3_tray:'صينية الإلكترونيات',p3_jaw:'فك الإبهام في الماسك',nMeasure:'القياس',nBuild:'التصنيع',nParts:'القطع',nTeam:'الفريق',
+nWhy:'الفكرة',nMoves:'الحركة',nCollect:'الجمع',nInside:'من الداخل',nPrinted:'العربية ثلاثية الأبعاد',r3H:'العربية كاملة بالأبعاد الثلاثية',r3Lede:'مبنية من ملفات الطباعة الحقيقية: 168 قطعة مطبوعة و16 قطعة مشتراة، كل قطعة في مكانها. اسحب لتدويرها، واضغط على أي قطعة لتعرف ما هي.',r3Explore:'استكشف',r3Build:'ركّبها',r3Explode:'فكّ القطع',r3Reset:'إعادة العرض',r3In:'تكبير',r3Out:'تصغير',r3Load:'جارٍ تحميل العربية',r3Hint:'اضغط على أي قطعة في العربية، أو اختر مجموعة.',r3Plate:'لوح',r3Batch:'الدفعة',r3Bought:'مشتراة، غير مطبوعة',r3ShowGroup:'اعرض مجموعتها',r3Close:'إغلاق',r3Prev:'السابق',r3Next:'التالي',r3Again:'من البداية',r3Steps:'طريقة التركيب',r3Groups:'المجموعات بترتيب التركيب',r3Left:'اليسار',r3Right:'اليمين',r3Alt:'نموذج تفاعلي ثلاثي الأبعاد للعربية مركّبة. اسحب لتدويرها.',r3Step:(i,n)=>`الخطوة ${i} من ${n}`,r3Count:(a,b)=>`${a} مطبوعة`+(b?` + ${b} مشتراة`:''),r3Fix:'التثبيت',r3Mode:'العرض',fbBtn:'قيّمنا',privacy:'الخصوصية',fbOverall:'بشكل عام',fbSections:'كل قسم',fbProject:'المشروع',fbDesign:'التصميم',fbWebsite:'الموقع',fbComment:'هل تريد أن تقول لنا شيئًا؟ (اختياري)',fbNeed:n=>`قيّم ${n} أخرى للإرسال`,fbReady:'اكتمل التقييم. سجّل الدخول بحساب Google للإرسال.',fbPrivacy:'نستخدم بريدك فقط لنعرف من أرسل التقييم.',fbSending:'جارٍ إرسال تقييمك…',fbThanks:'شكرًا لك!',fbThanksP:'وصلت نجومك إلى فريق Amphiclean.',fbErr:'تعذّر الإرسال. تحقّق من الاتصال وحاول مرة أخرى.',fbAlt:'تفضّل نموذج Google؟',fbStar:n=>`${n} من 5 نجوم`,fbAgain:'أرسل تقييمًا آخر',fbDone:'تم',fbCount:(a,b)=>`${a} من ${b}`,fbT:'قيّم مشروع Amphiclean',fbP:'أعطِ نجومًا للمشروع والتصميم والموقع. سجّل الدخول بحساب Google للإرسال.',fbOpen:'افتح النموذج في نافذة جديدة',fbClose:'إغلاق',fbAsk:'شاركونا تقييمكم',fbScan:'امسح لتقييم مشروعنا',ownBtn:'المالك',ownT:'لوحة المالك',ownVis:'الزوار: كم شخصًا فتح الموقع',ownAns:'التقييمات والنجوم والبريد الإلكتروني',ownNote:'الصفحتان تطلبان تسجيل الدخول، لذلك أنت فقط من يرى البيانات.',r3Focus:'قرّب عليها',r3HowMouse:'اسحب للتدوير. اضغط داخل العرض ثم مرّر للتكبير. اضغط مرتين على قطعة للانتقال إليها.',r3HowTouch:'استخدم إصبعين للتدوير والتكبير. إصبع واحد يحرّك الصفحة.',p3H:'قطعنا المطبوعة بالأبعاد الثلاثية',p3Lede:'هذه الأشكال مأخوذة مباشرة من الملفات التي أرسلناها إلى الطابعة ثلاثية الأبعاد: 168 قطعة مطبوعة في 29 ملف طباعة. اسحب القطعة لتدويرها.',p3Size:'المقاس',p3mm:'مم',p3Black:'مطبوعة بالأسود',p3Red:'مطبوعة بالأحمر',p3NoGL:'هذا المتصفح لا يعرض الأبعاد الثلاثية. جرّب كروم أو إيدج.',p3Note:'ملفات طباعة حقيقية، قطعة واحدة في كل مرة كما طُبعت.',p3Alt:'عرض ثلاثي الأبعاد لقطعة مطبوعة. اسحب لتدويرها.',p3_hull:'حوض الهيكل، النصفان الأمامي والخلفي',p3_cage:'قفص العوامة الأمامي الأيسر',p3_cover:'غطاء الكابينة الخلفية',p3_hood:'غطاء الكاميرا',p3_upper:'وصلة الذراع العلوية',p3_fore:'وصلة الساعد',p3_scoop:'الجاروف المنحني',p3_basket:'سلة التجميع',p3_nozzle:'فوهة المروحة وواقيها',p3_gear:'ترس عدل',p3_tray:'صينية الإلكترونيات',p3_jaw:'فك الإبهام في الماسك',nMeasure:'القياس',nBuild:'التصنيع',nParts:'المكونات',nTeam:'الفريق',
 sound:'الصوت',present:'عرض',exit:'خروج',close:'إغلاق',remote:'الريموت',prev:'السابق',next:'التالي',
 altFinal:'تصميم Amphiclean R4.4 النهائي: روبوت أسود بحواف حمراء، وعوّامتان بيضاوان داخل أقفاص سوداء، وذراع بمجرفة في الأمام، وسلة شبكية في الأعلى',
 altCut:'مقطع داخلي لروبوت Amphiclean R4.4 يُظهر التروس والمحركات وصواني الإلكترونيات والبطارية والشاشة والكاميرا والحساسات وقفص العوّامة والمراوح',
@@ -1264,10 +1282,10 @@ measH:'ماذا نقيس',measLede:'نقيس جهد البطارية (V) وتي�
 also:[['وزن المخلفات','Load cell + HX711'],['درجة الحرارة','NTC 10k'],['تسرّب الماء','حساسا تسرّب'],['المسافة','JSN-SR04T و HC-SR04']],
 buildH:'29 ملف طباعة، حوالي 101 ساعة',buildNote:'الأوقات تقديرات برنامج التقطيع (السلايسر). الطباعة الفعلية قد تطول بحوالي 10%.',totFiles:'ملف طباعة',totH:'≈ 101 ساعة',totHt:'من الطباعة',totKg:'≈ 2.2 كجم',totKgt:'من خيط PLA+',seeAll:'اعرض الملفات الـ29',thG:'المجموعة',thT:'الوقت',thW:'الوزن',
 groups:['الهيكل والأسطح','نظام الحركة','العوّامات','الذراع والسلة','الكابينة والإلكترونيات','الحواف الحمراء'],h:'س',min:'د',
-partsH:'كل قطعة على الروبوت',searchL:'ابحث في القطع',search:'ابحث عن قطعة، مثل servo',all:'الكل',cats:['الإلكترونيات','الحساسات','الحركة','الميكانيكا والطاقة'],set:'مجموعة',none:'لا توجد قطعة مطابقة لـ',
+partsH:'مكونات المشروع',searchL:'ابحث في القطع',search:'ابحث عن قطعة، مثل servo',all:'الكل',cats:['الإلكترونيات','الحساسات','الحركة','الميكانيكا والطاقة'],set:'مجموعة',none:'لا توجد قطعة مطابقة لـ',
 psum:(n,c)=>`${n} نوعًا من القطع و${c} قطعة معدودة، بالإضافة إلى المجموعات.`,safeN:'مصدر الطاقة والشاحن المتوافق والحماية والتوصيلات',safeC:'يجب أن يختارها ويراجعها شخص بالغ مؤهل أو فني.',
-nSuper:'الإشراف',nFuture:'الخطوات القادمة',nThanks:'شكرًا',futH:'ما نريد إضافته لاحقًا',futLede:'أفكارنا للنسخة القادمة من Amphiclean.',futG1:'البدن والتبريد',futG2:'الطاقة والأمان',futG3:'البرمجيات والذكاء الاصطناعي',fu1T:'نظام تهوية',fu1D:'مراوح تسحب الهواء إلى الداخل، وعندما ترتفع الحرارة يخرج الهواء الساخن عبر نفق.',fu2T:'نظام التكيّف مع الأمواج',fu2D:'يساعد القارب على التكيّف مع أمواج البحر والبقاء ثابتًا.',fu3T:'تبريد المحركات بمياه البحر',fu3D:'تصميم أسفل البدن يسمح لمياه البحر بتبريد المحركات.',fu4T:'طاقة من الشمس والأمواج',fu4D:'توليد الكهرباء من ضوء الشمس ومن أمواج البحر.',fu5T:'كبسولة الطوارئ',fu5D:'إذا غرق القارب، تطفو كبسولة في آخره تلقائيًا إلى سطح الماء. بداخلها صندوق أسود يسجّل كل حركة منذ بداية الرحلة، وجهاز GPS لنعثر عليها.',fu6T:'ذكاء اصطناعي للقيادة والرؤية',fu6D:'ذكاء اصطناعي يقود القارب ويتحكم في كل شيء على متنه، ويتعرّف على الأشياء من حوله.',supH:'الإشراف الأكاديمي',supProf:'تحت إشراف',supTA:'Teaching Assistant Prof.',supEng:'المهندسون',teamH:'صُنع بعناية على يد',teamLede:'معرض المشروعات 2026 - 2027 · كلية علوم وهندسة الحاسب، جامعة المنصورة الجديدة.',thanks:'شكرًا لكم',questions:'أسئلة؟',scanKeep:'امسح الكود لتحتفظ بالصفحة على هاتفك',
-foot:'Amphiclean R4.4. عبد الرحمن إبراهيم، سيف الدين سامح (قائد الفريق)، عبد الرحمن عادل، محمود ماهر. معرض المشروعات 2026 - 2027، كلية علوم وهندسة الحاسب، جامعة المنصورة الجديدة.',
+nFuture:'الخطوات القادمة',nSuper:'الإشراف',lnkFw:'غلاف المشروع',lnk3d:'الغلاف ثلاثي الأبعاد وطريقة البناء',supH:'الإشراف الأكاديمي',supProf:'الأساتذة',supDr:'الدكاترة',supEng:'المهندسون',nScope:'النطاق',ideaH:'فكرة المشروع',scH:'نطاق المشروع',scLede:'ما يفعله Amphiclean، وما صنعناه، وما تركناه لوقت لاحق.',scG1:'ماذا يفعل',scG2:'ماذا صنعنا',scG3:'ليس في هذه النسخة',sa1T:'يتحرك على اليابسة وفي الماء',sa1D:'عجلات على اليابسة، ومراوح دفع وعوامات في الماء.',sa2T:'يجمع المخلفات',sa2D:'ترفع الذراع المخلفات وتضعها في سلة.',sa3T:'يقرأ حساساته',sa3D:'يتابع المسافة والموقع وبطاريته.',sb1T:'النموذج ثلاثي الأبعاد',sb1D:'البدن وقطعه المطبوعة بالطباعة ثلاثية الأبعاد.',sb2T:'الدائرة',sb2D:'حساسات ومتحكمات ودوائر تشغيل ومحركات.',sb3T:'الموقع',sb3D:'يشرح المشروع ويعرض الروبوت بشكل ثلاثي الأبعاد.',sc1T:'القيادة والرؤية بالذكاء الاصطناعي',sc1D:'الروبوت لا يقود نفسه بالذكاء الاصطناعي بعد.',sc2T:'طاقة من الشمس والأمواج',sc2D:'يعمل ببطاريته فقط.',sc3T:'كبسولة الطوارئ',sc3D:'مخطط لها مع بقية الأفكار في الخطوات القادمة.',nThanks:'شكرًا',futH:'ما نريد إضافته لاحقًا',futLede:'أفكارنا للنسخة القادمة من Amphiclean.',futG1:'البدن والتبريد',futG2:'الطاقة والأمان',futG3:'البرمجيات والذكاء الاصطناعي',fu1T:'نظام تهوية',fu1D:'مراوح تسحب الهواء إلى الداخل، وعندما ترتفع الحرارة يخرج الهواء الساخن عبر نفق.',fu2T:'نظام التكيّف مع الأمواج',fu2D:'يساعد القارب على التكيّف مع أمواج البحر والبقاء ثابتًا.',fu3T:'تبريد المحركات بمياه البحر',fu3D:'تصميم أسفل البدن يسمح لمياه البحر بتبريد المحركات.',fu4T:'طاقة من الشمس والأمواج',fu4D:'توليد الكهرباء من ضوء الشمس ومن أمواج البحر.',fu5T:'كبسولة الطوارئ',fu5D:'إذا غرق القارب، تطفو كبسولة في آخره تلقائيًا إلى سطح الماء. بداخلها صندوق أسود يسجّل كل حركة منذ بداية الرحلة، وجهاز GPS لنعثر عليها.',fu6T:'ذكاء اصطناعي للقيادة والرؤية',fu6D:'ذكاء اصطناعي يقود القارب ويتحكم في كل شيء على متنه، ويتعرّف على الأشياء من حوله.',teamH:'صُنع بعناية على يد',teamLede:'Logic Design. معرض المشروعات 2026 - 2027، كلية علوم وهندسة الحاسب، جامعة المنصورة الجديدة.',thanks:'شكرًا لكم',questions:'أسئلة؟',scanKeep:'امسح الكود لتحتفظ بالصفحة على هاتفك',
+foot:'Amphiclean R4.4. سيف الدين سامح (قائد الفريق)، عبد الرحمن إبراهيم، عبد الرحمن عادل، محمود ماهر. Logic Design. معرض المشروعات 2026 - 2027، كلية علوم وهندسة الحاسب، جامعة المنصورة الجديدة.',
 remLinked:n=>`متصل: ${n} شاشات مفتوحة. الأزرار تحرك كل شاشة تتحكم فيها.`,remLocal:'يتحكم في هذه الشاشة.'}};
 Object.assign(T.en,{f1h:'Land',f1:'Drives on four wheels',f2h:'Water',f2:'Floats and drives with two propellers',f3h:'Litter',f3:'Scoops it into a mesh basket',f4h:'Stop',f4:'One red emergency-stop button',landW:'Land',waterW:'Water',scanHint:'Scroll to scan it. Tap a number to read about that part.',totHt:'hours of printing (estimate)',totKgt:'kg of PLA+ (estimate)'});
 Object.assign(T.ar,{f1h:'اليابسة',f1:'يسير على أربع عجلات',f2h:'الماء',f2:'يطفو ويتحرك بمروحتين',f3h:'المخلفات',f3:'يجرفها إلى سلة شبكية',f4h:'التوقف',f4:'زر طوارئ أحمر واحد',landW:'اليابسة',waterW:'الماء',scanHint:'مرّر لمسح الداخل. اضغط على رقم لتقرأ عن هذا الجزء.',totHt:'ساعة طباعة (تقدير)',totKgt:'كجم من خيط PLA+ (تقدير)'});
@@ -1306,8 +1324,8 @@ function tone(f,d=.1,type='sine',vol=.05){if(!snd)return;try{ac=ac||new (window.
 $('#sndBtn').onclick=()=>{snd=!snd;$('#sndBtn').setAttribute('aria-pressed',snd);if(snd){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}tone(1320)}};
 document.addEventListener('click',e=>{if(e.target.closest('button'))tone(880,.05,'square',.02)});
 
-Object.assign(T.en,{nTop:'Start',nStory:'How it works',stH:'How Amphiclean works',stSteps:[["It sees what is ahead","A camera behind a printed hood looks ahead, and ultrasonic sensors at the bow measure the distance to what is in front."],["It drives on land and floats on water","On land, two JGA25-370 motors turn the wheels through printed gears. In water, the side floats keep it up and two RS-385 motors spin the propellers."],["It picks litter up","The arm lowers its scoop to the ground, lifts the litter and drops it into the mesh basket. A servo tips the basket to empty it."],["It measures its own power","Inside, the battery feeds everything. A voltage sensor and an ACS712 current sensor read V and I, so we can work out P = V × I. A red button stops it all."]],stParts:'Parts in this step',stStep:(i,n)=>'Step '+i+' of '+n,roles:["Four wheels for driving on land.","Camera board with an OV2640 camera. It looks ahead from behind a printed hood.","Reads temperature (10 kΩ NTC probe).","Senses water where it should not be.","Small 5 V water pump.","Switches 5 V loads on and off, with two channels.","Steps the battery voltage down for the electronics.","Reads battery voltage, up to 25 V. We measure this.","Geared 12 V motor. Two of them drive the wheels on land.","Runs the motors: a dual H-bridge, up to 7 A.","Controls up to 16 servos from the controller.","Reads battery current, up to 30 A. We measure this.","Red button that stops the rover in an emergency.","Strong servos for the arm’s shoulder and elbow.","Two small servos.","Servos for the arm’s yaw and wrist, and for tipping the basket. Type to be confirmed.","Spins a propeller in water. There are two.","Pushes the rover through water, inside a printed guard.","Hold and seal the turning shafts.","Moves air to cool the electronics.","Turns the system on and off.","Carries water to the pump and keeps dirt out.","Camera window, foam for floating, seals, and the 3D-printed parts.","Main controller board, plus an ultrasonic distance sensor.","Finds the rover’s position.","Waterproof ultrasonic sensors that measure distance.","Weighs the litter that is collected.","Senses nearby objects with infrared light."],phEx:'Example photo of this type of part, not our unit.',phBy:'Photo',phSrc:'Wikimedia Commons',phNone:'No free photo of this part yet, so a drawing is shown.',phDraw:'Drawing, for illustration. We found no free photo of this exact part.',leader:'Team leader',role0:'3D Model Designer and Mechanical Designer',role1:'Web designer, web developer',role2:'App software developer, software designer',role3:'Electrical engineer',made:'Website designed and built by Abdelrahman Ibrahim',pickHint:'Point at a part, or tap it, to see it.',specCap:'What we measure',cktAlt:'Circuit: the battery feeds the motors through the current sensor (A); the voltage sensor (V) sits across the battery',cBat:'Battery',cLoad:'Motors',nPower:'Electrical',powH:'How the electrical parts work together',powLede:'Sensors send readings to the controllers. The controllers tell the drivers what to do, and the drivers run the motors. The battery powers it all.',powNote:'Parts grouped by their job, from our parts list. Simplified, for illustration: this is not a wiring diagram.',colPower:'Power',colSense:'Sensors',colCtrl:'Controllers',colDrv:'Drivers',colOut:'Motors and outputs',measTag:'We measure this',sysAlt:'Block diagram: power on top feeds sensors, controllers, drivers and motors; arrows go from sensors to controllers to drivers to motors',f1h:'Voltage',f1:'Battery voltage, read by a 0–25 V sensor',f2h:'Current',f2:'Battery current, read by an ACS712 (up to 30 A)',f3h:'Power',f3:'Worked out as P = V × I',spotHint:'Tap a number or a name to see that part.',dragHint:'Drag the red line to try values.',driveAlt:'Line drawing: the rover drives off the shore into the water, sinks to its floats and the propeller starts',stkAlt:'One bar for about 101 hours of printing, split by group'});
-Object.assign(T.ar,{nTop:'البداية',nStory:'كيف يعمل',stH:'كيف يعمل Amphiclean',stSteps:[["يرى ما أمامه","كاميرا خلف غطاء مطبوع تنظر إلى الأمام، وحساسات الموجات فوق الصوتية في المقدمة تقيس المسافة إلى ما أمام الروبوت."],["يسير على اليابسة ويطفو على الماء","على اليابسة، يدير محركان JGA25-370 العجلات عبر تروس مطبوعة. وفي الماء، تبقيه العوّامات طافيًا ويدير محركان RS-385 المراوح."],["يلتقط المخلفات","تنزل الذراع بمجرفتها إلى الأرض، وترفع المخلفات وتلقيها في السلة الشبكية. ويُميل محرك سيرفو السلة لتفريغها."],["يقيس طاقته بنفسه","في الداخل، تغذي البطارية كل شيء. حساس الجهد وحساس التيار ACS712 يقرآن V و I، فنحسب P = V × I. وزر أحمر يوقف كل شيء."]],stParts:'القطع في هذه الخطوة',stStep:(i,n)=>'الخطوة '+i+' من '+n,roles:["أربع عجلات للسير على اليابسة.","لوحة كاميرا OV2640 تنظر إلى الأمام من خلف غطاء مطبوع.","يقرأ درجة الحرارة (مجس NTC بقيمة 10 كيلو أوم).","يكشف وصول الماء إلى مكان لا يجب أن يصل إليه.","مضخة ماء صغيرة بجهد 5 فولت.","يشغّل ويطفئ أحمالًا بجهد 5 فولت، بقناتين.","يخفض جهد البطارية ليناسب الإلكترونيات.","يقرأ جهد البطارية حتى 25 فولت. هذا ما نقيسه.","محرك 12 فولت بعلبة تروس. اثنان منه يديران العجلات على اليابسة.","يشغّل المحركات: جسر H مزدوج حتى 7 أمبير.","يتحكم في حتى 16 محرك سيرفو من المتحكم.","يقرأ تيار البطارية حتى 30 أمبير. هذا ما نقيسه.","زر أحمر يوقف الروبوت في حالات الطوارئ.","محركات سيرفو قوية لكتف الذراع ومرفقها.","محركا سيرفو صغيران.","محركات سيرفو لدوران الذراع والمعصم ولإمالة السلة. النوع لم يُحدَّد بعد.","يدير مروحة في الماء. يوجد اثنان.","تدفع الروبوت في الماء، داخل واقٍ مطبوع.","تثبّت الأعمدة الدوّارة وتمنع تسرب الماء.","تحرّك الهواء لتبريد الإلكترونيات.","يشغّل النظام ويطفئه.","ينقل الماء إلى المضخة ويحجز الأوساخ.","نافذة الكاميرا، والفوم للطفو، والجوانات، والقطع المطبوعة ثلاثيًا.","لوحة المتحكم الرئيسية، ومعها حساس مسافة بالموجات فوق الصوتية.","يحدد موقع الروبوت.","حساسات موجات فوق صوتية مقاومة للماء تقيس المسافة.","يزن المخلفات التي يجمعها.","يكشف الأجسام القريبة بالأشعة تحت الحمراء."],phEx:'صورة مثال لهذا النوع من القطع، وليست قطعتنا.',phBy:'الصورة',phSrc:'ويكيميديا كومنز',phNone:'لا توجد صورة مجانية لهذه القطعة بعد، لذلك نعرض رسمًا.',phDraw:'رسم للتوضيح. لم نجد صورة مجانية لهذه القطعة بالتحديد.',leader:'قائد الفريق',role0:'مصمم النماذج ثلاثية الأبعاد ومصمم ميكانيكي',role1:'مصمم ومطوّر مواقع',role2:'مطوّر برمجيات التطبيقات ومصمم برمجيات',role3:'مهندس كهرباء',made:'تصميم وبرمجة الموقع: عبد الرحمن إبراهيم',pickHint:'أشر إلى قطعة أو اضغط عليها لتراها.',specCap:'ما نقيسه',cktAlt:'دائرة: البطارية تغذي المحركات عبر حساس التيار (A)، وحساس الجهد (V) موصول على طرفي البطارية',cBat:'البطارية',cLoad:'المحركات',nPower:'الكهرباء',powH:'كيف تعمل القطع الكهربائية معًا',powLede:'الحساسات ترسل قراءاتها إلى المتحكمات. والمتحكمات تخبر دوائر التشغيل بما تفعله، ودوائر التشغيل تدير المحركات. والبطارية تغذي كل ذلك.',powNote:'القطع مجمّعة حسب وظيفتها، من قائمة القطع. رسم مبسّط للتوضيح: ليس مخطط توصيل.',colPower:'الطاقة',colSense:'الحساسات',colCtrl:'المتحكمات',colDrv:'دوائر التشغيل',colOut:'المحركات والمخرجات',measTag:'هذا ما نقيسه',sysAlt:'مخطط: الطاقة في الأعلى تغذي الحساسات والمتحكمات ودوائر التشغيل والمحركات؛ والأسهم من الحساسات إلى المتحكمات إلى دوائر التشغيل إلى المحركات',f1h:'الجهد',f1:'جهد البطارية بحساس 0–25 V',f2h:'التيار',f2:'تيار البطارية بحساس ACS712 (حتى 30 A)',f3h:'القدرة',f3:'نحسبها من P = V × I',spotHint:'اضغط على رقم أو اسم لترى هذا الجزء.',dragHint:'اسحب الخط الأحمر لتجرّب قيمًا.',driveAlt:'رسم خطي: الروبوت ينزل من الشاطئ إلى الماء، ويطفو على عوّاماته وتبدأ المروحة بالدوران',stkAlt:'شريط واحد لحوالي 101 ساعة طباعة، مقسّم حسب المجموعة'});
+Object.assign(T.en,{nTop:'Start',nStory:'How it works',stH:'How Amphiclean works',stSteps:[["It sees what is ahead","A camera behind a printed hood looks ahead, and ultrasonic sensors at the bow measure the distance to what is in front."],["It drives on land and floats on water","On land, two JGA25-370 motors turn the wheels through printed gears. In water, the side floats keep it up and two RS-385 motors spin the propellers."],["It picks litter up","The arm lowers its scoop to the ground, lifts the litter and drops it into the mesh basket. A servo tips the basket to empty it."],["It measures its own power","Inside, the battery feeds everything. A voltage sensor and an ACS712 current sensor read V and I, so we can work out P = V × I. A red button stops it all."]],stParts:'Parts in this step',stStep:(i,n)=>'Step '+i+' of '+n,roles:["Four wheels for driving on land.","Camera board with an OV2640 camera. It looks ahead from behind a printed hood.","Reads temperature (10 kΩ NTC probe).","Senses water where it should not be.","Small 5 V water pump.","Switches 5 V loads on and off, with two channels.","Steps the battery voltage down for the electronics.","Reads battery voltage, up to 25 V. We measure this.","Geared 12 V motor. Two of them drive the wheels on land.","Runs the motors: a dual H-bridge, up to 7 A.","Controls up to 16 servos from the controller.","Reads battery current, up to 30 A. We measure this.","Red button that stops the rover in an emergency.","Strong servos for the arm’s shoulder and elbow.","Two small servos.","Servos for the arm’s yaw and wrist, and for tipping the basket. Type to be confirmed.","Spins a propeller in water. There are two.","Pushes the rover through water, inside a printed guard.","Hold and seal the turning shafts.","Moves air to cool the electronics.","Turns the system on and off.","Carries water to the pump and keeps dirt out.","Camera window, foam for floating, seals, and the 3D-printed parts.","Main controller board, plus an ultrasonic distance sensor.","Finds the rover’s position.","Waterproof ultrasonic sensors that measure distance.","Weighs the litter that is collected.","Senses nearby objects with infrared light."],phEx:'Example photo of this type of part, not our unit.',phBy:'Photo',phSrc:'Wikimedia Commons',phNone:'No free photo of this part yet, so a drawing is shown.',phDraw:'Drawing, for illustration. We found no free photo of this exact part.',leader:'Team leader',role0:'3D Model Designer and Mechanical Designer',role1:'Web designer, web developer',role2:'App software developer, software designer',role3:'Electrical engineer',made:'Website designed and built by Abdelrahman Ibrahim',pickHint:'Point at a part, or tap it, to see it.',specCap:'What we measure',cktAlt:'Circuit: the battery feeds the motors through the current sensor (A); the voltage sensor (V) sits across the battery',cBat:'Battery',cLoad:'Motors',nPower:'Circuit',powH:'Circuit design',powLede:'Sensors are the inputs. The controllers make the decisions. The drivers carry them out, and the motors are the outputs. The battery powers it all.',powNote:'Parts grouped by their job, from our parts list. Simplified, for illustration: this is not a wiring diagram.',colPower:'Power',colSense:'Inputs: sensors',colCtrl:'Logic: controllers',colDrv:'Drivers',colOut:'Outputs: motors and more',measTag:'We measure this',sysAlt:'Block diagram: power on top feeds sensors, controllers, drivers and motors; arrows go from sensors to controllers to drivers to motors',f1h:'Voltage',f1:'Battery voltage, read by a 0–25 V sensor',f2h:'Current',f2:'Battery current, read by an ACS712 (up to 30 A)',f3h:'Power',f3:'Worked out as P = V × I',spotHint:'Tap a number or a name to see that part.',dragHint:'Drag the red line to try values.',driveAlt:'Line drawing: the rover drives off the shore into the water, sinks to its floats and the propeller starts',stkAlt:'One bar for about 101 hours of printing, split by group'});
+Object.assign(T.ar,{nTop:'البداية',nStory:'كيف يعمل',stH:'كيف يعمل Amphiclean',stSteps:[["يرى ما أمامه","كاميرا خلف غطاء مطبوع تنظر إلى الأمام، وحساسات الموجات فوق الصوتية في المقدمة تقيس المسافة إلى ما أمام الروبوت."],["يسير على اليابسة ويطفو على الماء","على اليابسة، يدير محركان JGA25-370 العجلات عبر تروس مطبوعة. وفي الماء، تبقيه العوّامات طافيًا ويدير محركان RS-385 المراوح."],["يلتقط المخلفات","تنزل الذراع بمجرفتها إلى الأرض، وترفع المخلفات وتلقيها في السلة الشبكية. ويُميل محرك سيرفو السلة لتفريغها."],["يقيس طاقته بنفسه","في الداخل، تغذي البطارية كل شيء. حساس الجهد وحساس التيار ACS712 يقرآن V و I، فنحسب P = V × I. وزر أحمر يوقف كل شيء."]],stParts:'القطع في هذه الخطوة',stStep:(i,n)=>'الخطوة '+i+' من '+n,roles:["أربع عجلات للسير على اليابسة.","لوحة كاميرا OV2640 تنظر إلى الأمام من خلف غطاء مطبوع.","يقرأ درجة الحرارة (مجس NTC بقيمة 10 كيلو أوم).","يكشف وصول الماء إلى مكان لا يجب أن يصل إليه.","مضخة ماء صغيرة بجهد 5 فولت.","يشغّل ويطفئ أحمالًا بجهد 5 فولت، بقناتين.","يخفض جهد البطارية ليناسب الإلكترونيات.","يقرأ جهد البطارية حتى 25 فولت. هذا ما نقيسه.","محرك 12 فولت بعلبة تروس. اثنان منه يديران العجلات على اليابسة.","يشغّل المحركات: جسر H مزدوج حتى 7 أمبير.","يتحكم في حتى 16 محرك سيرفو من المتحكم.","يقرأ تيار البطارية حتى 30 أمبير. هذا ما نقيسه.","زر أحمر يوقف الروبوت في حالات الطوارئ.","محركات سيرفو قوية لكتف الذراع ومرفقها.","محركا سيرفو صغيران.","محركات سيرفو لدوران الذراع والمعصم ولإمالة السلة. النوع لم يُحدَّد بعد.","يدير مروحة في الماء. يوجد اثنان.","تدفع الروبوت في الماء، داخل واقٍ مطبوع.","تثبّت الأعمدة الدوّارة وتمنع تسرب الماء.","تحرّك الهواء لتبريد الإلكترونيات.","يشغّل النظام ويطفئه.","ينقل الماء إلى المضخة ويحجز الأوساخ.","نافذة الكاميرا، والفوم للطفو، والجوانات، والقطع المطبوعة ثلاثيًا.","لوحة المتحكم الرئيسية، ومعها حساس مسافة بالموجات فوق الصوتية.","يحدد موقع الروبوت.","حساسات موجات فوق صوتية مقاومة للماء تقيس المسافة.","يزن المخلفات التي يجمعها.","يكشف الأجسام القريبة بالأشعة تحت الحمراء."],phEx:'صورة مثال لهذا النوع من القطع، وليست قطعتنا.',phBy:'الصورة',phSrc:'ويكيميديا كومنز',phNone:'لا توجد صورة مجانية لهذه القطعة بعد، لذلك نعرض رسمًا.',phDraw:'رسم للتوضيح. لم نجد صورة مجانية لهذه القطعة بالتحديد.',leader:'قائد الفريق',role0:'مصمم النماذج ثلاثية الأبعاد ومصمم ميكانيكي',role1:'مصمم ومطوّر مواقع',role2:'مطوّر برمجيات التطبيقات ومصمم برمجيات',role3:'مهندس كهرباء',made:'تصميم وبرمجة الموقع: عبد الرحمن إبراهيم',pickHint:'أشر إلى قطعة أو اضغط عليها لتراها.',specCap:'ما نقيسه',cktAlt:'دائرة: البطارية تغذي المحركات عبر حساس التيار (A)، وحساس الجهد (V) موصول على طرفي البطارية',cBat:'البطارية',cLoad:'المحركات',nPower:'الدائرة',powH:'تصميم الدائرة',powLede:'الحساسات هي المدخلات، والمتحكمات تتخذ القرار، ودوائر التشغيل تنفذه، والمحركات هي المخرجات. والبطارية تغذي كل ذلك.',powNote:'القطع مجمّعة حسب وظيفتها، من قائمة القطع. رسم مبسّط للتوضيح: ليس مخطط توصيل.',colPower:'الطاقة',colSense:'المدخلات: الحساسات',colCtrl:'المنطق: المتحكمات',colDrv:'دوائر التشغيل',colOut:'المخرجات: المحركات وغيرها',measTag:'هذا ما نقيسه',sysAlt:'مخطط: الطاقة في الأعلى تغذي الحساسات والمتحكمات ودوائر التشغيل والمحركات؛ والأسهم من الحساسات إلى المتحكمات إلى دوائر التشغيل إلى المحركات',f1h:'الجهد',f1:'جهد البطارية بحساس 0–25 V',f2h:'التيار',f2:'تيار البطارية بحساس ACS712 (حتى 30 A)',f3h:'القدرة',f3:'نحسبها من P = V × I',spotHint:'اضغط على رقم أو اسم لترى هذا الجزء.',dragHint:'اسحب الخط الأحمر لتجرّب قيمًا.',driveAlt:'رسم خطي: الروبوت ينزل من الشاطئ إلى الماء، ويطفو على عوّاماته وتبدأ المروحة بالدوران',stkAlt:'شريط واحد لحوالي 101 ساعة طباعة، مقسّم حسب المجموعة'});
 
 const once=(el,f,th=.35)=>{if(!('IntersectionObserver' in window)){f();return}const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){f();o.disconnect()}},{threshold:th});o.observe(el)};
 const count=(el,to,dec,dur=1100)=>{if(reduce){el.textContent=to.toFixed(dec);return}const t0=performance.now();const f=n=>{const k=cl((n-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
@@ -1469,7 +1487,7 @@ const qrm=$('#qrm');$('#qrBtn').onclick=()=>qrm.classList.add('on');$('#qrClose'
 
 /* chapters: rail, presenter, shutter */
 const stops=$$('.stop'),topOf=el=>el.getBoundingClientRect().top+scrollY;let cur=0,lastGo=0,busy=false;
-const NK={top:'nTop',measure:'nMeasure',power:'nPower',parts:'nParts',why:'nWhy',ride:'nMoves',modes:'nCollect',inside:'nInside',printed:'nPrinted',supervision:'nSuper',future:'nFuture',team:'nTeam',thanks:'nThanks',story:'nStory'};
+const NK={top:'nTop',scope:'nScope',measure:'nMeasure',power:'nPower',parts:'nParts',why:'nWhy',ride:'nMoves',modes:'nCollect',inside:'nInside',printed:'nPrinted',supervision:'nSuper',future:'nFuture',team:'nTeam',thanks:'nThanks',story:'nStory'};
 const stopName=i=>t(NK[stops[i].id]),pad2=i=>String(i+1).padStart(2,'0');
 function renderRail(){$('#rlist').innerHTML=stops.map((s,i)=>`<li><a href="#${s.id}" data-i="${i}"><b>${i+1}</b><span>${esc(stopName(i))}</span></a></li>`).join('')}
 function markStop(){if(root.classList.contains('pres')&&performance.now()-lastGo<900)return;const y=scrollY+innerHeight*.4;cur=0;stops.forEach((s,i)=>{if(topOf(s)<=y)cur=i});
